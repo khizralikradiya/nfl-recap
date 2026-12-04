@@ -1,0 +1,7 @@
+nflreadpy
+polars
+pyarrow
+duckdb
+markdown
+google-genai
+certifi
