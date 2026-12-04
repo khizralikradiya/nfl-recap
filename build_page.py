@@ -1,6 +1,8 @@
-import markdown, datetime
+import markdown, datetime, re
 
 recap = open("recap.md").read()
+# Add a blank line before any bullet list so it renders properly
+recap = re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", recap)
 body = markdown.markdown(recap)
 updated = datetime.datetime.now().strftime("%B %d, %Y")
 
