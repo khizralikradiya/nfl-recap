@@ -6,7 +6,11 @@ opponents were (and for home-field advantage). Predicted margin for a game:
 Predictions for week N only use games from weeks before N, so the accuracy
 numbers are honest (no peeking at results).
 """
-import csv
+import csv, os, datetime
+from zoneinfo import ZoneInfo
+
+PICKS_DIR = "picks"
+ET = ZoneInfo("America/New_York")
 
 def load_games(path="games.csv"):
     rows = []
@@ -52,6 +56,60 @@ def predict(games, week):
         out.append(dict(g, model=margin))
     return out
 
+def kickoff(g):
+    try:
+        return datetime.datetime.strptime(f"{g['gameday']} {g['gametime']}", "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+    except ValueError:
+        return None
+
+def lock_path(week):
+    return os.path.join(PICKS_DIR, f"week-{week:02d}.csv")
+
+def load_locks(week):
+    path = lock_path(week)
+    if not os.path.exists(path):
+        return {}
+    return {(r["away"], r["home"]): (float(r["model_margin"]), r["locked_at"])
+            for r in csv.DictReader(open(path))}
+
+def lock_picks(games):
+    """Save the model's picks for the next week's games that haven't kicked off.
+    Only the earliest week with unplayed games is locked, because the ratings for a
+    week depend on every result before it. Saved picks are never recalculated."""
+    pending = [g for g in games if g["hs"] is None]
+    if not pending:
+        return None
+    week = min(g["week"] for g in pending)
+    locks = load_locks(week)
+    now = datetime.datetime.now(ET)
+    new = [p for p in predict(games, week)
+           if p["hs"] is None and (p["away"], p["home"]) not in locks
+           and kickoff(p) is not None and kickoff(p) > now]
+    if new:
+        os.makedirs(PICKS_DIR, exist_ok=True)
+        path = lock_path(week); first = not os.path.exists(path)
+        with open(path, "a", newline="") as f:
+            w = csv.writer(f)
+            if first:
+                w.writerow(["week", "away", "home", "model_margin", "locked_at"])
+            for p in new:
+                w.writerow([week, p["away"], p["home"], round(p["model"], 2), now.strftime("%Y-%m-%d %H:%M ET")])
+    return week
+
+def predictions(games, week):
+    """Model picks for a week, using the locked pick wherever one was saved."""
+    locks = load_locks(week)
+    out = []
+    for p in predict(games, week):
+        key = (p["away"], p["home"])
+        if key in locks:
+            p["model"], when = locks[key]
+            p["status"] = "Locked " + when.split(" ")[0]
+        else:
+            p["status"] = "Backtested"
+        out.append(p)
+    return out
+
 def line_text(home, away, margin):
     if margin is None: return "—"
     if round(margin * 2) / 2 == 0: return "Pick'em"
@@ -74,39 +132,39 @@ def grade(p):
     return model_ok, vegas_ok, ats
 
 def picks_table(games, week):
-    cols = ["Matchup", "Model Line", "Vegas Line", "Model Pick", "Final", "Result"]
+    cols = ["Matchup", "Model Line", "Vegas Line", "Model Pick", "Final", "Result", "Pick Made"]
     rows = []
-    for p in predict(games, week):
+    for p in predictions(games, week):
         pick = p["home"] if p["model"] > 0 else p["away"]
         final = "—" if p["hs"] is None else f"{p['as']:g} - {p['hs']:g}"
         ok, _, _ = grade(p)
         result = "Upcoming" if p["hs"] is None else ("Tie" if ok is None else ("✓" if ok else "✗"))
         rows.append([f"{p['away']} @ {p['home']}", line_text(p["home"], p["away"], p["model"]),
-                     line_text(p["home"], p["away"], p["spread"]), pick, final, result])
+                     line_text(p["home"], p["away"], p["spread"]), pick, final, result, p["status"]])
     return cols, rows
 
 def accuracy_table(games, start_week=3):
     last = max((g["week"] for g in games if g["hs"] is not None), default=0)
-    mw = ml = vw = vl = aw = al = ap = 0
+    rec = {k: [0, 0, 0] for k in ("bt", "lk", "vegas", "ats")}
     for wk in range(start_week, last + 1):
-        for p in predict(games, wk):
+        for p in predictions(games, wk):
             ok, vok, ats = grade(p)
             if ok is not None:
-                mw += ok; ml += not ok
+                rec["lk" if p["status"] != "Backtested" else "bt"][0 if ok else 1] += 1
             if vok is not None:
-                vw += vok; vl += not vok
-            if ats == "W": aw += 1
-            elif ats == "L": al += 1
-            elif ats == "P": ap += 1
-    pct = lambda w, l: round(100 * w / (w + l), 1) if w + l else None
-    cols = ["Stat", "Record", "%"]
-    rows = [["Model picking winners", f"{mw}-{ml}", pct(mw, ml)],
-            ["Vegas favorites picking winners", f"{vw}-{vl}", pct(vw, vl)],
-            ["Model against the spread", f"{aw}-{al}-{ap}", pct(aw, al)]]
-    return cols, rows
+                rec["vegas"][0 if vok else 1] += 1
+            if ats:
+                rec["ats"]["WLP".index(ats)] += 1
+    pct = lambda r: round(100 * r[0] / (r[0] + r[1]), 1) if r[0] + r[1] else "—"
+    rows = [["Model, locked before kickoff", f"{rec['lk'][0]}-{rec['lk'][1]}", pct(rec["lk"])],
+            ["Model, backtested", f"{rec['bt'][0]}-{rec['bt'][1]}", pct(rec["bt"])],
+            ["Vegas favorites", f"{rec['vegas'][0]}-{rec['vegas'][1]}", pct(rec["vegas"])],
+            ["Model against the spread", "-".join(map(str, rec["ats"])), pct(rec["ats"])]]
+    return ["Picking Winners", "Record", "%"], rows
 
 if __name__ == "__main__":
     g = load_games()
+    print("locked week", lock_picks(g))
     print(accuracy_table(g))
     c, rows = picks_table(g, 13)
     print(c); [print(r) for r in rows]
