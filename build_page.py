@@ -1,12 +1,15 @@
 import duckdb, markdown, re, os, datetime, html, json
+import predict as P
+import playoffs as PO
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
           ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),("Target Share Leaders","usage_week"),
           ("Fantasy MVPs","fantasy"),("Breakout Players","breakouts")]
-SEASON = [("Power Rankings","power"),("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
+SEASON = [("Power Rankings","power"),("Strength of Schedule","sos"),("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
           ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),("Usage Leaders (WOPR)","season_usage"),("QB Efficiency","season_qb"),
-          ("Fantasy Leaders","season_fantasy")]
-TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered"}
+          ("Fantasy Leaders","season_fantasy"),("Fantasy Buy Low","buy_low"),("Fantasy Sell High","sell_high")]
+TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered", "Model Pick"}
+GAMES = P.load_games()
 
 def md(t): return markdown.markdown(re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", t))
 def connect(wk=None):
@@ -25,7 +28,9 @@ def team_cell(v):
         a, h = s.split(" @ "); return f"{logo(a)}{a} @ {logo(h)}{h}"
     return f"{logo(s)}{s}" if s in logos else html.escape(s)
 def table(con, f, title):
-    rel = con.sql(open(f + ".sql").read()); cols = rel.columns; rows = rel.fetchall()
+    rel = con.sql(open(f + ".sql").read())
+    return render(title, rel.columns, rel.fetchall())
+def render(title, cols, rows, note=""):
     if not rows:
         body = '<p class="empty">No data for this week.</p>'
     else:
@@ -38,7 +43,8 @@ def table(con, f, title):
                 tds += f"<td>{team_cell(v) if c in TEAM_COLS else html.escape(str(v))}</td>"
             trs += f"<tr>{tds}</tr>"
         body = f'<div class="tbl"><table><tr>{head}</tr>{trs}</table></div>'
-    return f'<div class="card"><h2 class="sec">{title}</h2>{body}</div>'
+    sub = f'<p class="sub">{note}</p>' if note else ""
+    return f'<div class="card"><h2 class="sec">{title}</h2>{sub}{body}</div>'
 def recap_card(path):
     if not os.path.exists(path): return ""
     return f'<div class="card recap"><div class="label">AI Recap · verified against the data</div>{md(open(path).read())}</div>'
@@ -83,14 +89,29 @@ sections, options = "", '<option value="season">Full Season</option>'
 for wk in range(latest, 0, -1):
     con = connect(wk)
     body = highlights(con, wk) + recap_card(f"recaps/week-{wk:02d}.md")
-    for title, f in WEEKLY: body += table(con, f, title)
+    for title, f in WEEKLY:
+        body += table(con, f, title)
+        if f == "vegas_week":
+            body += render("Model Picks", *P.picks_table(GAMES, wk),
+                           note="My rating model's picks, made using only games before this week")
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
     total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
     tag = f" (in progress · {played}/{total} games)" if played < total else ""
     options += f'<option value="w{wk}">Week {wk}{tag}</option>'
 con = connect()
 body = recap_card("recaps/season.md") + charts_card(con)
-for title, f in SEASON: body += table(con, f, title)
+next_wk = min((g["week"] for g in GAMES if g["hs"] is None), default=None)
+for title, f in SEASON:
+    body += table(con, f, title)
+    if f == "power":
+        body += render("Model vs Vegas", *P.accuracy_table(GAMES),
+                       note="How my rating model has done since Week 3, compared with the Vegas favorite")
+        if next_wk:
+            body += render(f"Model Picks · Week {next_wk}", *P.picks_table(GAMES, next_wk))
+        odds = PO.simulate(GAMES)
+        for conf in ("AFC", "NFC"):
+            body += render(f"{conf} Playoff Odds", *PO.conference_table(GAMES, conf, odds),
+                           note="10,000 simulations of the rest of the season using my rating model")
 sections += f'<section id="season" class="pane">{body}</section>'
 
 css = open("style.css").read()
