@@ -3,6 +3,8 @@ import predict as P
 import playoffs as PO
 import props as PR
 import odds as OD
+import props_view as PV
+SHOTS = PV.headshots()
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
           ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),("Target Share Leaders","usage_week"),
@@ -104,10 +106,7 @@ for wk in range(latest, 0, -1):
         if f == "vegas_week":
             body += render("Model Picks", *P.picks_table(GAMES, wk),
                            note="My rating model's picks, made using only games before this week")
-            pc, pr = PR.props_table(PSTATS, wk)
-            if pr:
-                body += render("Player Projections", pc, pr,
-                               note="Locked before kickoff. Line = DraftKings/FanDuel average. Edge = my projection minus the line.")
+            body += PV.props_html(PR.graded(PSTATS, wk), wk, logo, SHOTS)
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
     total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
     tag = f" (in progress · {played}/{total} games)" if played < total else ""
@@ -129,9 +128,7 @@ for title, f in SEASON:
             body += render("Prop Picks vs Sportsbooks", *PR.prop_record(PSTATS, line_weeks),
                            note="Over/under picks from my projections against DraftKings/FanDuel lines")
         if next_wk and next_wk > latest:
-            pc, pr = PR.props_table(PSTATS, next_wk)
-            if pr:
-                body += render(f"Player Projections · Week {next_wk}", pc, pr)
+            body += PV.props_html(PR.graded(PSTATS, next_wk), next_wk, logo, SHOTS)
         odds = PO.simulate(GAMES)
         for conf in ("AFC", "NFC"):
             body += render(f"{conf} Playoff Odds", *PO.conference_table(GAMES, conf, odds),
@@ -173,6 +170,7 @@ function drawTeam(t){{
       {{label:"Allowed", data:g.map(r=>r[2]), borderColor:"#d50a0a", backgroundColor:"#d50a0a", tension:.3}}]}},
     options:{{maintainAspectRatio:false, scales:{{y:{{beginAtZero:true,title:{{display:true,text:"Points"}}}}}}}}}});
 }}
+function ptab(b,id){{const c=b.closest(".card");c.querySelectorAll(".ppane").forEach(p=>p.style.display=p.id==id?"block":"none");c.querySelectorAll(".ptab").forEach(x=>x.classList.toggle("on",x==b))}}
 function show(id){{
   document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none');
   window.scrollTo(0,0);
