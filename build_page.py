@@ -163,6 +163,13 @@ updated = datetime.datetime.now().strftime("%B %d, %Y")
 page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI NFL Recap</title>
+<meta name="description" content="2026 NFL results, game picks locked before kickoff, playoff odds and player projections. Updated every night.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI NFL Recap">
+<meta property="og:description" content="2026 NFL results, game picks locked before kickoff, playoff odds and player projections. Updated every night.">
+<meta property="og:url" content="https://khizralikradiya.github.io/nfl-recap/">
+<meta property="og:image" content="https://khizralikradiya.github.io/nfl-recap/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
