@@ -1,10 +1,10 @@
 import duckdb, markdown, re, os, datetime, html
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
-          ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),
+          ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),("Target Share Leaders","usage_week"),
           ("Fantasy MVPs","fantasy"),("Breakout Players","breakouts")]
 SEASON = [("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
-          ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),
+          ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),("Usage Leaders (WOPR)","season_usage"),("QB Efficiency","season_qb"),
           ("Fantasy Leaders","season_fantasy")]
 TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered"}
 
