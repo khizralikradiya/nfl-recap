@@ -1,4 +1,4 @@
-import duckdb, markdown, re, os, datetime, html
+import duckdb, markdown, re, os, datetime, html, json
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
           ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),("Target Share Leaders","usage_week"),
@@ -64,6 +64,20 @@ def highlights(con, wk):
                 f'{pos} · {logo(t)}{t}<br>{pts} PPR pts · {yds} yds · {td} TD</div></div></div>')
     return f'<div class="hl">{out}</div>'
 
+def charts_card(con):
+    rows = con.sql(open("team_weekly.sql").read()).fetchall()
+    data = {}
+    for t, wk, pf, pa in rows: data.setdefault(t, []).append([wk, pf, pa])
+    opts = "".join(f'<option>{t}</option>' for t in sorted(data))
+    payload = json.dumps({"games": data, "logos": logos})
+    return (f'<div class="card"><h2 class="sec">Offense vs Defense</h2>'
+            f'<p class="sub">Points scored vs allowed per game. Top right = scores a lot and allows little.</p>'
+            f'<div class="chart"><canvas id="tiers"></canvas></div></div>'
+            f'<div class="card"><h2 class="sec">Team Points by Week</h2>'
+            f'<select id="teampick" onchange="drawTeam(this.value)">{opts}</select>'
+            f'<div class="chart"><canvas id="teamline"></canvas></div></div>'
+            f'<script>const CHART_DATA = {payload};</script>')
+
 latest = connect().sql("SELECT MAX(week) FROM games WHERE home_score IS NOT NULL").fetchall()[0][0]
 sections, options = "", '<option value="season">Full Season</option>'
 for wk in range(latest, 0, -1):
@@ -75,7 +89,7 @@ for wk in range(latest, 0, -1):
     tag = f" (in progress · {played}/{total} games)" if played < total else ""
     options += f'<option value="w{wk}">Week {wk}{tag}</option>'
 con = connect()
-body = recap_card("recaps/season.md")
+body = recap_card("recaps/season.md") + charts_card(con)
 for title, f in SEASON: body += table(con, f, title)
 sections += f'<section id="season" class="pane">{body}</section>'
 
@@ -83,14 +97,42 @@ css = open("style.css").read()
 updated = datetime.datetime.now().strftime("%B %d, %Y")
 page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI NFL Recap</title><style>{css}</style></head><body>
+<title>AI NFL Recap</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
 <header><div class="wrap"><div class="kicker">2026 NFL Season</div><h1>AI NFL Recap</h1>
 <p>Stats from SQL · Summaries written by AI and verified against the data</p></div></header>
 <div class="bar"><div class="wrap"><select id="pick" onchange="show(this.value)">{options}</select>
 <span class="upd">Updated {updated}</span></div></div>
 <main class="wrap">{sections}</main>
 <footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse</footer>
-<script>function show(id){{document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none');window.scrollTo(0,0)}}
+<script>
+let charts = {{}};
+function avg(a){{return a.reduce((x,y)=>x+y,0)/a.length}}
+function drawTiers(){{
+  if (charts.tiers || typeof Chart === "undefined") return;
+  const pts = Object.entries(CHART_DATA.games).map(([t,g])=>({{x:+avg(g.map(r=>r[1])).toFixed(1), y:+avg(g.map(r=>r[2])).toFixed(1), team:t}}));
+  const imgs = pts.map(p=>{{const i=new Image(28,28); i.src=CHART_DATA.logos[p.team]||""; i.onload=()=>charts.tiers&&charts.tiers.update(); return i;}});
+  charts.tiers = new Chart(document.getElementById("tiers"), {{type:"scatter",
+    data:{{datasets:[{{data:pts, pointStyle:imgs, pointRadius:14}}]}},
+    options:{{maintainAspectRatio:false, plugins:{{legend:{{display:false}},
+      tooltip:{{callbacks:{{label:c=>`${{c.raw.team}}: ${{c.raw.x}} scored, ${{c.raw.y}} allowed`}}}}}},
+      scales:{{x:{{title:{{display:true,text:"Points scored per game"}}}},
+              y:{{reverse:true,title:{{display:true,text:"Points allowed per game (fewer = higher)"}}}}}}}}}});
+}}
+function drawTeam(t){{
+  if (typeof Chart === "undefined") return;
+  const g = CHART_DATA.games[t] || [];
+  if (charts.line) charts.line.destroy();
+  charts.line = new Chart(document.getElementById("teamline"), {{type:"line",
+    data:{{labels:g.map(r=>"Wk "+r[0]), datasets:[
+      {{label:"Scored", data:g.map(r=>r[1]), borderColor:"#1d4e89", backgroundColor:"#1d4e89", tension:.3}},
+      {{label:"Allowed", data:g.map(r=>r[2]), borderColor:"#d50a0a", backgroundColor:"#d50a0a", tension:.3}}]}},
+    options:{{maintainAspectRatio:false, scales:{{y:{{beginAtZero:true,title:{{display:true,text:"Points"}}}}}}}}}});
+}}
+function show(id){{
+  document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none');
+  window.scrollTo(0,0);
+  if (id=="season") {{ drawTiers(); if(!charts.line) drawTeam(document.getElementById("teampick").value); }}
+}}
 show('w{latest}');document.getElementById('pick').value='w{latest}';</script>
 </body></html>"""
 open("index.html", "w").write(page)
