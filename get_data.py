@@ -15,3 +15,10 @@ print("Games:", games.shape, "| Player stats:", stats.shape)
 teams = nfl.load_teams()
 teams.write_csv("teams.csv")
 print("Teams:", teams.shape)
+
+# Team efficiency (EPA) from play-by-play data
+try:
+    import get_epa
+    print("Team EPA:", get_epa.build(SEASON))
+except Exception as e:
+    print("Team EPA skipped:", e)

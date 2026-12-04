@@ -10,9 +10,9 @@ SHOTS = PV.headshots()
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
           ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),("Target Share Leaders","usage_week"),
           ("Fantasy MVPs","fantasy"),("Breakout Players","breakouts")]
-SEASON = [("Power Rankings","power"),("Strength of Schedule","sos"),("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
+SEASON = [("Power Rankings","power"),("Team Efficiency (EPA)","season_epa"),("Strength of Schedule","sos"),("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
           ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),("Usage Leaders (WOPR)","season_usage"),("QB Efficiency","season_qb"),
-          ("Fantasy Leaders","season_fantasy"),("Fantasy Buy Low","buy_low"),("Fantasy Sell High","sell_high")]
+          ("Fantasy Leaders","season_fantasy")]
 PLAYER_TABS = [("Passing","passers"),("Rushing","rushers"),("Receiving","receivers"),
                ("Target Share","usage_week"),("Fantasy","fantasy"),("Breakouts","breakouts")]
 TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered", "Model Pick"}
@@ -27,10 +27,13 @@ if PROP_WEEK:
         print("odds: could not fetch prop lines:", e)
 
 def md(t): return markdown.markdown(re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", t))
+HAS_EPA = os.path.exists("team_epa.csv")
 def connect(wk=None):
     con = duckdb.connect(); w = f"WHERE week <= {wk}" if wk else ""
     con.execute(f"CREATE VIEW games AS SELECT * FROM 'games.csv' {w}")
     con.execute(f"CREATE VIEW stats AS SELECT * FROM 'player_stats.csv' {w}")
+    if HAS_EPA:
+        con.execute(f"CREATE VIEW epa AS SELECT * FROM 'team_epa.csv' {w}")
     return con
 try:
     logos = dict(duckdb.sql("SELECT team_abbr, team_logo_espn FROM 'teams.csv'").fetchall())
@@ -93,9 +96,16 @@ def charts_card(con):
     data = {}
     for t, wk, pf, pa in rows: data.setdefault(t, []).append([wk, pf, pa])
     opts = "".join(f'<option>{t}</option>' for t in sorted(data))
-    payload = json.dumps({"games": data, "logos": logos})
-    return (f'<div class="card"><h2 class="sec">Offense vs Defense</h2>'
-            f'<p class="sub">Points scored vs allowed per game. Top right = scores a lot and allows little.</p>'
+    epa = {}
+    if HAS_EPA:
+        for t, net, off, de, *_ in con.sql(open("season_epa.sql").read()).fetchall():
+            epa[t] = [off, de]
+    payload = json.dumps({"games": data, "logos": logos, "epa": epa})
+    tier_title = "Team Tiers (EPA per play)" if epa else "Offense vs Defense"
+    tier_note = ("Offensive vs defensive EPA per play. Top right = efficient on both sides of the ball."
+                 if epa else "Points scored vs allowed per game. Top right = scores a lot and allows little.")
+    return (f'<div class="card"><h2 class="sec">{tier_title}</h2>'
+            f'<p class="sub">{tier_note}</p>'
             f'<div class="chart"><canvas id="tiers"></canvas></div></div>'
             f'<div class="card"><h2 class="sec">Team Points by Week</h2>'
             f'<select id="teampick" onchange="drawTeam(this.value)">{opts}</select>'
@@ -122,6 +132,8 @@ con = connect()
 body = recap_card("recaps/season.md") + charts_card(con)
 next_wk = min((g["week"] for g in GAMES if g["hs"] is None), default=None)
 for title, f in SEASON:
+    if f == "season_epa" and not HAS_EPA:
+        continue
     body += table(con, f, title)
     if f == "power":
         body += render("Model vs Vegas", *P.accuracy_table(GAMES),
@@ -158,14 +170,17 @@ let charts = {{}};
 function avg(a){{return a.reduce((x,y)=>x+y,0)/a.length}}
 function drawTiers(){{
   if (charts.tiers || typeof Chart === "undefined") return;
-  const pts = Object.entries(CHART_DATA.games).map(([t,g])=>({{x:+avg(g.map(r=>r[1])).toFixed(1), y:+avg(g.map(r=>r[2])).toFixed(1), team:t}}));
+  const useEpa = Object.keys(CHART_DATA.epa||{{}}).length > 0;
+  const pts = useEpa
+    ? Object.entries(CHART_DATA.epa).map(([t,v])=>({{x:v[0], y:v[1], team:t}}))
+    : Object.entries(CHART_DATA.games).map(([t,g])=>({{x:+avg(g.map(r=>r[1])).toFixed(1), y:+avg(g.map(r=>r[2])).toFixed(1), team:t}}));
   const imgs = pts.map(p=>{{const i=new Image(28,28); i.src=CHART_DATA.logos[p.team]||""; i.onload=()=>charts.tiers&&charts.tiers.update(); return i;}});
   charts.tiers = new Chart(document.getElementById("tiers"), {{type:"scatter",
     data:{{datasets:[{{data:pts, pointStyle:imgs, pointRadius:14}}]}},
     options:{{maintainAspectRatio:false, plugins:{{legend:{{display:false}},
-      tooltip:{{callbacks:{{label:c=>`${{c.raw.team}}: ${{c.raw.x}} scored, ${{c.raw.y}} allowed`}}}}}},
-      scales:{{x:{{title:{{display:true,text:"Points scored per game"}}}},
-              y:{{reverse:true,title:{{display:true,text:"Points allowed per game (fewer = higher)"}}}}}}}}}});
+      tooltip:{{callbacks:{{label:c=>useEpa ? `${{c.raw.team}}: offense ${{c.raw.x}}, defense ${{c.raw.y}} EPA/play` : `${{c.raw.team}}: ${{c.raw.x}} scored, ${{c.raw.y}} allowed`}}}}}},
+      scales:{{x:{{title:{{display:true,text:useEpa ? "Offensive EPA per play (higher = better)" : "Points scored per game"}}}},
+              y:{{reverse:true,title:{{display:true,text:useEpa ? "Defensive EPA allowed per play (lower = higher on chart)" : "Points allowed per game (fewer = higher)"}}}}}}}}}});
 }}
 function drawTeam(t){{
   if (typeof Chart === "undefined") return;
