@@ -15,7 +15,7 @@ def _badge(r):
         return '<span class="pk none">No line</span>'
     pct = 100 * (r["proj"] - r["line"]) / r["line"] if r["line"] else 0
     cls = "over" if r["pick"] == "Over" else "under"
-    return f'<span class="pk {cls}">{r["pick"].upper()} {pct:+.0f}%</span>'
+    return f'<span class="pk {cls}">{r["pick"]} {pct:+.0f}%</span>'
 
 def _result(r):
     if r["result"] == "✓": return '<span class="res win">✓ Hit</span>'
@@ -61,8 +61,8 @@ def props_html(rows, week, logo, shots, top_n=8):
                   f'<th>Pick</th><th>Actual</th></tr>{trs}</table></div></div>')
     hits = sum(r["result"] == "✓" for r in with_line); misses = sum(r["result"] == "✗" for r in with_line)
     rec = f'<span class="prec">This week: {hits}-{misses}</span>' if hits + misses else ""
-    return (f'<div class="card"><h2 class="sec">Top Prop Picks {rec}</h2>'
+    return (f'<div class="card"><h2 class="sec">Top prop picks {rec}</h2>'
             f'<p class="sub">Biggest gaps between my projection and the DraftKings/FanDuel line. Locked before kickoff.</p>'
             f'<div class="pgrid">{cards}</div></div>'
-            f'<div class="card"><h2 class="sec">All Player Projections</h2>'
+            f'<div class="card"><h2 class="sec">All player projections</h2>'
             f'<div class="ptabs">{tabs}</div>{panes}</div>')

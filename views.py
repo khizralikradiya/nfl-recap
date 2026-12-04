@@ -16,11 +16,11 @@ def game_card(p, logo):
         m = p["hs"] - p["as"]
         winner = h if m > 0 else a if m < 0 else None
         if p["spread"] and m and (p["spread"] > 0) != (m > 0):
-            tags.append('<span class="tag upset">UPSET</span>')
+            tags.append('<span class="tag upset">Upset</span>')
         if abs(m) <= 3 and m:
-            tags.append('<span class="tag close">CLOSE</span>')
+            tags.append('<span class="tag close">Close</span>')
         if abs(m) >= 21:
-            tags.append('<span class="tag blowout">BLOWOUT</span>')
+            tags.append('<span class="tag blowout">Blowout</span>')
         ok, _, _ = P.grade(p)
         covered = None
         if p["spread"] is not None:
@@ -63,17 +63,27 @@ def games_html(games, week, logo):
             f'<p class="sub">Final score, the Vegas line, and my model\'s pick for every game. 🔒 = locked before kickoff.</p>'
             f'<div class="ggrid">{cards}</div></div>')
 
-def tabs_card(title, tabs, uid, cell):
+def table_html(cols, rows, cell, limit=10):
+    """A table that shows the first `limit` rows, with a Show all button for the rest."""
+    head = "".join(f"<th>{c}</th>" for c in cols)
+    body = ""
+    for i, r in enumerate(rows):
+        cls = ' class="more"' if i >= limit else ""
+        body += f"<tr{cls}>" + "".join(f"<td>{cell(c, v)}</td>" for c, v in zip(cols, r)) + "</tr>"
+    btn = (f'<button class="showall" onclick="showAll(this)">Show all {len(rows)}</button>'
+           if len(rows) > limit else "")
+    return f'<div class="tbl"><table><tr>{head}</tr>{body}</table></div>{btn}'
+
+def tabs_card(title, tabs, uid, cell, note=""):
     """tabs: list of (label, cols, rows). cell(col, value) -> html."""
     btns, panes = "", ""
     for i, (label, cols, rows) in enumerate(tabs):
         tid = f"{uid}-{i}"
         btns += f'<button class="ptab{" on" if i == 0 else ""}" onclick="ptab(this,\'{tid}\')">{label}</button>'
         if rows:
-            head = "".join(f"<th>{c}</th>" for c in cols)
-            body = "".join("<tr>" + "".join(f"<td>{cell(c, v)}</td>" for c, v in zip(cols, r)) + "</tr>" for r in rows)
-            inner = f'<div class="tbl"><table><tr>{head}</tr>{body}</table></div>'
+            inner = table_html(cols, rows, cell)
         else:
             inner = '<p class="empty">No data for this week.</p>'
         panes += f'<div class="ppane" id="{tid}" style="display:{"block" if i == 0 else "none"}">{inner}</div>'
-    return f'<div class="card"><h2 class="sec">{title}</h2><div class="ptabs">{btns}</div>{panes}</div>'
+    sub = f'<p class="sub">{note}</p>' if note else ""
+    return f'<div class="card"><h2 class="sec">{title}</h2>{sub}<div class="ptabs">{btns}</div>{panes}</div>'

@@ -52,23 +52,12 @@ def table(con, f, title):
     rel = con.sql(open(f + ".sql").read())
     return render(title, rel.columns, rel.fetchall())
 def render(title, cols, rows, note=""):
-    if not rows:
-        body = '<p class="empty">No data for this week.</p>'
-    else:
-        head = "".join(f"<th>{c}</th>" for c in cols)
-        trs = ""
-        for r in rows:
-            tds = ""
-            for c, v in zip(cols, r):
-                v = "—" if v is None else v
-                tds += f"<td>{team_cell(v) if c in TEAM_COLS else html.escape(str(v))}</td>"
-            trs += f"<tr>{tds}</tr>"
-        body = f'<div class="tbl"><table><tr>{head}</tr>{trs}</table></div>'
+    body = V.table_html(cols, rows, cell) if rows else '<p class="empty">No data yet.</p>'
     sub = f'<p class="sub">{note}</p>' if note else ""
     return f'<div class="card"><h2 class="sec">{title}</h2>{sub}{body}</div>'
 def recap_card(path):
     if not os.path.exists(path): return ""
-    return f'<div class="card recap"><div class="label">AI Recap · verified against the data</div>{md(open(path).read())}</div>'
+    return f'<div class="card recap"><div class="label">AI recap, checked against the data</div>{md(open(path).read())}</div>'
 def highlights(con, wk):
     g = con.sql(f"""SELECT away_team, away_score, home_team, home_score FROM games
         WHERE week = {wk} AND home_score IS NOT NULL
@@ -81,12 +70,12 @@ def highlights(con, wk):
     out = ""
     if g:
         a, asc, h, hsc = g[0]
-        out += (f'<div class="card"><div class="label">Game of the Week</div><div class="score">'
+        out += (f'<div class="card"><div class="label">Game of the week</div><div class="score">'
                 f'<span class="team">{logo(a)}{a}</span><span>{asc} – {hsc}</span>'
                 f'<span class="team">{h}{logo(h)}</span></div><p class="sub">Closest finish of the week</p></div>')
     if p:
         n, pos, t, img, pts, yds, td = p[0]
-        out += (f'<div class="card"><div class="label">Player of the Week</div><div class="player">'
+        out += (f'<div class="card"><div class="label">Player of the week</div><div class="player">'
                 f'<img class="head" src="{img or ""}" alt=""><div><b>{html.escape(n)}</b><br>'
                 f'{pos} · {logo(t)}{t}<br>{pts} PPR pts · {yds} yds · {td} TD</div></div></div>')
     return f'<div class="hl">{out}</div>'
@@ -101,19 +90,19 @@ def charts_card(con):
         for t, net, off, de, *_ in con.sql(open("season_epa.sql").read()).fetchall():
             epa[t] = [off, de]
     payload = json.dumps({"games": data, "logos": logos, "epa": epa})
-    tier_title = "Team Tiers (EPA per play)" if epa else "Offense vs Defense"
+    tier_title = "Team tiers (EPA per play)" if epa else "Offense vs defense"
     tier_note = ("Offensive vs defensive EPA per play. Top right = efficient on both sides of the ball."
                  if epa else "Points scored vs allowed per game. Top right = scores a lot and allows little.")
     return (f'<div class="card"><h2 class="sec">{tier_title}</h2>'
             f'<p class="sub">{tier_note}</p>'
             f'<div class="chart"><canvas id="tiers"></canvas></div></div>'
-            f'<div class="card"><h2 class="sec">Team Points by Week</h2>'
+            f'<div class="card"><h2 class="sec">Points by week</h2>'
             f'<select id="teampick" onchange="drawTeam(this.value)">{opts}</select>'
             f'<div class="chart"><canvas id="teamline"></canvas></div></div>'
             f'<script>const CHART_DATA = {payload};</script>')
 
 latest = connect().sql("SELECT MAX(week) FROM games WHERE home_score IS NOT NULL").fetchall()[0][0]
-sections, options = "", '<option value="season">Full Season</option>'
+sections, chips = "", ""
 for wk in range(latest, 0, -1):
     con = connect(wk)
     body = highlights(con, wk) + recap_card(f"recaps/week-{wk:02d}.md")
@@ -123,50 +112,69 @@ for wk in range(latest, 0, -1):
     for label, f in PLAYER_TABS:
         rel = con.sql(open(f + ".sql").read())
         stat_tabs.append((label, rel.columns, rel.fetchall()))
-    body += V.tabs_card("Player Stats", stat_tabs, f"ps{wk}", cell)
+    body += V.tabs_card("Player stats", stat_tabs, f"ps{wk}", cell)
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
     total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
-    tag = f" (in progress · {played}/{total} games)" if played < total else ""
-    options += f'<option value="w{wk}">Week {wk}{tag}</option>'
+    live = f' <span class="live">{played}/{total}</span>' if played < total else ""
+    chips += f'<button data-w="w{wk}" onclick="pickWeek(\'w{wk}\')">Week {wk}{live}</button>'
 con = connect()
+def tabs_from(items):
+    out = []
+    for label, f in items:
+        if f == "season_epa" and not HAS_EPA:
+            continue
+        rel = con.sql(open(f + ".sql").read())
+        out.append((label, rel.columns, rel.fetchall()))
+    return out
+
+# Season page: summary, charts, then two tabbed sections
 body = recap_card("recaps/season.md") + charts_card(con)
-next_wk = min((g["week"] for g in GAMES if g["hs"] is None), default=None)
-for title, f in SEASON:
-    if f == "season_epa" and not HAS_EPA:
-        continue
-    body += table(con, f, title)
-    if f == "power":
-        body += render("Model vs Vegas", *P.accuracy_table(GAMES),
-                       note="Locked = saved before kickoff and never changed. Backtested = past weeks re-run using only earlier games.")
-        if next_wk:
-            body += render(f"Model Picks · Week {next_wk}", *P.picks_table(GAMES, next_wk))
-        body += render("Projection Accuracy", *PR.backtest(PSTATS, GAMES),
-                       note="Average miss per player, Weeks 4+ (lower is better), vs just using the season average")
-        line_weeks = [w for w in range(1, 23) if os.path.exists(OD.lines_path(w))]
-        if line_weeks:
-            body += render("Prop Picks vs Sportsbooks", *PR.prop_record(PSTATS, line_weeks),
-                           note="Over/under picks from my projections against DraftKings/FanDuel lines")
-        if next_wk and next_wk > latest:
-            body += PV.props_html(PR.graded(PSTATS, next_wk), next_wk, logo, SHOTS)
-        odds = PO.simulate(GAMES)
-        for conf in ("AFC", "NFC"):
-            body += render(f"{conf} Playoff Odds", *PO.conference_table(GAMES, conf, odds),
-                           note="10,000 simulations of the rest of the season using my rating model")
+body += V.tabs_card("Teams", tabs_from([("Power rankings","power"),("Standings","standings"),
+                    ("Efficiency (EPA)","season_epa"),("Schedule strength","sos")]), "teams", cell)
+body += V.tabs_card("Players", tabs_from([("Passing","season_passing"),("Rushing","season_rushing"),
+                    ("Receiving","season_receiving"),("Usage","season_usage"),("QB efficiency","season_qb"),
+                    ("Fantasy","season_fantasy")]), "players", cell)
 sections += f'<section id="season" class="pane">{body}</section>'
+
+# Model page: record, next picks, playoff odds, betting, props
+next_wk = min((g["week"] for g in GAMES if g["hs"] is None), default=None)
+body = render("Model vs Vegas", *P.accuracy_table(GAMES),
+              note="Locked picks are saved before kickoff and never changed. Backtested picks re-run past weeks using only earlier games.")
+if next_wk and next_wk > latest:
+    body += V.games_html(GAMES, next_wk, logo).replace('<h2 class="sec">Games', f'<h2 class="sec">Week {next_wk} picks', 1)
+odds = PO.simulate(GAMES)
+body += V.tabs_card("Playoff odds", [(c, *PO.conference_table(GAMES, c, odds)) for c in ("AFC", "NFC")],
+                    "odds", cell, note="10,000 simulations of the rest of the season using my rating model.")
+body += V.tabs_card("Betting results", tabs_from([("Against the spread","ats"),("Favorites and totals","vegas_summary")]),
+                    "bets", cell)
+prop_tabs = []
+line_weeks = [w for w in range(1, 23) if os.path.exists(OD.lines_path(w))]
+if line_weeks:
+    prop_tabs.append(("Picks vs sportsbooks", *PR.prop_record(PSTATS, line_weeks)))
+prop_tabs.append(("Projection accuracy", *PR.backtest(PSTATS, GAMES)))
+body += V.tabs_card("Player props", prop_tabs, "propsrec", cell,
+                    note="How my player projections do against DraftKings and FanDuel lines, and against a plain season average.")
+if next_wk and next_wk > latest:
+    body += PV.props_html(PR.graded(PSTATS, next_wk), next_wk, logo, SHOTS)
+sections += f'<section id="model" class="pane">{body}</section>'
 
 css = open("style.css").read()
 updated = datetime.datetime.now().strftime("%B %d, %Y")
 page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI NFL Recap</title><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
-<header><div class="wrap"><div class="kicker">2026 NFL Season</div><h1>AI NFL Recap</h1>
-<p>Stats from SQL · Summaries written by AI and verified against the data</p></div></header>
-<div class="bar"><div class="wrap"><select id="pick" onchange="show(this.value)">{options}</select>
-<span class="upd">Updated {updated}</span></div></div>
+<title>AI NFL Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
+<header><div class="wrap"><div class="brand">AI NFL Recap<small>2026 season results, picks and projections from my own model</small></div>
+<nav class="views"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button></nav>
+</div></header>
+<div class="wrap"><div class="weeks" id="weeks">{chips}</div><p class="upd">Updated {updated}</p></div>
 <main class="wrap">{sections}</main>
 <footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse</footer>
 <script>
 let charts = {{}};
+if (window.Chart) {{ Chart.defaults.font.family = 'Barlow, sans-serif'; Chart.defaults.color = '#627D98'; }}
 function avg(a){{return a.reduce((x,y)=>x+y,0)/a.length}}
 function drawTiers(){{
   if (charts.tiers || typeof Chart === "undefined") return;
@@ -188,17 +196,25 @@ function drawTeam(t){{
   if (charts.line) charts.line.destroy();
   charts.line = new Chart(document.getElementById("teamline"), {{type:"line",
     data:{{labels:g.map(r=>"Wk "+r[0]), datasets:[
-      {{label:"Scored", data:g.map(r=>r[1]), borderColor:"#1d4e89", backgroundColor:"#1d4e89", tension:.3}},
-      {{label:"Allowed", data:g.map(r=>r[2]), borderColor:"#d50a0a", backgroundColor:"#d50a0a", tension:.3}}]}},
+      {{label:"Scored", data:g.map(r=>r[1]), borderColor:"#2F7D4A", backgroundColor:"#2F7D4A", tension:.3}},
+      {{label:"Allowed", data:g.map(r=>r[2]), borderColor:"#C2412D", backgroundColor:"#C2412D", tension:.3}}]}},
     options:{{maintainAspectRatio:false, scales:{{y:{{beginAtZero:true,title:{{display:true,text:"Points"}}}}}}}}}});
 }}
 function ptab(b,id){{const c=b.closest(".card");c.querySelectorAll(".ppane").forEach(p=>p.style.display=p.id==id?"block":"none");c.querySelectorAll(".ptab").forEach(x=>x.classList.toggle("on",x==b))}}
+let curWeek = 'w{latest}';
+function showAll(b){{b.previousElementSibling.classList.add('open');b.remove()}}
 function show(id){{
   document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none');
   window.scrollTo(0,0);
   if (id=="season") {{ drawTiers(); if(!charts.line) drawTeam(document.getElementById("teampick").value); }}
 }}
-show('w{latest}');document.getElementById('pick').value='w{latest}';</script>
+function pickWeek(w){{curWeek=w;document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==w));go('week')}}
+function go(v){{
+  document.querySelectorAll('nav.views button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+  document.getElementById('weeks').style.display = v=='week' ? 'flex' : 'none';
+  show(v=='week' ? curWeek : v);
+}}
+pickWeek(curWeek);</script>
 </body></html>"""
 open("index.html", "w").write(page)
 print("Built page with", latest, "weeks + season")
