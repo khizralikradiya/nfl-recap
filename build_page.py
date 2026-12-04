@@ -1,12 +1,12 @@
 import duckdb, markdown, re, os, datetime, html
 
-WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),
+WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
           ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),
           ("Fantasy MVPs","fantasy"),("Breakout Players","breakouts")]
-SEASON = [("Standings","standings"),("Passing Leaders","season_passing"),
+SEASON = [("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
           ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),
           ("Fantasy Leaders","season_fantasy")]
-TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup"}
+TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered"}
 
 def md(t): return markdown.markdown(re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", t))
 def connect(wk=None):
