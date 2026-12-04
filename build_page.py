@@ -1,6 +1,8 @@
 import duckdb, markdown, re, os, datetime, html, json
 import predict as P
 import playoffs as PO
+import props as PR
+import odds as OD
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
           ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),("Target Share Leaders","usage_week"),
@@ -11,6 +13,13 @@ SEASON = [("Power Rankings","power"),("Strength of Schedule","sos"),("Standings"
 TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered", "Model Pick"}
 GAMES = P.load_games()
 LOCKED_WEEK = P.lock_picks(GAMES)   # save next week's picks before kickoff
+PSTATS = PR.load_stats()
+PROP_WEEK = PR.lock_props(PSTATS, GAMES)   # save next week's player projections before kickoff
+if PROP_WEEK:
+    try:
+        OD.fetch_lines(GAMES, PROP_WEEK)     # sportsbook prop lines (needs ODDS_API_KEY)
+    except Exception as e:
+        print("odds: could not fetch prop lines:", e)
 
 def md(t): return markdown.markdown(re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", t))
 def connect(wk=None):
@@ -95,6 +104,10 @@ for wk in range(latest, 0, -1):
         if f == "vegas_week":
             body += render("Model Picks", *P.picks_table(GAMES, wk),
                            note="My rating model's picks, made using only games before this week")
+            pc, pr = PR.props_table(PSTATS, wk)
+            if pr:
+                body += render("Player Projections", pc, pr,
+                               note="Locked before kickoff. Line = DraftKings/FanDuel average. Edge = my projection minus the line.")
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
     total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
     tag = f" (in progress · {played}/{total} games)" if played < total else ""
@@ -109,6 +122,16 @@ for title, f in SEASON:
                        note="Locked = saved before kickoff and never changed. Backtested = past weeks re-run using only earlier games.")
         if next_wk:
             body += render(f"Model Picks · Week {next_wk}", *P.picks_table(GAMES, next_wk))
+        body += render("Projection Accuracy", *PR.backtest(PSTATS, GAMES),
+                       note="Average miss per player, Weeks 4+ (lower is better), vs just using the season average")
+        line_weeks = [w for w in range(1, 23) if os.path.exists(OD.lines_path(w))]
+        if line_weeks:
+            body += render("Prop Picks vs Sportsbooks", *PR.prop_record(PSTATS, line_weeks),
+                           note="Over/under picks from my projections against DraftKings/FanDuel lines")
+        if next_wk and next_wk > latest:
+            pc, pr = PR.props_table(PSTATS, next_wk)
+            if pr:
+                body += render(f"Player Projections · Week {next_wk}", pc, pr)
         odds = PO.simulate(GAMES)
         for conf in ("AFC", "NFC"):
             body += render(f"{conf} Playoff Odds", *PO.conference_table(GAMES, conf, odds),
