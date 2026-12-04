@@ -1,11 +1,12 @@
-import duckdb, markdown, re, os, datetime
+import duckdb, markdown, re, os, datetime, html
 
-WEEKLY = [("Scores","recap"),("Biggest margins","margins"),("Upsets","upsets"),
-          ("Top passers","passers"),("Top rushers","rushers"),("Top receivers","receivers"),
-          ("Fantasy MVPs","fantasy"),("Breakout players","breakouts")]
-SEASON = [("Standings","standings"),("Passing leaders","season_passing"),
-          ("Rushing leaders","season_rushing"),("Receiving leaders","season_receiving"),
-          ("Fantasy leaders","season_fantasy")]
+WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),
+          ("Top Passers","passers"),("Top Rushers","rushers"),("Top Receivers","receivers"),
+          ("Fantasy MVPs","fantasy"),("Breakout Players","breakouts")]
+SEASON = [("Standings","standings"),("Passing Leaders","season_passing"),
+          ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),
+          ("Fantasy Leaders","season_fantasy")]
+TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup"}
 
 def md(t): return markdown.markdown(re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", t))
 def connect(wk=None):
@@ -13,35 +14,82 @@ def connect(wk=None):
     con.execute(f"CREATE VIEW games AS SELECT * FROM 'games.csv' {w}")
     con.execute(f"CREATE VIEW stats AS SELECT * FROM 'player_stats.csv' {w}")
     return con
-def table(con, f):
-    rel = con.sql(open(f + ".sql").read())
-    head = "".join("<th>" + c + "</th>" for c in rel.columns)
-    rows = "".join("<tr>" + "".join("<td>" + ("" if v is None else str(v)) + "</td>" for v in r) + "</tr>" for r in rel.fetchall())
-    return "<table><tr>" + head + "</tr>" + rows + "</table>"
-def recap(path): return md(open(path).read()) if os.path.exists(path) else ""
+try:
+    logos = dict(duckdb.sql("SELECT team_abbr, team_logo_espn FROM 'teams.csv'").fetchall())
+except Exception:
+    logos = {}
+def logo(t): return f'<img class="logo" src="{logos[t]}" alt="">' if t in logos else ""
+def team_cell(v):
+    s = str(v)
+    if " @ " in s:
+        a, h = s.split(" @ "); return f"{logo(a)}{a} @ {logo(h)}{h}"
+    return f"{logo(s)}{s}" if s in logos else html.escape(s)
+def table(con, f, title):
+    rel = con.sql(open(f + ".sql").read()); cols = rel.columns; rows = rel.fetchall()
+    if not rows:
+        body = '<p class="empty">No data for this week.</p>'
+    else:
+        head = "".join(f"<th>{c}</th>" for c in cols)
+        trs = ""
+        for r in rows:
+            tds = ""
+            for c, v in zip(cols, r):
+                v = "—" if v is None else v
+                tds += f"<td>{team_cell(v) if c in TEAM_COLS else html.escape(str(v))}</td>"
+            trs += f"<tr>{tds}</tr>"
+        body = f'<div class="tbl"><table><tr>{head}</tr>{trs}</table></div>'
+    return f'<div class="card"><h2 class="sec">{title}</h2>{body}</div>'
+def recap_card(path):
+    if not os.path.exists(path): return ""
+    return f'<div class="card recap"><div class="label">AI Recap · verified against the data</div>{md(open(path).read())}</div>'
+def highlights(con, wk):
+    g = con.sql(f"""SELECT away_team, away_score, home_team, home_score FROM games
+        WHERE week = {wk} AND home_score IS NOT NULL
+        ORDER BY ABS(home_score - away_score), gameday LIMIT 1""").fetchall()
+    p = con.sql(f"""SELECT player_display_name, position, team, headshot_url,
+        ROUND(fantasy_points_ppr, 1),
+        COALESCE(passing_yards,0) + COALESCE(rushing_yards,0) + COALESCE(receiving_yards,0),
+        COALESCE(passing_tds,0) + COALESCE(rushing_tds,0) + COALESCE(receiving_tds,0)
+        FROM stats WHERE week = {wk} ORDER BY fantasy_points_ppr DESC NULLS LAST LIMIT 1""").fetchall()
+    out = ""
+    if g:
+        a, asc, h, hsc = g[0]
+        out += (f'<div class="card"><div class="label">Game of the Week</div><div class="score">'
+                f'<span class="team">{logo(a)}{a}</span><span>{asc} – {hsc}</span>'
+                f'<span class="team">{h}{logo(h)}</span></div><p class="sub">Closest finish of the week</p></div>')
+    if p:
+        n, pos, t, img, pts, yds, td = p[0]
+        out += (f'<div class="card"><div class="label">Player of the Week</div><div class="player">'
+                f'<img class="head" src="{img or ""}" alt=""><div><b>{html.escape(n)}</b><br>'
+                f'{pos} · {logo(t)}{t}<br>{pts} PPR pts · {yds} yds · {td} TD</div></div></div>')
+    return f'<div class="hl">{out}</div>'
 
 latest = connect().sql("SELECT MAX(week) FROM games WHERE home_score IS NOT NULL").fetchall()[0][0]
 sections, options = "", '<option value="season">Full Season</option>'
 for wk in range(latest, 0, -1):
-    con = connect(wk); body = recap(f"recaps/week-{wk:02d}.md")
-    for title, f in WEEKLY: body += "<h3>" + title + "</h3>" + table(con, f)
-    sections += '<section id="w' + str(wk) + '" class="pane">' + body + "</section>"
-    options += '<option value="w' + str(wk) + '">Week ' + str(wk) + "</option>"
-con = connect(); body = recap("recaps/season.md")
-for title, f in SEASON: body += "<h3>" + title + "</h3>" + table(con, f)
-sections += '<section id="season" class="pane">' + body + "</section>"
+    con = connect(wk)
+    body = highlights(con, wk) + recap_card(f"recaps/week-{wk:02d}.md")
+    for title, f in WEEKLY: body += table(con, f, title)
+    sections += f'<section id="w{wk}" class="pane">{body}</section>'
+    options += f'<option value="w{wk}">Week {wk}</option>'
+con = connect()
+body = recap_card("recaps/season.md")
+for title, f in SEASON: body += table(con, f, title)
+sections += f'<section id="season" class="pane">{body}</section>'
 
-css = """body{font-family:-apple-system,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}
-h1{color:#013369}h3{color:#D50A0A;margin-top:28px}.meta{color:#777;font-size:14px}
-select{font-size:16px;padding:6px 10px;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}th{background:#f4f6fa}"""
-js = "function show(id){document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none')}"
+css = open("style.css").read()
 updated = datetime.datetime.now().strftime("%B %d, %Y")
-page = ('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-  '<title>AI NFL Recap</title><style>' + css + '</style></head><body>'
-  '<h1>AI NFL Recap</h1><p class="meta">Updated ' + updated + ' · Stats from SQL · Summaries by AI, verified against the data</p>'
-  '<select id="pick" onchange="show(this.value)">' + options + '</select>' + sections +
-  '<hr><p class="meta">Built by Khizrali Kradiya · SQL + DuckDB + Gemini API · Data: nflverse</p>'
-  '<script>' + js + "show('w" + str(latest) + "');document.getElementById('pick').value='w" + str(latest) + "';</script></body></html>")
+page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI NFL Recap</title><style>{css}</style></head><body>
+<header><div class="wrap"><div class="kicker">2026 NFL Season</div><h1>AI NFL Recap</h1>
+<p>Stats from SQL · Summaries written by AI and verified against the data</p></div></header>
+<div class="bar"><div class="wrap"><select id="pick" onchange="show(this.value)">{options}</select>
+<span class="upd">Updated {updated}</span></div></div>
+<main class="wrap">{sections}</main>
+<footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse</footer>
+<script>function show(id){{document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none');window.scrollTo(0,0)}}
+show('w{latest}');document.getElementById('pick').value='w{latest}';</script>
+</body></html>"""
 open("index.html", "w").write(page)
 print("Built page with", latest, "weeks + season")

@@ -11,3 +11,7 @@ stats = nfl.load_player_stats([SEASON])
 stats.write_csv("player_stats.csv")
 
 print("Games:", games.shape, "| Player stats:", stats.shape)
+
+teams = nfl.load_teams()
+teams.write_csv("teams.csv")
+print("Teams:", teams.shape)
