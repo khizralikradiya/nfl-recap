@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 10 * * *"   # every day, about 4:17 AM Central (after nflverse updates overnight)
   workflow_dispatch:         # adds a "Run workflow" button on GitHub
+    inputs:
+      refresh_season:
+        description: "Rewrite the AI season summary (tests the Gemini key)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write            # lets the job commit the updated site
@@ -34,6 +39,7 @@ jobs:
       - name: AI recaps (only when a week finishes)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REFRESH_SEASON: ${{ inputs.refresh_season }}
         run: python auto.py
 
       - name: Lock picks and props, pull prop lines, build the site
