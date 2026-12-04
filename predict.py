@@ -132,7 +132,7 @@ def grade(p):
     return model_ok, vegas_ok, ats
 
 def picks_table(games, week):
-    cols = ["Matchup", "Model Line", "Vegas Line", "Model Pick", "Final", "Result", "Pick Made"]
+    cols = ["Matchup", "Model Line", "Vegas Line", "Model Pick", "Final", "Result"]
     rows = []
     for p in predictions(games, week):
         pick = p["home"] if p["model"] > 0 else p["away"]
@@ -140,7 +140,7 @@ def picks_table(games, week):
         ok, _, _ = grade(p)
         result = "Upcoming" if p["hs"] is None else ("Tie" if ok is None else ("✓" if ok else "✗"))
         rows.append([f"{p['away']} @ {p['home']}", line_text(p["home"], p["away"], p["model"]),
-                     line_text(p["home"], p["away"], p["spread"]), pick, final, result, p["status"]])
+                     line_text(p["home"], p["away"], p["spread"]), pick, final, result])
     return cols, rows
 
 def accuracy_table(games, start_week=3):
