@@ -4,6 +4,7 @@ import playoffs as PO
 import props as PR
 import odds as OD
 import props_view as PV
+import views as V
 SHOTS = PV.headshots()
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
@@ -12,6 +13,8 @@ WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),(
 SEASON = [("Power Rankings","power"),("Strength of Schedule","sos"),("Standings","standings"),("Against the Spread","ats"),("Favorites & Totals","vegas_summary"),("Passing Leaders","season_passing"),
           ("Rushing Leaders","season_rushing"),("Receiving Leaders","season_receiving"),("Usage Leaders (WOPR)","season_usage"),("QB Efficiency","season_qb"),
           ("Fantasy Leaders","season_fantasy"),("Fantasy Buy Low","buy_low"),("Fantasy Sell High","sell_high")]
+PLAYER_TABS = [("Passing","passers"),("Rushing","rushers"),("Receiving","receivers"),
+               ("Target Share","usage_week"),("Fantasy","fantasy"),("Breakouts","breakouts")]
 TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered", "Model Pick"}
 GAMES = P.load_games()
 LOCKED_WEEK = P.lock_picks(GAMES)   # save next week's picks before kickoff
@@ -33,6 +36,9 @@ try:
     logos = dict(duckdb.sql("SELECT team_abbr, team_logo_espn FROM 'teams.csv'").fetchall())
 except Exception:
     logos = {}
+def cell(c, v):
+    v = "—" if v is None else v
+    return team_cell(v) if c in TEAM_COLS else html.escape(str(v))
 def logo(t): return f'<img class="logo" src="{logos[t]}" alt="">' if t in logos else ""
 def team_cell(v):
     s = str(v)
@@ -101,12 +107,13 @@ sections, options = "", '<option value="season">Full Season</option>'
 for wk in range(latest, 0, -1):
     con = connect(wk)
     body = highlights(con, wk) + recap_card(f"recaps/week-{wk:02d}.md")
-    for title, f in WEEKLY:
-        body += table(con, f, title)
-        if f == "vegas_week":
-            body += render("Model Picks", *P.picks_table(GAMES, wk),
-                           note="My rating model's picks, made using only games before this week")
-            body += PV.props_html(PR.graded(PSTATS, wk), wk, logo, SHOTS)
+    body += V.games_html(GAMES, wk, logo)                     # scores, lines, upsets, model picks
+    body += PV.props_html(PR.graded(PSTATS, wk), wk, logo, SHOTS)
+    stat_tabs = []
+    for label, f in PLAYER_TABS:
+        rel = con.sql(open(f + ".sql").read())
+        stat_tabs.append((label, rel.columns, rel.fetchall()))
+    body += V.tabs_card("Player Stats", stat_tabs, f"ps{wk}", cell)
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
     total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
     tag = f" (in progress · {played}/{total} games)" if played < total else ""

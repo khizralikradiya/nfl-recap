@@ -20,7 +20,7 @@ def load_games(path="games.csv"):
         num = lambda x: None if x in ("", "NA") else float(x)
         rows.append({"week": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
                      "hs": num(r["home_score"]), "as": num(r["away_score"]),
-                     "spread": num(r["spread_line"]), "neutral": r["location"] == "Neutral",
+                     "spread": num(r["spread_line"]), "total": num(r["total_line"]), "neutral": r["location"] == "Neutral",
                      "gameday": r["gameday"], "gametime": r["gametime"]})
     return rows
 
