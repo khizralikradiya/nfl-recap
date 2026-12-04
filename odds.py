@@ -2,7 +2,8 @@
 
 Pulls DraftKings and FanDuel lines once per game, only for games that haven't
 kicked off, and saves them next to the locked projections (props/lines-week-XX.csv).
-Cost: 4 credits per game (4 stat markets x 1 region), so a 16-game week is ~64.
+Cost: 1 credit per stat market per game (7 markets), so a 16-game week is ~112.
+Each game+market is pulled once; a log in props/pulled-week-XX.csv prevents repeats.
 
 Your key is read from the ODDS_API_KEY environment variable. Never put it in code.
 """
@@ -11,7 +12,9 @@ import predict as P
 
 API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl"
 MARKETS = {"player_pass_yds": "Pass Yds", "player_rush_yds": "Rush Yds",
-           "player_reception_yds": "Rec Yds", "player_receptions": "Receptions"}
+           "player_reception_yds": "Rec Yds", "player_receptions": "Receptions",
+           "player_pass_tds": "Pass TDs", "player_pass_completions": "Completions",
+           "player_rush_attempts": "Rush Att"}
 BOOKS = "draftkings,fanduel"
 LINES_DIR = "props"
 
@@ -53,26 +56,35 @@ def fetch_lines(games, week, key=None):
         print("odds: no ODDS_API_KEY set, skipping prop lines")
         return
     path = lines_path(week)
-    have = set()
-    if os.path.exists(path):
-        have = {r["game"] for r in csv.DictReader(open(path))}
+    log = os.path.join(LINES_DIR, f"pulled-week-{week:02d}.csv")
+    pulled = set()                      # (game, market) pairs already paid for
+    if os.path.exists(log):
+        pulled = {(r["game"], r["market"]) for r in csv.DictReader(open(log))}
+    if os.path.exists(path):            # older files: count any stat we already have as pulled
+        back = {v: k for k, v in MARKETS.items()}
+        pulled |= {(r["game"], back[r["stat"]]) for r in csv.DictReader(open(path)) if r["stat"] in back}
+        pulled |= {(r["game"], m) for r in csv.DictReader(open(path))
+                   for m in ("player_pass_yds", "player_rush_yds", "player_reception_yds", "player_receptions")}
     now = datetime.datetime.now(P.ET)
     todo = {}
     for g in games:
         k = P.kickoff(g)
-        if g["week"] == week and g["hs"] is None and k and k > now and f"{g['away']}@{g['home']}" not in have:
-            todo[(g["away"], g["home"])] = g
+        game = f"{g['away']}@{g['home']}"
+        need = [m for m in MARKETS if (game, m) not in pulled]
+        if g["week"] == week and g["hs"] is None and k and k > now and need:
+            todo[(g["away"], g["home"])] = need
     if not todo:
         return
     abbr = team_abbrs()
     events, left = get(f"{API}/events", {"apiKey": key})          # listing events is free
-    rows = []
+    rows, logged = [], []
     for e in events:
         a, h = abbr.get(e["away_team"]), abbr.get(e["home_team"])
         if (a, h) not in todo:
             continue
+        need = todo[(a, h)]
         data, left = get(f"{API}/events/{e['id']}/odds",
-                         {"apiKey": key, "markets": ",".join(MARKETS), "bookmakers": BOOKS,
+                         {"apiKey": key, "markets": ",".join(need), "bookmakers": BOOKS,
                           "oddsFormat": "american"})
         found = {}
         for b in data.get("bookmakers", []):
@@ -81,6 +93,7 @@ def fetch_lines(games, week, key=None):
                 for o in m.get("outcomes", []):
                     if stat and o.get("name") == "Over" and o.get("point") is not None:
                         found.setdefault((o["description"], stat), []).append(o["point"])
+        logged.extend([[f"{a}@{h}", m] for m in need])
         for (player, stat), pts in found.items():
             rows.append([week, f"{a}@{h}", player, norm(player), stat, round(sum(pts) / len(pts), 1), len(pts),
                          now.strftime("%Y-%m-%d %H:%M ET")])
@@ -92,4 +105,11 @@ def fetch_lines(games, week, key=None):
             if first:
                 w.writerow(["week", "game", "player", "player_norm", "stat", "line", "books", "pulled_at"])
             w.writerows(rows)
+    if logged:
+        first = not os.path.exists(log)
+        with open(log, "a", newline="") as f:
+            w = csv.writer(f)
+            if first:
+                w.writerow(["game", "market"])
+            w.writerows(logged)
     print(f"odds: saved {len(rows)} prop lines for week {week}; credits left this month: {left}")

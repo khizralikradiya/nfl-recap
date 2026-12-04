@@ -335,3 +335,93 @@ week,game,player,player_norm,stat,line,books,pulled_at
 13,DAL@SEA,Jadarian Price,jadarian price,Rush Yds,31.0,2,2026-12-04 02:11 ET
 13,DAL@SEA,Dak Prescott,dak prescott,Rush Yds,7.5,2,2026-12-04 02:11 ET
 13,DAL@SEA,Sam Darnold,sam darnold,Rush Yds,4.5,2,2026-12-04 02:11 ET
+13,DET@ATL,Jared Goff,jared goff,Completions,21.5,1,2026-12-04 02:32 ET
+13,DET@ATL,Michael Penix Jr.,michael penix,Completions,20.5,1,2026-12-04 02:32 ET
+13,DET@ATL,Jared Goff,jared goff,Pass TDs,2.5,2,2026-12-04 02:32 ET
+13,DET@ATL,Michael Penix Jr.,michael penix,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,DET@ATL,Jahmyr Gibbs,jahmyr gibbs,Rush Att,20.5,1,2026-12-04 02:32 ET
+13,DET@ATL,Bijan Robinson,bijan robinson,Rush Att,19.5,1,2026-12-04 02:32 ET
+13,JAX@CHI,Trevor Lawrence,trevor lawrence,Completions,19.5,1,2026-12-04 02:32 ET
+13,JAX@CHI,Caleb Williams,caleb williams,Completions,18.5,1,2026-12-04 02:32 ET
+13,JAX@CHI,Trevor Lawrence,trevor lawrence,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,JAX@CHI,Caleb Williams,caleb williams,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,JAX@CHI,D'Andre Swift,dandre swift,Rush Att,12.5,1,2026-12-04 02:32 ET
+13,JAX@CHI,Kyle Monangai,kyle monangai,Rush Att,8.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Joe Burrow,joe burrow,Completions,23.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Shedeur Sanders,shedeur sanders,Completions,18.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Joe Burrow,joe burrow,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,CIN@CLE,Shedeur Sanders,shedeur sanders,Pass TDs,1.0,2,2026-12-04 02:32 ET
+13,CIN@CLE,Quinshon Judkins,quinshon judkins,Rush Att,14.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Chase Brown,chase brown,Rush Att,11.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Samaje Perine,samaje perine,Rush Att,9.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Shedeur Sanders,shedeur sanders,Rush Att,4.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Dylan Sampson,dylan sampson,Rush Att,4.5,1,2026-12-04 02:32 ET
+13,CIN@CLE,Joe Burrow,joe burrow,Rush Att,3.5,1,2026-12-04 02:32 ET
+13,GB@NO,Jordan Love,jordan love,Completions,21.5,1,2026-12-04 02:32 ET
+13,GB@NO,Spencer Rattler,spencer rattler,Completions,21.5,1,2026-12-04 02:32 ET
+13,GB@NO,Jordan Love,jordan love,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,GB@NO,Spencer Rattler,spencer rattler,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,GB@NO,Josh Jacobs,josh jacobs,Rush Att,15.5,1,2026-12-04 02:32 ET
+13,GB@NO,Travis Etienne Jr.,travis etienne,Rush Att,12.5,1,2026-12-04 02:32 ET
+13,LAC@TB,Baker Mayfield,baker mayfield,Completions,19.5,1,2026-12-04 02:32 ET
+13,LAC@TB,Justin Herbert,justin herbert,Completions,16.5,1,2026-12-04 02:32 ET
+13,LAC@TB,Baker Mayfield,baker mayfield,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,LAC@TB,Justin Herbert,justin herbert,Pass TDs,0.5,2,2026-12-04 02:32 ET
+13,LAC@TB,Bucky Irving,bucky irving,Rush Att,20.5,1,2026-12-04 02:32 ET
+13,LAC@TB,Omarion Hampton,omarion hampton,Rush Att,16.5,1,2026-12-04 02:32 ET
+13,SF@NYG,Brock Purdy,brock purdy,Completions,20.5,1,2026-12-04 02:32 ET
+13,SF@NYG,J.J. McCarthy,jj mccarthy,Completions,18.5,1,2026-12-04 02:32 ET
+13,SF@NYG,Brock Purdy,brock purdy,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,SF@NYG,J.J. McCarthy,jj mccarthy,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,SF@NYG,Christian McCaffrey,christian mccaffrey,Rush Att,14.5,1,2026-12-04 02:32 ET
+13,SF@NYG,Kaelon Black,kaelon black,Rush Att,7.5,1,2026-12-04 02:32 ET
+13,WAS@TEN,Cam Ward,cam ward,Completions,19.5,1,2026-12-04 02:32 ET
+13,WAS@TEN,Jayden Daniels,jayden daniels,Completions,18.5,1,2026-12-04 02:32 ET
+13,WAS@TEN,Jayden Daniels,jayden daniels,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,WAS@TEN,Cam Ward,cam ward,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,WAS@TEN,Tony Pollard,tony pollard,Rush Att,20.5,1,2026-12-04 02:32 ET
+13,WAS@TEN,Jacory Croskey-Merritt,jacory croskeymerritt,Rush Att,14.5,1,2026-12-04 02:32 ET
+13,WAS@TEN,Jayden Daniels,jayden daniels,Rush Att,5.5,1,2026-12-04 02:32 ET
+13,PHI@ARI,Joe Milton,joe milton,Completions,18.5,1,2026-12-04 02:32 ET
+13,PHI@ARI,Kedon Slovis,kedon slovis,Completions,17.5,1,2026-12-04 02:32 ET
+13,PHI@ARI,Joe Milton,joe milton,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,PHI@ARI,Kedon Slovis,kedon slovis,Pass TDs,0.5,2,2026-12-04 02:32 ET
+13,PHI@ARI,Tyler Allgeier,tyler allgeier,Rush Att,17.5,1,2026-12-04 02:32 ET
+13,PHI@ARI,Saquon Barkley,saquon barkley,Rush Att,14.5,1,2026-12-04 02:32 ET
+13,PHI@ARI,Joe Milton,joe milton,Rush Att,5.5,1,2026-12-04 02:32 ET
+13,MIA@DEN,Bo Nix,bo nix,Completions,19.5,1,2026-12-04 02:32 ET
+13,MIA@DEN,Kyle McCord,kyle mccord,Completions,15.5,1,2026-12-04 02:32 ET
+13,MIA@DEN,Bo Nix,bo nix,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,MIA@DEN,Kyle McCord,kyle mccord,Pass TDs,0.5,2,2026-12-04 02:32 ET
+13,MIA@DEN,Jonah Coleman,jonah coleman,Rush Att,19.5,1,2026-12-04 02:32 ET
+13,MIA@DEN,Ollie Gordon II,ollie gordon,Rush Att,15.5,1,2026-12-04 02:32 ET
+13,BUF@NE,Josh Allen,josh allen,Completions,18.5,1,2026-12-04 02:32 ET
+13,BUF@NE,Tommy DeVito,tommy devito,Completions,17.5,1,2026-12-04 02:32 ET
+13,BUF@NE,Josh Allen,josh allen,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,BUF@NE,Tommy DeVito,tommy devito,Pass TDs,0.5,2,2026-12-04 02:32 ET
+13,BUF@NE,James Cook,james cook,Rush Att,19.5,1,2026-12-04 02:32 ET
+13,BUF@NE,Rhamondre Stevenson,rhamondre stevenson,Rush Att,13.5,1,2026-12-04 02:32 ET
+13,BUF@NE,Josh Allen,josh allen,Rush Att,6.5,1,2026-12-04 02:32 ET
+13,BUF@NE,Corey Kiner,corey kiner,Rush Att,5.5,1,2026-12-04 02:32 ET
+13,CAR@MIN,Kirk Cousins,kirk cousins,Completions,21.5,1,2026-12-04 02:32 ET
+13,CAR@MIN,Bryce Young,bryce young,Completions,20.5,1,2026-12-04 02:32 ET
+13,CAR@MIN,Kirk Cousins,kirk cousins,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,CAR@MIN,Bryce Young,bryce young,Pass TDs,0.5,2,2026-12-04 02:32 ET
+13,CAR@MIN,Chuba Hubbard,chuba hubbard,Rush Att,17.5,1,2026-12-04 02:32 ET
+13,CAR@MIN,Jordan Mason,jordan mason,Rush Att,13.5,1,2026-12-04 02:32 ET
+13,CAR@MIN,Aaron Jones,aaron jones,Rush Att,9.5,1,2026-12-04 02:32 ET
+13,HOU@PIT,C.J. Stroud,cj stroud,Completions,19.5,1,2026-12-04 02:32 ET
+13,HOU@PIT,Mason Rudolph,mason rudolph,Completions,15.5,1,2026-12-04 02:32 ET
+13,HOU@PIT,C.J. Stroud,cj stroud,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,HOU@PIT,Mason Rudolph,mason rudolph,Pass TDs,0.5,2,2026-12-04 02:32 ET
+13,HOU@PIT,Jaylen Warren,jaylen warren,Rush Att,16.5,1,2026-12-04 02:32 ET
+13,HOU@PIT,David Montgomery,david montgomery,Rush Att,13.5,1,2026-12-04 02:32 ET
+13,HOU@PIT,Rico Dowdle,rico dowdle,Rush Att,9.5,1,2026-12-04 02:32 ET
+13,HOU@PIT,Woody Marks,woody marks,Rush Att,7.5,1,2026-12-04 02:32 ET
+13,DAL@SEA,Dak Prescott,dak prescott,Completions,23.5,1,2026-12-04 02:32 ET
+13,DAL@SEA,Sam Darnold,sam darnold,Completions,20.5,1,2026-12-04 02:32 ET
+13,DAL@SEA,Sam Darnold,sam darnold,Pass TDs,2.0,2,2026-12-04 02:32 ET
+13,DAL@SEA,Dak Prescott,dak prescott,Pass TDs,1.5,2,2026-12-04 02:32 ET
+13,DAL@SEA,Javonte Williams,javonte williams,Rush Att,16.5,1,2026-12-04 02:32 ET
+13,DAL@SEA,Zach Charbonnet,zach charbonnet,Rush Att,16.5,1,2026-12-04 02:32 ET
+13,DAL@SEA,Jadarian Price,jadarian price,Rush Att,8.5,1,2026-12-04 02:32 ET

@@ -8,7 +8,7 @@ def headshots(path="player_stats.csv"):
             shots[r["player_id"]] = r["headshot_url"]
     return shots
 
-STAT_ORDER = ["Pass Yds", "Rush Yds", "Rec Yds", "Receptions"]
+STAT_ORDER = ["Pass Yds", "Pass TDs", "Completions", "Rush Yds", "Rush Att", "Rec Yds", "Receptions"]
 
 def _badge(r):
     if r["pick"] is None:

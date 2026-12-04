@@ -18,7 +18,8 @@ import predict as P
 PROPS_DIR = "props"
 STATS = [("QB", "passing_yards", "Pass Yds"), ("RB", "rushing_yards", "Rush Yds"),
          ("WR", "receiving_yards", "Rec Yds"), ("TE", "receiving_yards", "Rec Yds"),
-         ("WR", "receptions", "Receptions"), ("TE", "receptions", "Receptions")]
+         ("WR", "receptions", "Receptions"), ("TE", "receptions", "Receptions"),
+         ("QB", "passing_tds", "Pass TDs"), ("QB", "completions", "Completions"), ("RB", "carries", "Rush Att")]
 WEIGHTS = [0.4, 0.3, 0.2, 0.1]      # last game, 2 games ago, 3 ago, 4 ago
 SHRINK = {"Rush Yds": 0.5}           # how much to trust the opponent adjustment
 DEFAULT_SHRINK = 0.25
@@ -31,7 +32,7 @@ def load_stats(path="player_stats.csv"):
             continue
         rows.append({"id": r["player_id"], "name": r["player_display_name"], "pos": r["position"],
                      "team": r["team"], "opp": r["opponent_team"], "week": int(r["week"]),
-                     **{c: num(r[c]) for c in ("passing_yards", "attempts", "rushing_yards",
+                     **{c: num(r[c]) for c in ("passing_yards", "attempts", "completions", "passing_tds", "rushing_yards",
                                                "carries", "receiving_yards", "receptions", "targets")}})
     return rows
 
@@ -89,7 +90,8 @@ def project(stats, games, week, min_games=3):
     return out
 
 # keep the props list focused on meaningful roles
-MIN_PROJ = {"Pass Yds": 150, "Rush Yds": 35, "Rec Yds": 35, "Receptions": 3}
+MIN_PROJ = {"Pass Yds": 150, "Rush Yds": 35, "Rec Yds": 35, "Receptions": 3,
+            "Pass TDs": 0.8, "Completions": 14, "Rush Att": 8}
 
 def lock_path(week):
     return os.path.join(PROPS_DIR, f"week-{week:02d}.csv")
@@ -129,8 +131,9 @@ def load_locked(week):
     return list(csv.DictReader(open(path))) if os.path.exists(path) else []
 
 def actual_value(stats, pid, week, stat):
-    col = {"Pass Yds": "passing_yards", "Rush Yds": "rushing_yards",
-           "Rec Yds": "receiving_yards", "Receptions": "receptions"}[stat]
+    col = {"Pass Yds": "passing_yards", "Rush Yds": "rushing_yards", "Rec Yds": "receiving_yards",
+           "Receptions": "receptions", "Pass TDs": "passing_tds", "Completions": "completions",
+           "Rush Att": "carries"}[stat]
     for s in stats:
         if s["id"] == pid and s["week"] == week:
             return s[col]
@@ -157,7 +160,7 @@ def graded(stats, week):
 def props_table(stats, week):
     """Locked projections for a week, with the sportsbook line, our pick, and the result."""
     rows = graded(stats, week)
-    order = {"Pass Yds": 0, "Rush Yds": 1, "Rec Yds": 2, "Receptions": 3}
+    order = {"Pass Yds": 0, "Pass TDs": 1, "Completions": 2, "Rush Yds": 3, "Rush Att": 4, "Rec Yds": 5, "Receptions": 6}
     rows.sort(key=lambda r: (r["line"] is None, order[r["stat"]], -abs(r["proj"] - (r["line"] or r["proj"]))))
     cols = ["Player", "Team", "Opp", "Stat", "Projection", "Line", "Edge", "Pick", "Actual", "Result"]
     out = []
@@ -201,10 +204,10 @@ def backtest(stats, games, start_week=4):
             n[k] = n.get(k, 0) + 1
     cols = ["Stat", "Projections Tested", "Model Avg Miss", "Season-Avg Miss", "Improvement"]
     rows = []
-    for k in ("Pass Yds", "Rush Yds", "Rec Yds", "Receptions"):
+    for k in ("Pass Yds", "Pass TDs", "Completions", "Rush Yds", "Rush Att", "Rec Yds", "Receptions"):
         if n.get(k):
             m, b = err[k] / n[k], base[k] / n[k]
-            rows.append([k, n[k], round(m, 1), round(b, 1), f"{100 * (b - m) / b:.1f}%"])
+            rows.append([k, n[k], round(m, 2 if m < 5 else 1), round(b, 2 if b < 5 else 1), f"{100 * (b - m) / b:.1f}%"])
     return cols, rows
 
 if __name__ == "__main__":
