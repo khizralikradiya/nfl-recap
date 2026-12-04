@@ -1,5 +1,5 @@
-SELECT player_display_name, team, rushing_yards, rushing_tds
+SELECT player_display_name AS "Player", team AS "Team",
+       carries AS "Car", rushing_yards AS "Yds", rushing_tds AS "TD"
 FROM stats
 WHERE week = (SELECT MAX(week) FROM games WHERE home_score IS NOT NULL)
-ORDER BY rushing_yards DESC
-LIMIT 5;
+ORDER BY rushing_yards DESC LIMIT 5;

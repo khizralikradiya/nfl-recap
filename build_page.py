@@ -15,7 +15,7 @@ def connect(wk=None):
     return con
 def table(con, f):
     rel = con.sql(open(f + ".sql").read())
-    head = "".join("<th>" + c.replace("_", " ").title() + "</th>" for c in rel.columns)
+    head = "".join("<th>" + c + "</th>" for c in rel.columns)
     rows = "".join("<tr>" + "".join("<td>" + ("" if v is None else str(v)) + "</td>" for v in r) + "</tr>" for r in rel.fetchall())
     return "<table><tr>" + head + "</tr>" + rows + "</table>"
 def recap(path): return md(open(path).read()) if os.path.exists(path) else ""

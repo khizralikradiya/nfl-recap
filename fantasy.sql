@@ -1,7 +1,5 @@
-WITH latest AS (SELECT MAX(week) AS wk FROM games WHERE home_score IS NOT NULL)
-SELECT player_display_name, position, team,
-       ROUND(fantasy_points_ppr, 1) AS ppr_points
-FROM stats, latest
-WHERE week = latest.wk
-ORDER BY fantasy_points_ppr DESC
-LIMIT 10;
+SELECT player_display_name AS "Player", position AS "Pos", team AS "Team",
+       ROUND(fantasy_points_ppr, 1) AS "PPR Pts"
+FROM stats
+WHERE week = (SELECT MAX(week) FROM games WHERE home_score IS NOT NULL)
+ORDER BY fantasy_points_ppr DESC LIMIT 10;

@@ -1,4 +1,4 @@
-SELECT MAX(player_display_name) AS player, MAX(team) AS team,
-       SUM(rushing_yards) AS yards, SUM(rushing_tds) AS tds
+SELECT MAX(player_display_name) AS "Player", ARG_MAX(team, week) AS "Team",
+       SUM(rushing_yards) AS "Yds", SUM(rushing_tds) AS "TD"
 FROM stats WHERE season_type = 'REG'
-GROUP BY player_id ORDER BY yards DESC LIMIT 10;
+GROUP BY player_id ORDER BY "Yds" DESC LIMIT 10;
