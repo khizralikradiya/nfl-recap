@@ -71,7 +71,9 @@ for wk in range(latest, 0, -1):
     body = highlights(con, wk) + recap_card(f"recaps/week-{wk:02d}.md")
     for title, f in WEEKLY: body += table(con, f, title)
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
-    options += f'<option value="w{wk}">Week {wk}</option>'
+    total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
+    tag = f" (in progress · {played}/{total} games)" if played < total else ""
+    options += f'<option value="w{wk}">Week {wk}{tag}</option>'
 con = connect()
 body = recap_card("recaps/season.md")
 for title, f in SEASON: body += table(con, f, title)
