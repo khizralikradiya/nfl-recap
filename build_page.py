@@ -10,6 +10,7 @@ SEASON = [("Power Rankings","power"),("Strength of Schedule","sos"),("Standings"
           ("Fantasy Leaders","season_fantasy"),("Fantasy Buy Low","buy_low"),("Fantasy Sell High","sell_high")]
 TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered", "Model Pick"}
 GAMES = P.load_games()
+LOCKED_WEEK = P.lock_picks(GAMES)   # save next week's picks before kickoff
 
 def md(t): return markdown.markdown(re.sub(r"([^\n])\n(\* )", r"\1\n\n\2", t))
 def connect(wk=None):
@@ -105,7 +106,7 @@ for title, f in SEASON:
     body += table(con, f, title)
     if f == "power":
         body += render("Model vs Vegas", *P.accuracy_table(GAMES),
-                       note="How my rating model has done since Week 3, compared with the Vegas favorite")
+                       note="Locked = saved before kickoff and never changed. Backtested = past weeks re-run using only earlier games.")
         if next_wk:
             body += render(f"Model Picks · Week {next_wk}", *P.picks_table(GAMES, next_wk))
         odds = PO.simulate(GAMES)
