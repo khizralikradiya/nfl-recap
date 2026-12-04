@@ -7,6 +7,7 @@ def _line(team_fav, n):
 
 def game_card(p, logo):
     a, h = p["away"], p["home"]
+    lock_icon = ' <span title="Locked before kickoff">🔒</span>' if p["status"] != "Backtested" else ""
     played = p["hs"] is not None
     model_pick = h if p["model"] > 0 else a
     vegas = "—" if p["spread"] is None else _line(h if p["spread"] > 0 else a, p["spread"])
@@ -32,7 +33,7 @@ def game_card(p, logo):
         model_txt = f'{model_pick} {"✓" if ok else "✗" if ok is False else ""}'
         mcls = "ok" if ok else "bad" if ok is False else ""
         rows = (f'<div><span>Line</span>{vegas}</div><div><span>Covered</span>{covered or "—"}</div>'
-                f'<div><span>Total</span>{ou or "—"}</div><div><span>Model</span><b class="{mcls}">{model_txt}</b></div>')
+                f'<div><span>Total</span>{ou or "—"}</div><div><span>Model</span><b class="{mcls}">{model_txt}</b>{lock_icon}</div>')
         sc = lambda t, s: f'<div class="gteam{" win" if t == winner else ""}">{logo(t)}<span>{t}</span><b>{s:g}</b></div>'
         top = sc(a, p["as"]) + sc(h, p["hs"])
         status = "Final"
@@ -40,15 +41,13 @@ def game_card(p, logo):
         total_txt = "—" if p.get("total") is None else f'{p["total"]:g}'
         rows = (f'<div><span>Line</span>{vegas}</div>'
                 f'<div><span>Total</span>{total_txt}</div>'
-                f'<div><span>Model</span><b>{model_pick}</b></div><div><span>Model line</span>{P.line_text(h, a, p["model"])}</div>')
+                f'<div><span>Model</span><b>{model_pick}</b>{lock_icon}</div><div><span>Model line</span>{P.line_text(h, a, p["model"])}</div>')
         top = (f'<div class="gteam">{logo(a)}<span>{a}</span></div>'
                f'<div class="gteam">{logo(h)}<span>{h}</span></div>')
         k = P.kickoff(p)
         status = k.strftime("%a %-I:%M %p ET") if k else "Upcoming"
-    lock = "🔒 " if p["status"] != "Backtested" else ""
     return (f'<div class="gcard"><div class="ghead"><span>{status}</span>{"".join(tags)}</div>'
-            f'{top}<div class="gmeta">{rows}</div>'
-            f'<div class="gfoot">{lock}Model pick {p["status"].lower()}</div></div>')
+            f'{top}<div class="gmeta">{rows}</div></div>')
 
 def games_html(games, week, logo):
     preds = P.predictions(games, week)
