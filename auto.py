@@ -18,7 +18,17 @@ latest = max(complete) if complete else None
 
 def run(*args):
     print("running:", " ".join(args))
-    return subprocess.run([sys.executable, *args]).returncode == 0
+    r = subprocess.run([sys.executable, *args], capture_output=True, text=True)
+    print(r.stdout, r.stderr)
+    if r.returncode != 0:
+        lines = [l for l in (r.stdout + r.stderr).splitlines() if l.strip()]
+        print("::warning::" + " | ".join(lines[-3:])[:900])
+    return r.returncode == 0
+
+# Safe key check: shows only whether the key exists, its length and first 4 characters
+k = os.environ.get("GEMINI_API_KEY", "")
+print(f"::notice::Gemini key check: {'set' if k else 'MISSING'}, length {len(k)}, starts with '{k[:4]}'"
+      + (" (has spaces or quotes!)" if k != k.strip().strip('"').strip("'") else ""))
 
 new_recap = False
 if latest and not os.path.exists(f"recaps/week-{latest:02d}.md"):
