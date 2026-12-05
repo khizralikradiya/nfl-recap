@@ -1,0 +1,58 @@
+name: Pregame lines
+
+# Checks every 20 minutes. Only calls The Odds API (2 credits) when a game
+# kicks off within 50 minutes, so the saved line is the closing line.
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: nightly-update        # never runs at the same time as the nightly job
+  cancel-in-progress: false
+
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull lines if a game is about to start
+        id: lines
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          pip install -q certifi
+          python line_fix.py pregame
+
+      - name: Rebuild the site
+        if: steps.lines.outputs.pulled == 'true'
+        run: |
+          pip install -q -r requirements.txt
+          python build_page.py
+
+      - name: Save changes
+        if: steps.lines.outputs.pulled == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Pregame lines $(date -u +%Y-%m-%d\ %H:%M)"
+          git pull --rebase
+          git push
+
+      - name: Republish the site
+        if: steps.lines.outputs.pulled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

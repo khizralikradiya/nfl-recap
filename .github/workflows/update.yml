@@ -34,6 +34,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Get latest NFL data
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python get_data.py
 
       - name: AI recaps (only when a week finishes)

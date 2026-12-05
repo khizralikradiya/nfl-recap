@@ -16,6 +16,11 @@ teams = nfl.load_teams()
 teams.write_csv("teams.csv")
 print("Teams:", teams.shape)
 
+# Vegas lines: save sportsbook lines for upcoming games, then use the best line for every game
+import line_fix
+line_fix.pull(only_missing=True)
+line_fix.apply()
+
 # Team efficiency (EPA) from play-by-play data
 try:
     import get_epa

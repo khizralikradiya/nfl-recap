@@ -19,7 +19,7 @@ PROPS_DIR = "props"
 STATS = [("QB", "passing_yards", "Pass Yds"), ("RB", "rushing_yards", "Rush Yds"),
          ("WR", "receiving_yards", "Rec Yds"), ("TE", "receiving_yards", "Rec Yds"),
          ("WR", "receptions", "Receptions"), ("TE", "receptions", "Receptions"),
-         ("QB", "passing_tds", "Pass TDs"), ("QB", "completions", "Completions"), ("RB", "carries", "Rush Att")]
+         ("QB", "passing_tds", "Pass TDs")]
 WEIGHTS = [0.4, 0.3, 0.2, 0.1]      # last game, 2 games ago, 3 ago, 4 ago
 SHRINK = {"Rush Yds": 0.5}           # how much to trust the opponent adjustment
 DEFAULT_SHRINK = 0.25

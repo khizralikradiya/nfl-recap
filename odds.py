@@ -2,7 +2,7 @@
 
 Pulls DraftKings and FanDuel lines once per game, only for games that haven't
 kicked off, and saves them next to the locked projections (props/lines-week-XX.csv).
-Cost: 1 credit per stat market per game (7 markets), so a 16-game week is ~112.
+Cost: 1 credit per stat market per game (5 markets), so a 16-game week is ~80.
 Each game+market is pulled once; a log in props/pulled-week-XX.csv prevents repeats.
 
 Your key is read from the ODDS_API_KEY environment variable. Never put it in code.
@@ -13,8 +13,7 @@ import predict as P
 API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl"
 MARKETS = {"player_pass_yds": "Pass Yds", "player_rush_yds": "Rush Yds",
            "player_reception_yds": "Rec Yds", "player_receptions": "Receptions",
-           "player_pass_tds": "Pass TDs", "player_pass_completions": "Completions",
-           "player_rush_attempts": "Rush Att"}
+           "player_pass_tds": "Pass TDs"}
 BOOKS = "draftkings,fanduel"
 LINES_DIR = "props"
 
