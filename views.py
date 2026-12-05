@@ -50,7 +50,9 @@ def game_card(p, logo):
     if p.get("line_src"):
         book, when = p["line_src"]
         t = when.strftime("%a %-I:%M %p ET")
-        label = f"{book} closing line, {t}" if played else f"{book} line as of {t}"
+        k = P.kickoff(p)
+        closing = played and k is not None and (k - when).total_seconds() <= 3600
+        label = f"{book} closing line, {t}" if closing else f"{book} line as of {t}"
         src = f'<div class="gsrc">{label}</div>'
     return (f'<div class="gcard"><div class="ghead"><span>{status}</span>{"".join(tags)}</div>'
             f'{top}<div class="gmeta">{rows}</div>{src}</div>')

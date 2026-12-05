@@ -36,8 +36,20 @@ def norm(name):
     name = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", name)
     return " ".join(name.split())
 
-def team_abbrs(path="teams.csv"):
-    return {r["team_name"]: r["team_abbr"] for r in csv.DictReader(open(path))}
+def team_abbrs(path="teams.csv", schedule="games.csv"):
+    """Sportsbook team name -> the abbreviation the schedule uses.
+    teams.csv lists some teams twice (the Rams as LA and LAR), so prefer the
+    abbreviation that actually appears in games.csv."""
+    used = set()
+    if os.path.exists(schedule):
+        for r in csv.DictReader(open(schedule)):
+            used.update((r["home_team"], r["away_team"]))
+    out = {}
+    for r in csv.DictReader(open(path)):
+        name, abbr = r["team_name"], r["team_abbr"]
+        if name not in out or (abbr in used and out[name] not in used):
+            out[name] = abbr
+    return out
 
 def lines_path(week):
     return os.path.join(LINES_DIR, f"lines-week-{week:02d}.csv")

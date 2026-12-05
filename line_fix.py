@@ -117,12 +117,15 @@ def pull(path="games.csv", key=None, only_missing=False):
         line = book_line(ev)
         if not line:
             continue
+        first_seen = g["game_id"] not in saved
         saved[g["game_id"]] = {"game_id": g["game_id"], "week": g["week"],
                                **{c: fmt(line[c]) for c in LINE_COLS},
                                "book": line["book"], "pulled_at": now.strftime("%Y-%m-%d %H:%M ET")}
         n += 1
         ours, book = num(g["spread_line"]), line["spread_line"]
-        if ours is not None and book is not None:
+        # compare with nflverse only the first time we see a game; after that
+        # games.csv already holds our earlier sportsbook line
+        if first_seen and ours is not None and book is not None:
             flip = abs(ours) >= 1 and abs(book) >= 1 and (ours > 0) != (book > 0)
             if flip or abs(ours - book) >= 3:
                 flagged.append([now.strftime("%Y-%m-%d"), g["game_id"], ours, book,
