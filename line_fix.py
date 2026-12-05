@@ -11,7 +11,7 @@ Where each game's line comes from (first match wins):
 
 When lines are pulled:
 - at night, when the coming week's games don't have lines saved yet, and
-- 15-50 minutes before each kickoff window (lines.yml checks every 20 minutes
+- 10-25 minutes before each kickoff window (lines.yml checks every 10 minutes
   and only spends credits when a game is about to start).
 Cost: 2 credits per pull (spreads + moneylines). Nightly pulls only happen when a
 new week's lines are missing, so the total is roughly 60 credits a month.
@@ -25,7 +25,7 @@ SB = "sportsbook_lines.csv"
 CHECKS = "line_checks.csv"
 LINE_COLS = ["spread_line", "away_moneyline", "home_moneyline", "away_spread_odds", "home_spread_odds"]
 SB_FIELDS = ["game_id", "week"] + LINE_COLS + ["book", "pulled_at"]
-WINDOW = datetime.timedelta(minutes=50)     # "about to start" = kicks off within 50 minutes
+WINDOW = datetime.timedelta(minutes=25)     # "about to start" = kicks off within 25 minutes
 PRIORITY = ["draftkings", "fanduel"]
 
 def num(x):
@@ -182,4 +182,4 @@ if __name__ == "__main__":
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
             open(out, "a").write(f"pulled={'true' if n else 'false'}\n")
-        print("pulled" if n else "no kickoff in the next 50 minutes, nothing to do")
+        print("pulled" if n else "no kickoff in the next 25 minutes, nothing to do")
