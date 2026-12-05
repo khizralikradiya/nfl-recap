@@ -5,6 +5,7 @@ import props as PR
 import odds as OD
 import props_view as PV
 import views as V
+import about as AB
 SHOTS = PV.headshots()
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
@@ -157,9 +158,10 @@ body += V.tabs_card("Player props", prop_tabs, "propsrec", cell,
 if next_wk and next_wk > latest:
     body += PV.props_html(PR.graded(PSTATS, next_wk), next_wk, logo, SHOTS)
 sections += f'<section id="model" class="pane">{body}</section>'
+sections += f'<section id="about" class="pane">{AB.about_html(1900)}</section>'
 
 css = open("style.css").read()
-updated = datetime.datetime.now().strftime("%B %d, %Y")
+updated = datetime.datetime.now(P.ET).strftime("%b %-d, %Y at %-I:%M %p ET")
 page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI NFL Recap</title>
@@ -174,11 +176,11 @@ page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
 <header><div class="wrap"><div class="brand">AI NFL Recap<small>2026 season results, picks and projections from my own model</small></div>
-<nav class="views"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button></nav>
+<nav class="views"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button><button data-v="about" onclick="go('about')">How it works</button></nav>
 </div></header>
 <div class="wrap"><div class="weeks" id="weeks">{chips}</div><p class="upd">Updated {updated}</p></div>
 <main class="wrap">{sections}</main>
-<footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse</footer>
+<footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse, DraftKings and FanDuel lines via The Odds API</footer>
 <script>
 let charts = {{}};
 if (window.Chart) {{ Chart.defaults.font.family = 'Barlow, sans-serif'; Chart.defaults.color = '#627D98'; }}

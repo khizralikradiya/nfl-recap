@@ -22,16 +22,6 @@ Put a blank line before every bullet list. Under 350 words.
 {data}"""
 
 client = genai.Client()
-for attempt in range(5):
-    try:
-        r = client.models.generate_content(model=MODEL, contents=prompt)
-        break
-    except Exception as e:
-        print(f"Week {week}: server busy, retrying in 30s ({attempt+1}/5)")
-        time.sleep(30)
-else:
-    sys.exit(f"Week {week} failed - run it again later")
-
-os.makedirs("recaps", exist_ok=True)
-open(f"recaps/week-{week:02d}.md", "w").write(r.text)
-print(f"Saved Week {week}")
+import fact_check
+tables = fact_check.tables_from_duckdb(files, week)
+fact_check.write_checked(client, MODEL, prompt, tables, f"recaps/week-{week:02d}.md", week)

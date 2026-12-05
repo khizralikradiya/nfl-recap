@@ -36,7 +36,43 @@ def load_stats(path="player_stats.csv"):
                                                "carries", "receiving_yards", "receptions", "targets")}})
     return rows
 
-def project(stats, games, week, min_games=3):
+_RAW = {}
+CALIBRATE_FROM = 4          # first week used to learn the correction
+MIN_SAMPLES = 30
+
+def project(stats, games, week, min_games=3, calibrate=True):
+    """Projections for `week`. With calibrate=True, each stat is scaled by how much
+    raw projections overshot in EARLIER weeks only (median of actual / projected),
+    so Overs and Unders come out balanced without peeking at the week itself."""
+    raw = _raw_project(stats, games, week, min_games)
+    if not calibrate:
+        return raw
+    factors = calibration(stats, games, week)
+    out = []
+    for p in raw:
+        f = factors.get(p["stat"], 1.0)
+        out.append(dict(p, proj=p["proj"] * f, calib=f))
+    return out
+
+def calibration(stats, games, week):
+    ratios = {}
+    for wk in range(CALIBRATE_FROM, week):
+        actual = {(s["id"], c): s[c] for s in stats if s["week"] == wk for _, c, _ in STATS}
+        for p in _raw_project(stats, games, wk):
+            a = actual.get((p["id"], p["col"]))
+            if a is None or p["proj"] <= 0 or p["season"] < MIN_PROJ[p["stat"]]:
+                continue
+            ratios.setdefault(p["stat"], []).append(a / p["proj"])
+    import statistics
+    return {k: statistics.median(v) for k, v in ratios.items() if len(v) >= MIN_SAMPLES}
+
+def _raw_project(stats, games, week, min_games=3):
+    key = (id(stats), len(stats), week, min_games)
+    if key not in _RAW:
+        _RAW[key] = _raw_project_uncached(stats, games, week, min_games)
+    return _RAW[key]
+
+def _raw_project_uncached(stats, games, week, min_games=3):
     past = [s for s in stats if s["week"] < week]
     if not past:
         return []

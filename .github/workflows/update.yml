@@ -49,6 +49,9 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python build_page.py
 
+      - name: Self-audit (stops here and emails you if anything is wrong)
+        run: python audit.py
+
       - name: Save changes
         run: |
           git config user.name "github-actions[bot]"

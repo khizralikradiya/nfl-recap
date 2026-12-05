@@ -2,9 +2,16 @@ import duckdb, os, sys, time
 from google import genai
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
+import csv
+# only use fully finished weeks, so a Thursday game doesn't make the summary half-updated
+done = {}
+for g in csv.DictReader(open("games.csv")):
+    if g["game_type"] == "REG":
+        done.setdefault(int(g["week"]), []).append(g["home_score"] not in ("", "NA"))
+WEEK = max(w for w, d in done.items() if all(d))
 con = duckdb.connect()
-con.execute("CREATE VIEW games AS SELECT * FROM 'games.csv'")
-con.execute("CREATE VIEW stats AS SELECT * FROM 'player_stats.csv'")
+con.execute(f"CREATE VIEW games AS SELECT * FROM 'games.csv' WHERE week <= {WEEK}")
+con.execute(f"CREATE VIEW stats AS SELECT * FROM 'player_stats.csv' WHERE week <= {WEEK}")
 data = ""
 for name in ["standings", "season_passing", "season_rushing", "season_receiving", "season_fantasy"]:
     data += f"\n### {name}\n" + str(con.sql(open(f"{name}.sql").read())) + "\n"
@@ -16,13 +23,6 @@ bullet list. Under 300 words.
 {data}"""
 
 client = genai.Client()
-for attempt in range(5):
-    try:
-        r = client.models.generate_content(model=MODEL, contents=prompt); break
-    except Exception as e:
-        print(f"Error: {e} - retrying in 30s ({attempt+1}/5)"); time.sleep(30)
-else:
-    sys.exit("Season summary failed - run it again later")
-os.makedirs("recaps", exist_ok=True)
-open("recaps/season.md", "w").write(r.text)
-print("Saved season summary")
+import fact_check
+tables = fact_check.tables_from_duckdb(["standings", "season_passing", "season_rushing", "season_receiving", "season_fantasy"], WEEK)
+fact_check.write_checked(client, MODEL, prompt, tables, "recaps/season.md")

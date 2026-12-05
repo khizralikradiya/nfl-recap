@@ -39,6 +39,7 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           python build_page.py
+          python audit.py
 
       - name: Save changes
         if: steps.lines.outputs.pulled == 'true'

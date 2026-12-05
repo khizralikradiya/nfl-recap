@@ -1,0 +1,139 @@
+"""Nightly self-audit: recomputes the key numbers straight from the raw data and
+checks them against the built page. If anything is wrong, it exits with an error,
+the workflow stops before publishing, and GitHub emails the repo owner.
+
+Run it yourself any time:  python3 audit.py
+"""
+import csv, os, re, glob, sys, datetime
+import predict as P
+
+fails, warns, passed = [], [], [0]
+def ok(cond, msg, warn=False):
+    if cond:
+        passed[0] += 1
+    else:
+        (warns if warn else fails).append(msg)
+
+def num(x):
+    return None if x in ("", "NA", None) else float(x)
+
+games = [r for r in csv.DictReader(open("games.csv")) if r["game_type"] == "REG"]
+played = [g for g in games if num(g["home_score"]) is not None]
+html = open("index.html").read() if os.path.exists("index.html") else ""
+
+# 1. raw data sanity
+ids = [g["game_id"] for g in games]
+ok(len(ids) == len(set(ids)), "duplicate game_ids in games.csv")
+seen = {}
+for g in games:
+    for t in (g["home_team"], g["away_team"]):
+        k = (g["week"], t)
+        ok(k not in seen, f"{t} plays twice in week {g['week']}")
+        seen[k] = 1
+for g in played:
+    hs, as_ = num(g["home_score"]), num(g["away_score"])
+    ok(as_ is not None and hs >= 0 and as_ >= 0 and hs.is_integer() and as_.is_integer(),
+       f"bad score in {g['game_id']}: {g['away_score']}-{g['home_score']}")
+    ok(num(g["spread_line"]) is not None, f"no Vegas line for played game {g['game_id']}")
+    s, hm, am = num(g["spread_line"]), num(g["home_moneyline"]), num(g["away_moneyline"])
+    if s and hm is not None and am is not None and abs(s) >= 2.5:
+        ok((s > 0) == (hm < am), f"{g['game_id']}: spread and moneyline disagree on the favorite", warn=True)
+
+# 2. lines in games.csv match their saved source
+def rows(path):
+    return {r["game_id"]: r for r in csv.DictReader(open(path))} if os.path.exists(path) else {}
+fix, sb = rows("line_corrections.csv"), rows("sportsbook_lines.csv")
+gmap = {g["game_id"]: g for g in games}
+for gid, src in list(sb.items()) + list(fix.items()):
+    want = (fix.get(gid) or src)["spread_line"]
+    if gid in gmap and want:
+        ok(num(gmap[gid]["spread_line"]) == num(want), f"{gid}: games.csv line {gmap[gid]['spread_line']} != saved {want}")
+for gid, r in sb.items():
+    g = gmap.get(gid)
+    if g and P.kickoff(g):
+        pulled = datetime.datetime.strptime(r["pulled_at"].replace(" ET", ""), "%Y-%m-%d %H:%M").replace(tzinfo=P.ET)
+        ok(pulled < P.kickoff(g), f"{gid}: sportsbook line saved after kickoff")
+
+# 3. locked picks and props were saved before kickoff
+kick = {(g["week"], g["away_team"], g["home_team"]): P.kickoff(g) for g in games}
+team_kick = {}
+for (w, a, h), k in kick.items():
+    team_kick[(w, a)] = team_kick[(w, h)] = k
+def when(s):
+    return datetime.datetime.strptime(s.replace(" ET", ""), "%Y-%m-%d %H:%M").replace(tzinfo=P.ET)
+for f in glob.glob("picks/week-*.csv"):
+    for r in csv.DictReader(open(f)):
+        k = kick.get((r["week"], r["away"], r["home"]))
+        ok(k is not None and when(r["locked_at"]) < k, f"{f}: {r['away']}@{r['home']} pick locked after kickoff")
+for f in glob.glob("props/week-*.csv"):
+    for r in csv.DictReader(open(f)):
+        k = team_kick.get((r["week"], r["team"]))
+        ok(k is not None and when(r["locked_at"]) < k, f"{f}: {r['player']} {r['stat']} locked after kickoff")
+
+# 4. records recomputed independently
+fav = [0, 0]
+for g in played:
+    if int(g["week"]) < 3:          # the model (and its Vegas comparison) starts in Week 3
+        continue
+    s, m = num(g["spread_line"]), num(g["home_score"]) - num(g["away_score"])
+    if s and m:
+        fav[0 if (s > 0) == (m > 0) else 1] += 1
+model_rows = dict((r[0], r[1]) for r in P.accuracy_table(P.load_games())[1])
+ok(model_rows.get("Vegas favorites") == f"{fav[0]}-{fav[1]}",
+   f"Vegas favorites: model table says {model_rows.get('Vegas favorites')}, raw data says {fav[0]}-{fav[1]}")
+if html:
+    ok(f"<td>Vegas favorites</td><td>{fav[0]}-{fav[1]}</td>" in html, "page shows a different Vegas favorites record")
+    for label, rec in model_rows.items():
+        ok(f"<td>{label}</td><td>{rec}</td>" in html, f"page record for '{label}' doesn't match ({rec})")
+
+# 5. standings on the page match the raw scores
+rec = {}
+for g in played:
+    hs, as_ = num(g["home_score"]), num(g["away_score"])
+    for t, us, them in ((g["home_team"], hs, as_), (g["away_team"], as_, hs)):
+        w, l, tie = rec.get(t, (0, 0, 0))
+        rec[t] = (w + (us > them), l + (us < them), tie + (us == them))
+if html:
+    for t, (w, l, tie) in rec.items():
+        ok(re.search(rf"{t}</td><td>{w}-{l}-{tie}</td>", html) is not None, f"standings: {t} should be {w}-{l}-{tie}")
+
+# 6. every finished game's card shows the right score and line
+if html:
+    for wk in sorted({int(g["week"]) for g in played}):
+        sec = re.search(rf'<section id="w{wk}" class="pane">(.*?)</section>', html, re.S)
+        ok(sec is not None, f"week {wk} missing from page")
+        if not sec:
+            continue
+        cards = re.findall(r'<div class="gcard">(.*?)</div></div>(?=<div class="gcard">|</div>)', sec.group(1), re.S)
+        shown = {}
+        for c in cards:
+            teams = re.findall(r"<span>([A-Z]{2,3})</span><b>(\d+)</b>", c)
+            line = re.search(r"<span>Line</span>([^<]+)<", c)
+            if len(teams) == 2:
+                shown[(teams[0][0], teams[1][0])] = (teams[0][1], teams[1][1], line.group(1) if line else None)
+        for g in [g for g in played if int(g["week"]) == wk]:
+            s = shown.get((g["away_team"], g["home_team"]))
+            ok(s is not None, f"week {wk}: no card for {g['away_team']}@{g['home_team']}")
+            if not s:
+                continue
+            ok((float(s[0]), float(s[1])) == (num(g["away_score"]), num(g["home_score"])),
+               f"week {wk} {g['away_team']}@{g['home_team']}: card score {s[0]}-{s[1]} wrong")
+            sp = num(g["spread_line"])
+            want = "—" if sp is None else "Pick'em" if sp == 0 else f"{g['home_team'] if sp > 0 else g['away_team']} -{abs(sp):g}"
+            ok(s[2] == want, f"week {wk} {g['away_team']}@{g['home_team']}: card line '{s[2]}' should be '{want}'")
+
+# 7. AI recaps match the data
+try:
+    import fact_check
+    bad = fact_check.check_all()
+    for path, probs in bad.items():
+        for p in probs:
+            fails.append(f"{path}: {p}")
+    passed[0] += 1
+except ImportError:
+    warns.append("recap fact-check skipped (duckdb not installed here)")
+
+print(f"Audit: {passed[0]} checks passed, {len(fails)} failed, {len(warns)} warnings")
+for w in warns: print("::warning::" + w)
+for f in fails: print("::error::" + f)
+sys.exit(1 if fails else 0)

@@ -12,4 +12,4 @@ SELECT player_display_name AS "Player", team AS "Team", position AS "Pos",
 FROM with_prev
 WHERE week = (SELECT MAX(week) FROM games WHERE home_score IS NOT NULL)
   AND prev IS NOT NULL AND yds > prev
-ORDER BY yds - prev DESC LIMIT 5;
+ORDER BY yds - prev DESC, "Player" LIMIT 5;
