@@ -12,8 +12,21 @@ from zoneinfo import ZoneInfo
 PICKS_DIR = "picks"
 ET = ZoneInfo("America/New_York")
 
+BOOK_NAMES = {"draftkings": "DraftKings", "fanduel": "FanDuel"}
+
+def line_sources(path="sportsbook_lines.csv"):
+    """{game_id: (book name, pulled-at datetime)} for lines saved from sportsbooks."""
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for r in csv.DictReader(open(path)):
+        when = datetime.datetime.strptime(r["pulled_at"].replace(" ET", ""), "%Y-%m-%d %H:%M").replace(tzinfo=ET)
+        out[r["game_id"]] = (BOOK_NAMES.get(r["book"], r["book"]), when)
+    return out
+
 def load_games(path="games.csv"):
     rows = []
+    src = line_sources()
     for r in csv.DictReader(open(path)):
         if r["game_type"] != "REG":
             continue
@@ -21,7 +34,8 @@ def load_games(path="games.csv"):
         rows.append({"week": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
                      "hs": num(r["home_score"]), "as": num(r["away_score"]),
                      "spread": num(r["spread_line"]), "total": num(r["total_line"]), "neutral": r["location"] == "Neutral",
-                     "gameday": r["gameday"], "gametime": r["gametime"]})
+                     "gameday": r["gameday"], "gametime": r["gametime"],
+                     "line_src": src.get(r["game_id"])})
     return rows
 
 def ratings(games, before_week):
