@@ -108,7 +108,12 @@ def _raw_project_uncached(stats, games, week, min_games=3):
         if team not in opp_of or cur["week"] != last_team_week[team]:
             continue                      # no game this week, or didn't play his team's last game
         gs = [g for g in gs if g["team"] == team]
-        if len(gs) < min_games:
+        if cur["pos"] == "QB":
+            # count only real starts: a QB's 1-2 throw cameos would drag his average down
+            gs = [g for g in gs if g["attempts"] >= QB_MIN_ATT]
+            if len(gs) < QB_MIN_STARTS or cur["attempts"] < QB_MIN_ATT:
+                continue
+        elif len(gs) < min_games:
             continue
         recent = list(reversed(gs[-4:]))
         w = WEIGHTS[:len(recent)]
@@ -124,6 +129,9 @@ def _raw_project_uncached(stats, games, week, min_games=3):
                         "opp": opp, "stat": label, "col": col, "proj": season * factor,
                         "form": form, "season": season, "factor": factor})
     return out
+
+QB_MIN_ATT = 10      # a QB game counts as a start with 10+ pass attempts
+QB_MIN_STARTS = 2    # QBs need 2 starts with the team (others need min_games appearances)
 
 # keep the props list focused on meaningful roles
 MIN_PROJ = {"Pass Yds": 150, "Rush Yds": 35, "Rec Yds": 35, "Receptions": 3,

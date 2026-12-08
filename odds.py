@@ -15,6 +15,7 @@ MARKETS = {"player_pass_yds": "Pass Yds", "player_rush_yds": "Rush Yds",
            "player_reception_yds": "Rec Yds", "player_receptions": "Receptions",
            "player_pass_tds": "Pass TDs"}
 BOOKS = "draftkings,fanduel"
+PULL_WINDOW = datetime.timedelta(hours=36)   # pull prop lines once kickoff is this close
 LINES_DIR = "props"
 
 def ssl_context():
@@ -82,7 +83,8 @@ def fetch_lines(games, week, key=None):
         k = P.kickoff(g)
         game = f"{g['away']}@{g['home']}"
         need = [m for m in MARKETS if (game, m) not in pulled]
-        if g["week"] == week and g["hs"] is None and k and k > now and need:
+        # Books post most player props about a day before kickoff, so only ask then
+        if g["week"] == week and g["hs"] is None and k and now < k <= now + PULL_WINDOW and need:
             todo[(g["away"], g["home"])] = need
     if not todo:
         return
@@ -104,7 +106,10 @@ def fetch_lines(games, week, key=None):
                 for o in m.get("outcomes", []):
                     if stat and o.get("name") == "Over" and o.get("point") is not None:
                         found.setdefault((o["description"], stat), []).append(o["point"])
-        logged.extend([[f"{a}@{h}", m] for m in need])
+        # Only markets that came back with lines count as done (an empty market costs no
+        # credits), so a market the books haven't posted yet is tried again next run
+        got = {m["key"] for b in data.get("bookmakers", []) for m in b.get("markets", []) if m.get("outcomes")}
+        logged.extend([[f"{a}@{h}", m] for m in need if m in got])
         for (player, stat), pts in found.items():
             rows.append([week, f"{a}@{h}", player, norm(player), stat, round(sum(pts) / len(pts), 1), len(pts),
                          now.strftime("%Y-%m-%d %H:%M ET")])
