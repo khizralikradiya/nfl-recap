@@ -12,6 +12,13 @@ stats.write_csv("player_stats.csv")
 
 print("Games:", games.shape, "| Player stats:", stats.shape)
 
+# Last season's schedule (for the Coach of the Year race) and rosters (to find rookies)
+nfl.load_schedules([SEASON - 1]).write_csv("games_last.csv")
+try:
+    nfl.load_rosters([SEASON]).write_csv("rosters.csv")
+except Exception as e:
+    print("::warning::Rosters skipped:", e)
+
 teams = nfl.load_teams()
 teams.write_csv("teams.csv")
 print("Teams:", teams.shape)

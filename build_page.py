@@ -7,6 +7,7 @@ import props_view as PV
 import views as V
 import about as AB
 import calibration as CAL
+import awards as AW
 SHOTS = PV.headshots()
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
@@ -148,6 +149,13 @@ if next_wk and next_wk > latest:
 odds = PO.simulate(GAMES)
 body += V.tabs_card("Playoff odds", [(c, *PO.conference_table(GAMES, c, odds)) for c in ("AFC", "NFC")],
                     "odds", cell, note="10,000 simulations of the rest of the season using my rating model.")
+afc, nfc = PO.projected_matchup(odds)
+body += V.tabs_card("Super Bowl odds", [(c, *PO.super_bowl_table(odds, c)) for c in ("AFC", "NFC")], "sb", cell,
+                    note=f"Projected Super Bowl: {afc} vs. {nfc}. Same 10,000 simulations, with the playoff bracket "
+                         "played out game by game (higher seed at home, Super Bowl on a neutral field).")
+body += V.tabs_card("Award races", AW.races(), "awards", cell,
+                    note="Who leads each award by a simple formula from this season's stats. Not betting odds or a "
+                         "prediction of the voters. Formulas are on the How it works tab.")
 body += V.tabs_card("Betting results", tabs_from([("Against the spread","ats"),("Favorites and totals","vegas_summary")]),
                     "bets", cell)
 prop_tabs = []
@@ -234,12 +242,23 @@ function show(id){{
   if (id=="model" && !charts.cal) drawCal(document.getElementById("calpick").value);
 }}
 function pickWeek(w){{curWeek=w;document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==w));go('week')}}
-function go(v){{
+function go(v, fromHash){{
   document.querySelectorAll('nav.views button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
   document.getElementById('weeks').style.display = v=='week' ? 'flex' : 'none';
-  show(v=='week' ? curWeek : v);
+  const id = v=='week' ? curWeek : v;
+  if (!fromHash && location.hash.slice(1) != id) history.replaceState(null, '', '#' + id);
+  show(id);
 }}
-pickWeek(curWeek);</script>
+// Remember the open tab or week in the address (#model, #season, #about, #w13), so a refresh stays put
+function fromHash(){{
+  const h = location.hash.slice(1);
+  if (['season','model','about'].includes(h)) {{ go(h, true); return; }}
+  if (/^w[0-9]+$/.test(h) && document.getElementById(h)) curWeek = h;
+  document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==curWeek));
+  go('week', true);
+}}
+window.addEventListener('hashchange', fromHash);
+fromHash();</script>
 </body></html>"""
 open("index.html", "w").write(page)
 print("Built page with", latest, "weeks + season")

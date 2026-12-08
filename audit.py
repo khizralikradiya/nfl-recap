@@ -137,6 +137,18 @@ if cal_page:
         ok(sum(b["games"] for b in v["bins"]) == v["games"], f"calibration '{k}': bucket counts don't add up")
         ok(all(b["wins"] <= b["games"] for b in v["bins"]), f"calibration '{k}': more wins than games in a bucket")
 
+# 9. Super Bowl odds add up: one champion per conference, one Super Bowl winner per simulation
+import playoffs as PO
+sim = PO.simulate(P.load_games(), sims=2000)
+for c in ("AFC", "NFC"):
+    tot = sum(v["conf_win"] for v in sim.values() if v["conf"] == c)
+    ok(abs(tot - 100) < 0.01, f"Super Bowl odds: {c} conference-win % adds to {tot:.2f}, not 100")
+ok(abs(sum(v["sb"] for v in sim.values()) - 100) < 0.01, "Super Bowl odds: Super Bowl win % doesn't add to 100")
+ok(all(v["sb"] <= v["conf_win"] <= v["playoff"] + 1e-9 for v in sim.values()),
+   "Super Bowl odds: a team's title odds exceed its conference or playoff odds")
+if html:
+    ok("Super Bowl odds" in html and "Award races" in html, "Super Bowl odds or award races missing from page")
+
 # 7. AI recaps match the data
 try:
     import fact_check

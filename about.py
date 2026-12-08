@@ -51,6 +51,13 @@ def about_html(n_checks=None):
         "<b>Close:</b> decided by 3 points or fewer. <b>Blowout:</b> 21 or more.",
         "<b>Playoff odds:</b> 10,000 simulations of the remaining games using the model's ratings. Ties are broken by "
         "point differential, not the full NFL tiebreaker rules, so treat these as close estimates.",
+        "<b>Super Bowl odds:</b> in each of those simulations, the playoff bracket is played out game by game. "
+        "The projected Super Bowl is the team most likely to win each conference.",
+        "<b>Award races:</b> simple formulas, not predictions of the voters. MVP: QB EPA per game plus team win %. "
+        "Offensive Player of the Year: yards from scrimmage plus 20 per touchdown (non-QBs). Defensive Player of the "
+        "Year and Defensive Rookie: 2 per sack, 3 per interception, 2 per forced fumble, 1 per tackle for loss, "
+        "0.5 per QB hit or pass defended, 6 per defensive touchdown. Offensive Rookie: PPR fantasy points. "
+        "Coach of the Year: biggest jump in win % from last season.",
     ])
     checks = sec("How it's checked", [
         f"<b>Nightly audit:</b> {'about ' + format(n_checks, ',') + ' checks' if n_checks else 'hundreds of checks'} rebuild "
