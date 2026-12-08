@@ -16,6 +16,14 @@ teams = nfl.load_teams()
 teams.write_csv("teams.csv")
 print("Teams:", teams.shape)
 
+# Weekly injury reports (used to tell when a team's usual QB is Out or Doubtful)
+try:
+    inj = nfl.load_injuries([SEASON])
+    inj.write_csv("injuries.csv")
+    print("Injury reports:", inj.shape)
+except Exception as e:
+    print("::warning::Injury reports skipped:", e)
+
 # Vegas lines: save sportsbook lines for upcoming games, then use the best line for every game
 import line_fix
 line_fix.pull(only_missing=True)

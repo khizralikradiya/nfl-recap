@@ -4,7 +4,7 @@ def about_html(n_checks=None):
     steps = [
         ("Pull the data", "Every night, scores and player stats come from nflverse, a free public NFL dataset."),
         ("Clean and query it", "20+ SQL queries (DuckDB) build the standings, leaders, upsets and player tables."),
-        ("Pick every game", "A rating model predicts each game's margin. Picks are saved before kickoff and never edited."),
+        ("Pick every game", "A rating model predicts each game's margin, adjusting for backup QBs. Picks are saved before kickoff and never edited."),
         ("Capture the Vegas line", "DraftKings' line is saved 10 to 25 minutes before kickoff and frozen once the game starts."),
         ("Grade and write it up", "Results are graded against the closing line, and AI writes the weekly recap from the data."),
         ("Check everything", "A nightly audit recomputes the numbers from the raw data. If anything is off, the site doesn't update."),
@@ -24,12 +24,18 @@ def about_html(n_checks=None):
         "<b>Player prop lines:</b> the average of DraftKings and FanDuel.",
     ])
     model = sec("How the model works", [
-        "<b>Team ratings:</b> each team's average point margin, adjusted for strength of schedule and home field "
-        "(a Simple Rating System).",
-        "<b>Predicted margin:</b> home rating minus away rating, plus home field.",
+        "<b>Team ratings:</b> half from each team's point margins and half from its EPA margins (how well it actually "
+        "played, snap by snap), both adjusted for strength of schedule and home field.",
+        "<b>Quarterbacks:</b> a team starting a backup QB loses 4 points. For upcoming games, that comes from nflverse's "
+        "expected starter and the injury report (usual starter listed Out or Doubtful).",
+        "<b>Predicted margin:</b> home rating minus away rating, plus home field and the QB adjustment.",
         "<b>No peeking:</b> a pick for Week N only uses games from before Week N. The model starts in Week 3, once there's enough data.",
-        "<b>Locked vs. backtested:</b> live picks have been saved before kickoff since Week 13. Earlier weeks are "
-        "backtested by re-running the same model with only the games before each week. They're shown separately.",
+        "<b>Locked vs. backtested:</b> each pick is saved the day of the game, after the week's injury reports, and "
+        "never edited. Live picks started in Week 13. Earlier weeks are backtested by re-running the same model with "
+        "only the games before each week. They're shown separately.",
+        "<b>Tested on 4 seasons:</b> every setting was chosen on 2023 and 2024, then checked on 2025 and 2026 games it "
+        "never saw. On those, the model picked 65.5% of winners, the same as the Vegas favorites. Across 2023 to 2026 "
+        "overall, Vegas favorites still do slightly better.",
         "<b>Player projections:</b> each player's season average, adjusted for the opponent's defense, then corrected "
         "for how much projections ran high in earlier weeks so Overs and Unders stay balanced.",
     ])

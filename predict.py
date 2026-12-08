@@ -24,9 +24,17 @@ def line_sources(path="sportsbook_lines.csv"):
         out[r["game_id"]] = (BOOK_NAMES.get(r["book"], r["book"]), when)
     return out
 
-def load_games(path="games.csv"):
+def load_epa(path="team_epa.csv"):
+    """{(week, team): offensive EPA} from play-by-play (see get_epa.py)."""
+    if not os.path.exists(path):
+        return {}
+    return {(int(r["week"]), r["team"]): float(r["epa"])
+            for r in csv.DictReader(open(path)) if r["side"] == "off"}
+
+def load_games(path="games.csv", epa_path="team_epa.csv"):
     rows = []
     src = line_sources()
+    epa = load_epa(epa_path)
     for r in csv.DictReader(open(path)):
         if r["game_type"] != "REG":
             continue
@@ -35,25 +43,38 @@ def load_games(path="games.csv"):
                      "hs": num(r["home_score"]), "as": num(r["away_score"]),
                      "spread": num(r["spread_line"]), "total": num(r["total_line"]), "neutral": r["location"] == "Neutral",
                      "gameday": r["gameday"], "gametime": r["gametime"],
-                     "line_src": src.get(r["game_id"])})
+                     "line_src": src.get(r["game_id"]), "game_id": r["game_id"],
+                     # starting QBs (filled in once a game is played) and weather
+                     "hqb": r.get("home_qb_id") or "", "aqb": r.get("away_qb_id") or "",
+                     "wind": num(r.get("wind", "")), "temp": num(r.get("temp", "")), "roof": r.get("roof", ""),
+                     # EPA margin: home offense EPA minus away offense EPA
+                     "epa_m": (epa[(int(r["week"]), r["home_team"])] - epa[(int(r["week"]), r["away_team"])])
+                              if (int(r["week"]), r["home_team"]) in epa and (int(r["week"]), r["away_team"]) in epa else None})
     return rows
 
-def ratings(games, before_week):
-    played = [g for g in games if g["week"] < before_week and g["hs"] is not None]
-    if not played:
+# Model settings, chosen by testing on the 2023-2024 seasons and checked on
+# 2025-2026 (model_lab.py, qb_weather_lab.py).
+W_EPA = 0.5          # half points margin, half EPA margin
+EPA_SCALE = 0.8      # EPA margins run a bit larger than point margins
+QB_PENALTY = 4.0     # points taken off a team starting a backup QB
+QB_RECENT = 4        # the usual starter = most starts in the team's last 4 games
+
+def _srs(played, margin_of):
+    """Opponent-adjusted ratings from home margins (Simple Rating System)."""
+    ms = [(g, margin_of(g)) for g in played]
+    ms = [(g, m) for g, m in ms if m is not None]
+    if not ms:
         return {}, 0.0
-    home = [g["hs"] - g["as"] for g in played if not g["neutral"]]
-    hfa = sum(home) / len(home) if home else 0.0
-    hfa = max(0.0, min(hfa, 4.0))           # keep home field in a sensible range
-    games_by_team = {}
-    for g in played:
-        adj = 0 if g["neutral"] else hfa
-        m = g["hs"] - g["as"] - adj           # home margin with home field removed
-        games_by_team.setdefault(g["home"], []).append((m, g["away"]))
-        games_by_team.setdefault(g["away"], []).append((-m, g["home"]))
-    r = {t: 0.0 for t in games_by_team}
-    for _ in range(200):                      # repeat until ratings settle
-        new = {t: sum(m + r[o] for m, o in gs) / len(gs) for t, gs in games_by_team.items()}
+    home = [m for g, m in ms if not g["neutral"]]
+    hfa = max(0.0, min(sum(home) / len(home), 4.0)) if home else 0.0   # keep home field sensible
+    by_team = {}
+    for g, m in ms:
+        m -= 0 if g["neutral"] else hfa           # home margin with home field removed
+        by_team.setdefault(g["home"], []).append((m, g["away"]))
+        by_team.setdefault(g["away"], []).append((-m, g["home"]))
+    r = {t: 0.0 for t in by_team}
+    for _ in range(200):                          # repeat until ratings settle
+        new = {t: sum(m + r[o] for m, o in gs) / len(gs) for t, gs in by_team.items()}
         mean = sum(new.values()) / len(new)
         new = {t: v - mean for t, v in new.items()}
         done = max(abs(new[t] - r[t]) for t in r) < 1e-6
@@ -62,12 +83,73 @@ def ratings(games, before_week):
             break
     return r, hfa
 
+def ratings(games, before_week):
+    """Team ratings in points: a blend of point-margin and EPA-margin ratings.
+    EPA measures how well a team actually played, so it is less noisy than the score."""
+    played = [g for g in games if g["week"] < before_week and g["hs"] is not None]
+    if not played:
+        return {}, 0.0
+    rp, hp = _srs(played, lambda g: g["hs"] - g["as"])
+    re_, he = _srs(played, lambda g: g.get("epa_m"))
+    if not re_:
+        return rp, hp
+    teams = set(rp) | set(re_)
+    r = {t: (1 - W_EPA) * rp.get(t, 0) + W_EPA * EPA_SCALE * re_.get(t, 0) for t in teams}
+    return r, (1 - W_EPA) * hp + W_EPA * EPA_SCALE * he
+
+def load_injuries(path="injuries.csv"):
+    """{(week, player id): report status} from the weekly injury reports."""
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for r in csv.DictReader(open(path)):
+        try:
+            out[(int(r["week"]), r["gsis_id"])] = r.get("report_status") or ""
+        except (KeyError, ValueError):
+            continue
+    return out
+
+def usual_qb(games, team, before_week):
+    """The team's current usual starter: most starts in its last QB_RECENT games
+    (ties go to the most recent starter), with his start count and all counts."""
+    gs = sorted((g for g in games if g["week"] < before_week and g["hs"] is not None
+                 and team in (g["home"], g["away"])), key=lambda g: g["week"])[-QB_RECENT:]
+    c, last = {}, {}
+    for g in gs:
+        q = g["hqb"] if g["home"] == team else g["aqb"]
+        if q:
+            c[q] = c.get(q, 0) + 1
+            last[q] = g["week"]
+    if not c:
+        return None, 0, c
+    q = max(c, key=lambda k: (c[k], last[k]))
+    return q, c[q], c
+
+def backup_qb(games, g, side, injuries):
+    """True if this team is starting (or expected to start) a backup QB.
+    Played games use the actual starter. Upcoming games use nflverse's expected
+    starter, plus the injury report: a usual starter listed Out or Doubtful means
+    the backup is expected to play."""
+    team = g[side]
+    main, n, counts = usual_qb(games, team, g["week"])
+    if not main or n < 3:                          # needs a clear usual starter
+        return False
+    starter = g["hqb"] if side == "home" else g["aqb"]
+    listed_backup = bool(starter) and starter != main and counts.get(starter, 0) < n
+    if g["hs"] is not None:                       # played: the actual starter decides
+        return listed_backup
+    # upcoming: nflverse's expected starter, or the usual starter Out/Doubtful
+    return listed_backup or injuries.get((g["week"], main), "") in ("Out", "Doubtful")
+
 def predict(games, week):
     r, hfa = ratings(games, week)
+    injuries = load_injuries()
     out = []
     for g in sorted((g for g in games if g["week"] == week), key=lambda g: (g["gameday"], g["gametime"])):
         margin = r.get(g["home"], 0) - r.get(g["away"], 0) + (0 if g["neutral"] else hfa)
-        out.append(dict(g, model=margin))
+        qb = {"home": backup_qb(games, g, "home", injuries), "away": backup_qb(games, g, "away", injuries)}
+        margin += (-QB_PENALTY if qb["home"] else 0) + (QB_PENALTY if qb["away"] else 0)
+        out.append(dict(g, model=margin, backup_qb=qb))
     return out
 
 def kickoff(g):
@@ -86,8 +168,10 @@ def load_locks(week):
     return {(r["away"], r["home"]): (float(r["model_margin"]), r["locked_at"])
             for r in csv.DictReader(open(path))}
 
+LOCK_WINDOW = datetime.timedelta(hours=26)
+
 def lock_picks(games):
-    """Save the model's picks for the next week's games that haven't kicked off.
+    """Save the model's picks for games kicking off within the next day.
     Only the earliest week with unplayed games is locked, because the ratings for a
     week depend on every result before it. Saved picks are never recalculated."""
     pending = [g for g in games if g["hs"] is None]
@@ -96,9 +180,11 @@ def lock_picks(games):
     week = min(g["week"] for g in pending)
     locks = load_locks(week)
     now = datetime.datetime.now(ET)
+    # Lock each game about a day before kickoff (the nightly run on game day),
+    # so the week's injury reports are in. Always before kickoff.
     new = [p for p in predict(games, week)
            if p["hs"] is None and (p["away"], p["home"]) not in locks
-           and kickoff(p) is not None and kickoff(p) > now]
+           and kickoff(p) is not None and now < kickoff(p) <= now + LOCK_WINDOW]
     if new:
         os.makedirs(PICKS_DIR, exist_ok=True)
         path = lock_path(week); first = not os.path.exists(path)

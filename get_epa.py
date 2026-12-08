@@ -10,7 +10,7 @@ with play counts, total EPA, successful plays, and pass/rush splits.
 import nflreadpy as nfl
 import polars as pl
 
-def build(season):
+def build(season, path="team_epa.csv"):
     pbp = nfl.load_pbp([season])
     plays = pbp.filter(
         pl.col("play_type").is_in(["pass", "run"])          # real offensive plays only
@@ -33,7 +33,7 @@ def build(season):
                 .with_columns(pl.lit(name).alias("side")))
 
     out = pl.concat([side("posteam", "off"), side("defteam", "def")]).sort(["team", "week", "side"])
-    out.write_csv("team_epa.csv")
+    out.write_csv(path)
     return out.shape
 
 if __name__ == "__main__":

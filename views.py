@@ -21,6 +21,8 @@ def game_card(p, logo):
             tags.append('<span class="tag close">Close</span>')
         if abs(m) >= 21:
             tags.append('<span class="tag blowout">Blowout</span>')
+        if p.get("wind") is not None and p["wind"] >= 15 and p.get("roof") in ("outdoors", "open"):
+            tags.append(f'<span class="tag windy" title="{p["wind"]:g} mph wind">Windy</span>')
         ok, _, _ = P.grade(p)
         covered = None
         if p["spread"] is not None:
