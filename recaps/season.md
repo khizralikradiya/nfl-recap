@@ -1,18 +1,20 @@
-Here is the State of the NFL season summary based on the latest numbers.
+Here is the current State of the NFL season summary.
 
-At the top of the standings, SF and BUF set the pace with matching 10-1-0 records (0.909 win percentage), followed closely by CHI at 9-2-0 (0.818). At the bottom of the standings, TEN, MIA, and LAC share the worst record in the league at 1-10-0 (0.091 win percentage).
+**Team Standings**
 
-Statistical leaders have posted massive numbers across the board:
+* **Best Teams:** SF leads the league with an 11-1-0 record (.917 win %), followed closely by CHI and BUF, both sitting at 10-2-0 (.833 win %).
+* **Worst Teams:** MIA and LAC hold the lowest win percentage at 1-11-0 (.083 win %), with TEN just above them at 2-10-0 (.167 win %).
 
-* Passing Yards: Dak Prescott (DAL) leads with 3,340 yards (27 TD).
-* Passing Touchdowns: Joe Burrow (CIN) leads with 30 touchdowns (3,236 yards).
-* Rushing: Jahmyr Gibbs (DET) leads in both rushing yards (1,303) and rushing touchdowns (16).
-* Receiving: Jaxon Smith-Njigba (SEA) leads in receiving yards (1,345) and receiving touchdowns (11).
+**Stat Leaders**
 
-When it comes to fantasy performance, skill players and quarterbacks are driving the highest scores. The top fantasy performers in PPR scoring include:
+* **Passing Yards & Touchdowns:** Joe Burrow (CIN) leads all QBs with 3,542 yards and 30 TDs. Dak Prescott (DAL) ranks second with 3,533 yards and 28 TDs.
+* **Rushing Yards & Touchdowns:** Jahmyr Gibbs (DET) leads all rushers with 1,337 yards and 17 TDs. James Cook (BUF) follows with 1,230 yards and 12 TDs.
+* **Receiving Yards & Touchdowns:** Jaxon Smith-Njigba (SEA) ranks first with 1,377 receiving yards and 11 TDs, followed by CeeDee Lamb (DAL) with 1,341 yards and 10 TDs.
 
-* Jahmyr Gibbs (RB, DET): 329.4 PPR Pts
-* Jaxon Smith-Njigba (WR, SEA): 290.0 PPR Pts
-* CeeDee Lamb (WR, DAL): 272.6 PPR Pts
-* Joe Burrow (QB, CIN): 271.3 PPR Pts
-* Dak Prescott (QB, DAL): 263.3 PPR Pts
+**Top Fantasy Players (PPR Points)**
+
+* Jahmyr Gibbs (RB, DET): 352.9
+* Jaxon Smith-Njigba (WR, SEA): 295.2
+* CeeDee Lamb (WR, DAL): 293.5
+* Joe Burrow (QB, CIN): 281.6
+* Christian McCaffrey (RB, SF) & Dak Prescott (QB, DAL): Tied at 271.1
