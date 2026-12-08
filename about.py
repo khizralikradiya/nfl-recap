@@ -74,5 +74,6 @@ def about_html(n_checks=None):
             f'where each number comes from, and how it gets checked.</p>'
             f'<ol class="flow">{flow}</ol></div>'
             f'<div class="card about">{data}{model}{terms}{checks}'
+            f'<p class="sub"><a href="https://github.com/khizralikradiya/nfl-recap/blob/main/CASE_STUDY.md">Read the case study</a>: how the model was built and tested, what didn\'t work, and what it can\'t do.</p>'
             f'<p class="sub">Built with Python, SQL (DuckDB), the Gemini API and GitHub Actions. '
             f'<a href="https://github.com/khizralikradiya/nfl-recap">See the code on GitHub</a>.</p></div>')

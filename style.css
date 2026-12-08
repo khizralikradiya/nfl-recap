@@ -134,3 +134,4 @@ footer{color:var(--slate);font-size:14px;padding:32px 20px 48px;text-align:cente
 
 /* Speed: skip rendering cards that are off screen until they're scrolled near */
 .card:not(:has(canvas)){content-visibility:auto;contain-intrinsic-size:auto 500px}
+.wp{color:var(--slate);font-weight:600;margin-left:3px}

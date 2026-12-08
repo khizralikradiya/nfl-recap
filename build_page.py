@@ -154,6 +154,7 @@ body = render("Model vs Vegas", *P.accuracy_table(GAMES),
 body += CAL.card_html()
 if next_wk and next_wk > latest:
     body += V.games_html(GAMES, next_wk, logo).replace('<h2 class="sec">Games', f'<h2 class="sec">Week {next_wk} picks', 1)
+    body += V.disagreements_html(GAMES, next_wk, logo)
 odds = PO.simulate(GAMES)
 body += V.tabs_card("Playoff odds", [(c, *PO.conference_table(GAMES, c, odds)) for c in ("AFC", "NFC")],
                     "odds", cell, note="10,000 simulations of the rest of the season using my rating model.")

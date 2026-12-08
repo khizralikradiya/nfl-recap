@@ -1,46 +1,48 @@
 # AI NFL Recap
 
 **Live site:** https://khizralikradiya.github.io/nfl-recap/
+**Case study:** [How I built and tested the model](CASE_STUDY.md)
 
-An automated NFL analytics site that turns raw game data into weekly recaps. SQL produces the stats, an AI model writes the summary, and every AI-written number is checked against the source data.
+An automated NFL site that recaps every week, picks every game before kickoff, and checks its own numbers. It rebuilds itself every night for free.
 
 ## What it does
-- Pulls 2026 NFL game and player data from **nflverse**
-- Runs **13 SQL queries** in DuckDB: scores, blowouts, upsets vs. the betting line, top passers, rushers and receivers, fantasy leaders, breakout players, standings and season leaders
-- Sends only the query results to the **Gemini API** to write a fan-friendly recap
-- Builds a webpage with a **week-by-week dropdown** and a **full-season view**, hosted on GitHub Pages
+- **Weekly recaps:** scores, upsets, top players and an AI-written summary, fact-checked against the data
+- **Game picks:** a rating model (point margins + EPA, adjusted for schedule, home field and backup QBs) with a win chance for every pick. Picks are locked before kickoff and never edited.
+- **Vegas lines:** DraftKings' line captured 10 to 25 minutes before kickoff, frozen once the game starts
+- **Model tab:** record vs. Vegas, calibration chart, playoff and Super Bowl odds (10,000 simulations), award races and player prop projections
+- **Self-audit:** about 2,250 checks rebuild every record, standing, line and lock time from the raw data. If one fails, the site doesn't update.
+
+## Results
+Tuned on 2015-2024 and tested on 2025-2026 (seasons it never saw): **65.2%** of winners picked, about the same as the Vegas favorites (65.4%). Against the spread it's about 49%, below break-even, and the site says so. Details in the [case study](CASE_STUDY.md).
 
 ## How it works
-nflverse data → DuckDB (SQL) → query results → Gemini API → HTML page → GitHub Pages
+nflverse data → DuckDB (SQL) → rating model + simulations → Gemini API recap → fact-check + audit → GitHub Pages
+
+Runs on GitHub Actions every night, plus pregame line pulls triggered by a free external scheduler.
 
 ## Tools
-Python · SQL (DuckDB) · Gemini API · HTML/CSS · Git & GitHub Pages
+Python · SQL (DuckDB) · Gemini API · GitHub Actions · GitHub Pages · Chart.js · The Odds API (free tier)
 
-## SQL techniques used
-CTEs · window functions (LAG with PARTITION BY) · CASE WHEN · UNION ALL · GROUP BY aggregations · ARG_MAX · subqueries
+## Key files
+| File | What it does |
+|---|---|
+| `get_data.py`, `get_epa.py` | Download games, player stats, injuries, rosters and team EPA |
+| `predict.py` | Team ratings, picks, locking picks before kickoff |
+| `calibration.py` | Win chances and the calibration chart |
+| `playoffs.py`, `awards.py` | Playoff and Super Bowl simulations, award races |
+| `line_fix.py`, `odds.py` | Sportsbook lines captured before kickoff |
+| `fact_check.py`, `audit.py` | Recap fact-check and the nightly audit |
+| `model_lab*.py` | The tests behind every model setting |
+| `build_page.py` | Builds the site |
 
-## Keeping the AI accurate
-- The model only gets my query results and is told to use **only** those stats
-- I verified every recap against the SQL output: scores, yards, fantasy points and spreads
-- AI was also used as a coding assistant. I reviewed, ran and tested every query and script.
-
-## Data issues I found and fixed
-- **Standings didn't add up for NYG:** traced it to a tie the query wasn't counting, then added ties and NFL win percentage (a tie counts as half a win)
-- **Defensive players appearing as "breakout" players:** grouped by player ID instead of name, and filtered to offensive positions
-- **Unclear betting lines:** converted the raw spread_line (positive = home favored) into readable lines like "DAL -8.5"
-- **Traded players showing the wrong team:** used ARG_MAX(team, week) to show each player's most recent team
-
-## Engineering notes
-- Added retries for busy-server (503) errors
-- Hit the free tier's daily request limit during the backfill, diagnosed it from the API error, and designed regular updates to use only 1–2 requests per week
-- The API key is stored in an environment variable, never in the code
+## How I used AI
+AI wrote much of the code and the recaps. I directed the work, chose what to test, ran every test, and built the checks that verify the output.
 
 ## Run it locally
 
-    python3 -m pip install nflreadpy duckdb polars google-genai markdown
-    export GEMINI_API_KEY="your-key"
+    python3 -m pip install -r requirements.txt
+    export GEMINI_API_KEY="your-key"     # never put keys in the code
     python3 get_data.py
-    python3 make_recap.py 12
     python3 build_page.py
 
 Built by Khizrali Kradiya

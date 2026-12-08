@@ -1,6 +1,7 @@
 """Cleaner weekly layout: one card per game, and tabbed player tables."""
 import html
 import predict as P
+import calibration as CAL
 
 def _line(team_fav, n):
     return "Pick'em" if not n else f"{team_fav} -{abs(n):g}"
@@ -10,6 +11,7 @@ def game_card(p, logo):
     lock_icon = ' <span title="Locked before kickoff">🔒</span>' if p["status"] != "Backtested" else ""
     played = p["hs"] is not None
     model_pick = h if p["model"] > 0 else a
+    chance = f' <small class="wp">{100 * CAL.win_prob(p["model"], p["week"]):.0f}%</small>'
     vegas = "—" if p["spread"] is None else _line(h if p["spread"] > 0 else a, p["spread"])
     tags = []
     if played:
@@ -35,7 +37,7 @@ def game_card(p, logo):
         model_txt = f'{model_pick} {"✓" if ok else "✗" if ok is False else ""}'
         mcls = "ok" if ok else "bad" if ok is False else ""
         rows = (f'<div><span>Line</span>{vegas}</div><div><span>Covered</span>{covered or "—"}</div>'
-                f'<div><span>Total</span>{ou or "—"}</div><div><span>Model</span><b class="{mcls}">{model_txt}</b>{lock_icon}</div>')
+                f'<div><span>Total</span>{ou or "—"}</div><div><span>Model</span><b class="{mcls}">{model_txt}</b>{chance}{lock_icon}</div>')
         sc = lambda t, s: f'<div class="gteam{" win" if t == winner else ""}">{logo(t)}<span>{t}</span><b>{s:g}</b></div>'
         top = sc(a, p["as"]) + sc(h, p["hs"])
         status = "Final"
@@ -43,7 +45,7 @@ def game_card(p, logo):
         total_txt = "—" if p.get("total") is None else f'{p["total"]:g}'
         rows = (f'<div><span>Line</span>{vegas}</div>'
                 f'<div><span>Total</span>{total_txt}</div>'
-                f'<div><span>Model</span><b>{model_pick}</b>{lock_icon}</div><div><span>Model line</span>{P.line_text(h, a, p["model"])}</div>')
+                f'<div><span>Model</span><b>{model_pick}</b>{chance}{lock_icon}</div><div><span>Model line</span>{P.line_text(h, a, p["model"])}</div>')
         top = (f'<div class="gteam">{logo(a)}<span>{a}</span></div>'
                f'<div class="gteam">{logo(h)}<span>{h}</span></div>')
         k = P.kickoff(p)
@@ -70,7 +72,7 @@ def games_html(games, week, logo):
         rec = f'<span class="prec">Model this week: {w}-{l}</span>'
     cards = "".join(game_card(p, logo) for p in preds)
     return (f'<div class="card"><h2 class="sec">Games {rec}</h2>'
-            f'<p class="sub">Final score, the Vegas line, and my model\'s pick for every game. 🔒 = locked before kickoff.</p>'
+            f'<p class="sub">Final score, the Vegas line, and my model\'s pick with its win chance for every game. 🔒 = locked before kickoff.</p>'
             f'<div class="ggrid">{cards}</div></div>')
 
 def table_html(cols, rows, cell, limit=10):
@@ -97,3 +99,34 @@ def tabs_card(title, tabs, uid, cell, note=""):
         panes += f'<div class="ppane" id="{tid}" style="display:{"block" if i == 0 else "none"}">{inner}</div>'
     sub = f'<p class="sub">{note}</p>' if note else ""
     return f'<div class="card"><h2 class="sec">{title}</h2>{sub}<div class="ptabs">{btns}</div>{panes}</div>'
+
+def disagreements_html(games, week, logo, top=5):
+    """Games where the model's line differs most from Vegas, plus how those calls have done this season."""
+    preds = [p for p in P.predictions(games, week) if p["spread"] is not None]
+    if not preds:
+        return ""
+    # season record when the model and Vegas differed by 3+ points
+    w = l = pu = 0
+    last = max((g["week"] for g in games if g["hs"] is not None), default=0)
+    for wk in range(3, last + 1):
+        for q in P.predictions(games, wk):
+            if q["hs"] is None or q["spread"] is None or abs(q["model"] - q["spread"]) < 3:
+                continue
+            _, _, ats = P.grade(q)
+            w += ats == "W"; l += ats == "L"; pu += ats == "P"
+    rows = ""
+    for p in sorted(preds, key=lambda p: -abs(p["model"] - p["spread"]))[:top]:
+        a, h = p["away"], p["home"]
+        side = h if p["model"] > p["spread"] else a
+        rows += (f'<tr><td>{logo(a)}{a} @ {logo(h)}{h}</td><td>{P.line_text(h, a, p["spread"])}</td>'
+                 f'<td>{P.line_text(h, a, p["model"])}</td><td>{abs(p["model"] - p["spread"]):.1f}</td>'
+                 f'<td>{logo(side)}{side}</td></tr>')
+    rec = f"{w}-{l}" + (f"-{pu}" if pu else "")
+    pct = f" ({100 * w / (w + l):.0f}%)" if w + l else ""
+    return (f'<div class="card"><h2 class="sec">Week {week}: where the model disagrees with Vegas</h2>'
+            f'<p class="sub">The games where my model\'s line is furthest from the Vegas line, and the side it likes '
+            f'against the spread. This season, when the gap was 3+ points, that side went <b>{rec}{pct}</b> against the '
+            f'spread. About 52.4% is needed to break even after the sportsbook\'s cut, so treat these as a second '
+            f'opinion, not betting advice.</p>'
+            f'<div class="tbl"><table><tr><th>Game</th><th>Vegas</th><th>Model</th><th>Gap (pts)</th>'
+            f'<th>Model likes</th></tr>{rows}</table></div></div>')
