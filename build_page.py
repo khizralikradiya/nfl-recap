@@ -6,6 +6,7 @@ import odds as OD
 import props_view as PV
 import views as V
 import about as AB
+import calibration as CAL
 SHOTS = PV.headshots()
 
 WEEKLY = [("Scores","recap"),("Biggest Margins","margins"),("Upsets","upsets"),("Vs. Vegas","vegas_week"),
@@ -141,6 +142,7 @@ sections += f'<section id="season" class="pane">{body}</section>'
 next_wk = min((g["week"] for g in GAMES if g["hs"] is None), default=None)
 body = render("Model vs Vegas", *P.accuracy_table(GAMES),
               note="Locked picks are saved before kickoff and never changed. Backtested picks re-run past weeks using only earlier games.")
+body += CAL.card_html()
 if next_wk and next_wk > latest:
     body += V.games_html(GAMES, next_wk, logo).replace('<h2 class="sec">Games', f'<h2 class="sec">Week {next_wk} picks', 1)
 odds = PO.simulate(GAMES)
@@ -209,6 +211,19 @@ function drawTeam(t){{
       {{label:"Allowed", data:g.map(r=>r[2]), borderColor:"#C2412D", backgroundColor:"#C2412D", tension:.3}}]}},
     options:{{maintainAspectRatio:false, scales:{{y:{{beginAtZero:true,title:{{display:true,text:"Points"}}}}}}}}}});
 }}
+function drawCal(k){{
+  if (typeof Chart === "undefined") return;
+  const d = CAL_DATA[k], b = d.bins;
+  if (charts.cal) charts.cal.destroy();
+  charts.cal = new Chart(document.getElementById("calib"), {{
+    data:{{labels:b.map(x=>x.label), datasets:[
+      {{type:"line", label:"Predicted", data:b.map(x=>x.expected), borderColor:"#334E68", backgroundColor:"#334E68", borderDash:[5,4], pointRadius:3, order:0}},
+      {{type:"bar", label:"Actually won", data:b.map(x=>x.actual), backgroundColor:"#2F7D4A", order:1}}]}},
+    options:{{maintainAspectRatio:false, plugins:{{tooltip:{{callbacks:{{afterLabel:c=>c.dataset.type=="bar" ? `${{b[c.dataIndex].wins}} of ${{b[c.dataIndex].games}} picks won` : ""}}}}}},
+      scales:{{x:{{title:{{display:true,text:"Model's win chance for its pick"}}}},
+              y:{{min:40,max:100,title:{{display:true,text:"% of picks that won"}}}}}}}}}});
+  document.getElementById("calnote").textContent = `${{d.games}} games, Week 3 on. Brier score ${{d.brier}} (lower is better; a coin flip scores 0.25).`;
+}}
 function ptab(b,id){{const c=b.closest(".card");c.querySelectorAll(".ppane").forEach(p=>p.style.display=p.id==id?"block":"none");c.querySelectorAll(".ptab").forEach(x=>x.classList.toggle("on",x==b))}}
 let curWeek = 'w{latest}';
 function showAll(b){{b.previousElementSibling.classList.add('open');b.remove()}}
@@ -216,6 +231,7 @@ function show(id){{
   document.querySelectorAll('.pane').forEach(p=>p.style.display=p.id==id?'block':'none');
   window.scrollTo(0,0);
   if (id=="season") {{ drawTiers(); if(!charts.line) drawTeam(document.getElementById("teampick").value); }}
+  if (id=="model" && !charts.cal) drawCal(document.getElementById("calpick").value);
 }}
 function pickWeek(w){{curWeek=w;document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==w));go('week')}}
 function go(v){{

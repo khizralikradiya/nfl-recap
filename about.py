@@ -36,6 +36,9 @@ def about_html(n_checks=None):
         "<b>Tested on 4 seasons:</b> every setting was chosen on 2023 and 2024, then checked on 2025 and 2026 games it "
         "never saw. On those, the model picked 65.5% of winners, the same as the Vegas favorites. Across 2023 to 2026 "
         "overall, Vegas favorites still do slightly better.",
+        "<b>Win chances:</b> each pick's predicted margin is turned into a win chance. Early in the season the "
+        "margin is trusted less, since the ratings rest on only a few games. The settings were fit on 2015 to 2024, "
+        "and the Model tab charts how often picks at each confidence level actually won.",
         "<b>Player projections:</b> each player's season average, adjusted for the opponent's defense, then corrected "
         "for how much projections ran high in earlier weeks so Overs and Unders stay balanced.",
     ])

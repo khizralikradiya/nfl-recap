@@ -122,6 +122,21 @@ if html:
             want = "—" if sp is None else "Pick'em" if sp == 0 else f"{g['home_team'] if sp > 0 else g['away_team']} -{abs(sp):g}"
             ok(s[2] == want, f"week {wk} {g['away_team']}@{g['home_team']}: card line '{s[2]}' should be '{want}'")
 
+# 8. Calibration chart: the counts add up and match this season's graded picks
+import calibration as CAL
+cal_page = re.search(r"const CAL_DATA = (\{.*?\});</script>", html)
+ok(cal_page is not None or not html, "calibration chart missing from page")
+if cal_page:
+    import json
+    shown = json.loads(cal_page.group(1))
+    cur = CAL.current_rows()
+    want = CAL.bins(cur)
+    ok(shown["now"]["games"] == len(cur), f"calibration: page shows {shown['now']['games']} games this season, data has {len(cur)}")
+    ok(shown["now"]["bins"] == want, "calibration: this season's buckets don't match a fresh recount")
+    for k, v in shown.items():
+        ok(sum(b["games"] for b in v["bins"]) == v["games"], f"calibration '{k}': bucket counts don't add up")
+        ok(all(b["wins"] <= b["games"] for b in v["bins"]), f"calibration '{k}': more wins than games in a bucket")
+
 # 7. AI recaps match the data
 try:
     import fact_check
