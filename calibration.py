@@ -10,7 +10,7 @@ history/calibration.csv; the current season is added live at build time.
 import csv, json, math, os
 import predict as P
 
-SIGMA = 15.0          # how far real margins land from the prediction (fit on 2015-2024)
+SIGMA = 13.0          # how far real margins land from the prediction (fit on 2015-2024)
 RAMP = 12             # weeks of games before the margin is fully trusted (fit on 2015-2024)
 TRAIN = range(2015, 2025)
 HIST = "history/calibration.csv"
@@ -53,7 +53,7 @@ def fit_params(rows):
 def build_history():
     rows = []
     for s in range(2015, 2026):
-        rows += season_rows(s, f"history/games-{s}.csv", f"history/epa-{s}.csv", f"history/injuries-{s}.csv")
+        rows += season_rows(s, f"history/games-{s}.csv", f"history/epa15-{s}.csv", f"history/injuries-{s}.csv")
         print(s, len(rows))
     with open(HIST, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["season", "week", "margin", "right"])

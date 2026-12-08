@@ -92,7 +92,9 @@ if __name__ == "__main__":
     train = [s for s in L.TRAIN if s in raw]; test = [s for s in L.TEST if s in raw]
 
     print("=== 1. EPA source (current model otherwise) ===")
-    for source in ["epa", "success"] + CLEAN:
+    import sys
+    only = sys.argv[1:]
+    for source in (only or ["epa", "success"] + CLEAN):
         data = {s: with_source(raw[s], s, source) for s in raw}
         if any(v is None for v in data.values()):
             print(f"{source:8} skipped (run get_epa_clean.py first)")
@@ -112,6 +114,8 @@ if __name__ == "__main__":
         print(f"{source:8} weight {best:<5} train {L.fmt(tr)}\n{'':23}test  {L.fmt(te)} | {ats_txt(ate)}")
         W["e"] = 0.4
 
+    if only:
+        raise SystemExit
     print("\n=== 2. Against the spread (all-plays EPA) ===")
     for name, cfg in [("current", CURRENT), ("margin-tuned", MARGIN_TUNED)]:
         tr, atr = evaluate(raw, train, cfg, feats_raw)

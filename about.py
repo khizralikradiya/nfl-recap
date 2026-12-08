@@ -25,7 +25,8 @@ def about_html(n_checks=None):
     ])
     model = sec("How the model works", [
         "<b>Team ratings:</b> half from each team's point margins and half from its EPA margins (how well it actually "
-        "played, snap by snap), both adjusted for strength of schedule and home field.",
+        "played, snap by snap), both adjusted for strength of schedule and home field. EPA leaves out garbage time: "
+        "plays where a team's win chance was under 15% or over 85%.",
         "<b>Quarterbacks:</b> a team starting a backup QB loses 4 points. For upcoming games, that comes from nflverse's "
         "expected starter and the injury report (usual starter listed Out or Doubtful).",
         "<b>Predicted margin:</b> home rating minus away rating, plus home field and the QB adjustment.",
@@ -33,9 +34,10 @@ def about_html(n_checks=None):
         "<b>Locked vs. backtested:</b> each pick is saved the day of the game, after the week's injury reports, and "
         "never edited. Live picks started in Week 13. Earlier weeks are backtested by re-running the same model with "
         "only the games before each week. They're shown separately.",
-        "<b>Tested on 4 seasons:</b> every setting was chosen on 2023 and 2024, then checked on 2025 and 2026 games it "
-        "never saw. On those, the model picked 65.5% of winners, the same as the Vegas favorites. Across 2023 to 2026 "
-        "overall, Vegas favorites still do slightly better.",
+        "<b>Tested on 12 seasons:</b> every setting was chosen on 2015 to 2024, then checked on 2025 and 2026 games "
+        "it never saw. On those, the model picked 65.2% of winners, about the same as the Vegas favorites (65.4%). "
+        "Ideas that didn't beat that on unseen games (recent-game weighting, rest days, non-QB injuries, success rate) "
+        "were left out.",
         "<b>Win chances:</b> each pick's predicted margin is turned into a win chance. Early in the season the "
         "margin is trusted less, since the ratings rest on only a few games. The settings were fit on 2015 to 2024, "
         "and the Model tab charts how often picks at each confidence level actually won.",

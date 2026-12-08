@@ -52,8 +52,8 @@ def load_games(path="games.csv", epa_path="team_epa.csv"):
                               if (int(r["week"]), r["home_team"]) in epa and (int(r["week"]), r["away_team"]) in epa else None})
     return rows
 
-# Model settings, chosen by testing on the 2023-2024 seasons and checked on
-# 2025-2026 (model_lab.py, qb_weather_lab.py).
+# Model settings, chosen on 2015-2024 and checked on 2025-2026
+# (model_lab.py, model_lab2.py, model_lab3.py). EPA excludes garbage time (get_epa.py).
 W_EPA = 0.5          # half points margin, half EPA margin
 EPA_SCALE = 0.8      # EPA margins run a bit larger than point margins
 QB_PENALTY = 4.0     # points taken off a team starting a backup QB
