@@ -131,3 +131,6 @@ footer{color:var(--slate);font-size:14px;padding:32px 20px 48px;text-align:cente
 .about a{color:var(--turf);font-weight:600}
 
 .tag.windy{background:#e6f0f7;color:#2b5a7a}
+
+/* Speed: skip rendering cards that are off screen until they're scrolled near */
+.card:not(:has(canvas)){content-visibility:auto;contain-intrinsic-size:auto 500px}

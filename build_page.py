@@ -42,10 +42,18 @@ try:
     logos = dict(duckdb.sql("SELECT team_abbr, team_logo_espn FROM 'teams.csv'").fetchall())
 except Exception:
     logos = {}
+def small_logo(u):
+    """ESPN serves 500px logos; ask its image resizer for an 80px copy (shown at 16-34px)."""
+    m = re.match(r"https://a\.espncdn\.com(/i/teamlogos/.+\.png)$", u or "")
+    return f"https://a.espncdn.com/combiner/i?img={m.group(1)}&w=80&h=80" if m else u
+full_logos = dict(logos)
+logos = {t: small_logo(u) for t, u in logos.items()}
 def cell(c, v):
     v = "—" if v is None else v
     return team_cell(v) if c in TEAM_COLS else html.escape(str(v))
-def logo(t): return f'<img class="logo" src="{logos[t]}" alt="">' if t in logos else ""
+def logo(t):   # falls back to the full-size logo if the small copy ever fails to load
+    return (f'<img class="logo" src="{logos[t]}" alt="" onerror="this.onerror=null;this.src=\'{full_logos[t]}\'">'
+            if t in logos else "")
 def team_cell(v):
     s = str(v)
     if " @ " in s:
@@ -260,5 +268,7 @@ function fromHash(){{
 window.addEventListener('hashchange', fromHash);
 fromHash();</script>
 </body></html>"""
+# Speed: images load only when scrolled near, decode off the main thread, and
+page = re.sub(r"<img (?![^>]*loading=)", '<img loading="lazy" decoding="async" ', page)
 open("index.html", "w").write(page)
 print("Built page with", latest, "weeks + season")
