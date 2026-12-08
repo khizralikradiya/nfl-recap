@@ -1,28 +1,10 @@
-Here is the State of the NFL based on the current season standings and statistics.
+Here is the State of the NFL summary based strictly on the current season data.
 
-The best teams in the league are:
+* **Best Teams**: SF leads the league with an 11-1-0 record (0.917 win %), followed closely by CHI and BUF, both holding 10-2-0 records (0.833 win %).
+* **Worst Teams**: MIA and LAC own the worst records at 1-11-0 (0.083 win %), while TEN sits just above them at 2-10-0 (0.167 win %).
 
-* SF (11-1-0, .917)
-* CHI (10-2-0, .833)
-* BUF (10-2-0, .833)
+* **Passing Leaders**: Joe Burrow (CIN) leads the league with 3,542 passing yards and 30 TDs, while Dak Prescott (DAL) is second with 3,533 yards and 28 TDs.
+* **Rushing Leaders**: Jahmyr Gibbs (DET) ranks first with 1,337 rushing yards and 17 TDs, followed by James Cook (BUF) with 1,230 yards and 12 TDs.
+* **Receiving Leaders**: Jaxon Smith-Njigba (SEA) tops the receiving category with 1,377 yards and 11 TDs, followed by CeeDee Lamb (DAL) with 1,341 yards and 10 TDs.
 
-The worst teams at the bottom of the standings are:
-
-* MIA (1-11-0, .083)
-* LAC (1-11-0, .083)
-* TEN (2-10-0, .167)
-
-Statistical leaders across passing, rushing, and receiving include:
-
-* Passing Yards & TDs: Joe Burrow (3,542 yards, 30 TDs) and Dak Prescott (3,533 yards, 28 TDs).
-* Rushing Yards & TDs: Jahmyr Gibbs (1,337 yards, 17 TDs) and James Cook (1,230 yards, 12 TDs).
-* Receiving Yards & TDs: Jaxon Smith-Njigba (1,377 yards, 11 TDs) and CeeDee Lamb (1,341 yards, 10 TDs).
-
-The top fantasy players by PPR points are:
-
-* Jahmyr Gibbs (RB, DET): 352.9
-* Jaxon Smith-Njigba (WR, SEA): 295.2
-* CeeDee Lamb (WR, DAL): 293.5
-* Joe Burrow (QB, CIN): 281.6
-* Christian McCaffrey (RB, SF): 271.1
-* Dak Prescott (QB, DAL): 271.1
+* **Top Fantasy Players**: Jahmyr Gibbs (RB, DET) leads all players in fantasy scoring with 352.9 PPR points. Jaxon Smith-Njigba (WR, SEA) ranks second with 295.2 PPR points, CeeDee Lamb (WR, DAL) is third with 293.5 PPR points, Joe Burrow (QB, CIN) is fourth with 281.6 PPR points, and both Christian McCaffrey (RB, SF) and Dak Prescott (QB, DAL) are tied for fifth with 271.1 PPR points.
