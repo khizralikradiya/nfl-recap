@@ -77,10 +77,13 @@ def _raw_project_uncached(stats, games, week, min_games=3):
     if not past:
         return []
     # who plays whom this week
-    opp_of = {}
+    opp_of, starter = {}, {}
     for g in games:
         if g["week"] == week:
             opp_of[g["home"]] = g["away"]; opp_of[g["away"]] = g["home"]
+            # nflverse's expected starting QB for this game (blank if not known yet)
+            if g.get("hqb"): starter[g["home"]] = g["hqb"]
+            if g.get("aqb"): starter[g["away"]] = g["aqb"]
     # what each defense allows per game to each position, vs league average
     allowed, team_weeks = {}, {}
     for s in past:
@@ -105,16 +108,23 @@ def _raw_project_uncached(stats, games, week, min_games=3):
     for pid, gs in by_player.items():
         cur = gs[-1]
         team = cur["team"]
-        if team not in opp_of or cur["week"] != last_team_week[team]:
-            continue                      # no game this week, or didn't play his team's last game
+        if team not in opp_of:
+            continue                      # no game this week
         gs = [g for g in gs if g["team"] == team]
         if cur["pos"] == "QB":
-            # count only real starts: a QB's 1-2 throw cameos would drag his average down
+            # QBs: project only this week's starter (nflverse's expected starter, or
+            # whoever started the team's last game), using only his real starts,
+            # since 1-2 throw cameos would drag his average down
             gs = [g for g in gs if g["attempts"] >= QB_MIN_ATT]
-            if len(gs) < QB_MIN_STARTS or cur["attempts"] < QB_MIN_ATT:
+            if team in starter:
+                if pid != starter[team]:
+                    continue
+            elif cur["week"] != last_team_week[team] or cur["attempts"] < QB_MIN_ATT:
                 continue
-        elif len(gs) < min_games:
-            continue
+            if len(gs) < QB_MIN_STARTS:
+                continue
+        elif cur["week"] != last_team_week[team] or len(gs) < min_games:
+            continue                      # didn't play his team's last game, or too few games
         recent = list(reversed(gs[-4:]))
         w = WEIGHTS[:len(recent)]
         opp = opp_of[team]
@@ -131,11 +141,11 @@ def _raw_project_uncached(stats, games, week, min_games=3):
     return out
 
 QB_MIN_ATT = 10      # a QB game counts as a start with 10+ pass attempts
-QB_MIN_STARTS = 2    # QBs need 2 starts with the team (others need min_games appearances)
+QB_MIN_STARTS = 1    # the starter needs at least 1 real start with the team
 
-# keep the props list focused on meaningful roles
-MIN_PROJ = {"Pass Yds": 150, "Rush Yds": 35, "Rec Yds": 35, "Receptions": 3,
-            "Pass TDs": 0.8, "Completions": 14, "Rush Att": 8}
+# keep the props list focused on meaningful roles (QBs: only the starter, so no cutoff)
+MIN_PROJ = {"Pass Yds": 0, "Rush Yds": 35, "Rec Yds": 35, "Receptions": 3,
+            "Pass TDs": 0, "Completions": 14, "Rush Att": 8}
 
 def lock_path(week):
     return os.path.join(PROPS_DIR, f"week-{week:02d}.csv")
