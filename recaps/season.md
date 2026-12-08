@@ -1,20 +1,28 @@
-Here is the current State of the NFL season summary.
+Here is the State of the NFL based on the current season standings and statistics.
 
-**Team Standings**
+The best teams in the league are:
 
-* **Best Teams:** SF leads the league with an 11-1-0 record (.917 win %), followed closely by CHI and BUF, both sitting at 10-2-0 (.833 win %).
-* **Worst Teams:** MIA and LAC hold the lowest win percentage at 1-11-0 (.083 win %), with TEN just above them at 2-10-0 (.167 win %).
+* SF (11-1-0, .917)
+* CHI (10-2-0, .833)
+* BUF (10-2-0, .833)
 
-**Stat Leaders**
+The worst teams at the bottom of the standings are:
 
-* **Passing Yards & Touchdowns:** Joe Burrow (CIN) leads all QBs with 3,542 yards and 30 TDs. Dak Prescott (DAL) ranks second with 3,533 yards and 28 TDs.
-* **Rushing Yards & Touchdowns:** Jahmyr Gibbs (DET) leads all rushers with 1,337 yards and 17 TDs. James Cook (BUF) follows with 1,230 yards and 12 TDs.
-* **Receiving Yards & Touchdowns:** Jaxon Smith-Njigba (SEA) ranks first with 1,377 receiving yards and 11 TDs, followed by CeeDee Lamb (DAL) with 1,341 yards and 10 TDs.
+* MIA (1-11-0, .083)
+* LAC (1-11-0, .083)
+* TEN (2-10-0, .167)
 
-**Top Fantasy Players (PPR Points)**
+Statistical leaders across passing, rushing, and receiving include:
+
+* Passing Yards & TDs: Joe Burrow (3,542 yards, 30 TDs) and Dak Prescott (3,533 yards, 28 TDs).
+* Rushing Yards & TDs: Jahmyr Gibbs (1,337 yards, 17 TDs) and James Cook (1,230 yards, 12 TDs).
+* Receiving Yards & TDs: Jaxon Smith-Njigba (1,377 yards, 11 TDs) and CeeDee Lamb (1,341 yards, 10 TDs).
+
+The top fantasy players by PPR points are:
 
 * Jahmyr Gibbs (RB, DET): 352.9
 * Jaxon Smith-Njigba (WR, SEA): 295.2
 * CeeDee Lamb (WR, DAL): 293.5
 * Joe Burrow (QB, CIN): 281.6
-* Christian McCaffrey (RB, SF) & Dak Prescott (QB, DAL): Tied at 271.1
+* Christian McCaffrey (RB, SF): 271.1
+* Dak Prescott (QB, DAL): 271.1
