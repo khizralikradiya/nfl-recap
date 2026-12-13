@@ -7,6 +7,7 @@ Predictions for week N only use games from weeks before N, so the accuracy
 numbers are honest (no peeking at results).
 """
 import nfl_injuries as NI
+import nfl_elo
 import csv, os, datetime
 from zoneinfo import ZoneInfo
 
@@ -171,6 +172,9 @@ def predict(games, week):
         margin += (-QB_PENALTY if qb["home"] else 0) + (QB_PENALTY if qb["away"] else 0)
         margin += NI.adjustment(week, g["home"], g["away"], INJ_PATH[0])   # non-QB starters Out/Doubtful
         season = int(g["game_id"][:4]) if g.get("game_id") else 0
+        em = nfl_elo.margins(season) if season >= 2026 else {}
+        if (week, g["home"]) in em:                      # 50/50 blend with Elo (nfl_elo.py)
+            margin = (1 - nfl_elo.BLEND) * margin + nfl_elo.BLEND * em[(week, g["home"])]
         wt = win_totals()
         if season >= WT_FROM and (season, g["home"]) in wt and (season, g["away"]) in wt:
             w = (week - 1) / (week - 1 + WT_GAMES)

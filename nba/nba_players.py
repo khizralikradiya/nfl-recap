@@ -22,6 +22,7 @@ LAST_GAMES = 20      # player games averaged for his value
 ROTATION = 10        # team games that define the rotation and the baseline
 STAR_LINE = 8.0      # value above which a player counts as a star (top ~25 players)
 STAR = 0.0           # extra weight on star value (tested in nba_lab3.py)
+PMW = 0.0            # weight on plus-minus relative to the team (tested in nba_lab5.py)
 
 
 def num(x):
@@ -46,9 +47,12 @@ def game_score(r):
             + num(r["STL"]) + 0.7 * num(r["AST"]) + 0.7 * num(r["BLK"]) - num(r["TO"]))
 
 
-def load_box(seasons=None):
-    """{game_id: {team: [(player_id, minutes, game_score), ...] for players who played}}"""
-    box = defaultdict(lambda: defaultdict(list))
+def load_box(seasons=None, pmw=None):
+    """{game_id: {team: [(player_id, minutes, value score), ...] for players who played}}
+    value score = Game Score, plus PMW x the player's +/- beyond his team's margin
+    over the same minutes (so a bench player on a great team isn't inflated)."""
+    pmw = PMW if pmw is None else pmw
+    raw = defaultdict(lambda: defaultdict(list))
     for p in sorted(glob.glob(os.path.join(DATA, "box-*.csv"))):
         if seasons and int(p[-8:-4]) not in seasons:
             continue
@@ -56,7 +60,14 @@ def load_box(seasons=None):
             mins = num(r["MIN"])
             if r["dnp"] == "1" or mins <= 0:
                 continue
-            box[r["game_id"]][r["team"]].append((r["player_id"], mins, game_score(r)))
+            raw[r["game_id"]][r["team"]].append((r["player_id"], mins, game_score(r), num(r["PM"])))
+    box = defaultdict(lambda: defaultdict(list))
+    for gid, teams in raw.items():
+        for team, rows in teams.items():
+            margin = sum(pm for *_, pm in rows) / 5.0        # five players on court
+            for pid, mins, gs, pm in rows:
+                rel = pm - margin * mins / 48.0
+                box[gid][team].append((pid, mins, gs + pmw * rel))
     return box
 
 

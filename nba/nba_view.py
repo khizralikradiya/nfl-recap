@@ -190,6 +190,8 @@ def nba_html(V):
         print("::warning::NBA injury and roster adjustments skipped:", e)
         short, missing, prior = {}, {}, {}
     ratings = M.run(games, short=short, prior=prior)
+    import nba_srs
+    M.blend_srs(games, nba_srs.predictions(games, **M.SRS_SETTINGS))
     names = {r["player_id"]: r["player"] for r in injuries}
     season = max(seasons)
     cur = [g for g in games if g["season"] == season]

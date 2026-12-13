@@ -34,6 +34,8 @@ I tuned every setting on **2015 to 2024** and judged it only on **2025 and 2026*
 | Rest days, last season's ratings as a starting point, capping blowouts | Margins got more accurate but fewer winners were picked | No |
 | Non-QB injuries, valued by each player's snap share | Same winners (65.2%), more accurate win chances (Brier 0.2261 → 0.2245) | Yes |
 | Wind and cold weather | Fewer winners on unseen seasons (65.2% → 64.5%) | No |
+| Blending 50/50 with an Elo rating | 14 more winners over 12 seasons, smaller average miss in all 12 (test: 10.79 → 10.21 points), better win chances | Yes |
+| Opponent-adjusted rating for each QB | 2 more test-season winners but a worse average miss on training seasons | No |
 | Starting each season from preseason Vegas win totals | More winners in 9 of 12 seasons (+63 picks overall) and better win chances in 11 of 12, but fewer winners in 2025 and 2026 | From 2027 |
 | Success rate instead of EPA | Fewer winners (62.2%) | No |
 
@@ -71,6 +73,10 @@ The NBA is a different problem. Teams play almost every night, a single star can
 | Start each season from the roster's value (player values after trades and signings) | First 20 games of a season: 66.7% → 67.8% of winners, better win chances | Yes |
 | 3 games in 4 nights, long road trips, Denver/Utah altitude | No gain on unseen seasons | No |
 | Extra weight when a star is out | Slightly worse on unseen seasons | No |
+| Blend 25% with a second rating from opponent-adjusted point margins | Unseen seasons: 67.5% → 67.9% of winners, better win chances | Yes |
+| Add each player's plus-minus to his value | Tuning chose zero weight: no gain | No |
+| Team rating built only from players' box-score values | 61% of winners alone; made the blend worse (box scores barely see defense) | No |
+| Playoff mode (bigger rating gaps, bigger star impact) | Better on training playoffs, worse on the 169 unseen playoff games | No |
 
 **3. Picks that wait for injury news.** A job runs every 30 minutes on game days, pulls ESPN's injury report, and locks each pick 45 to 75 minutes before tip-off.
 

@@ -133,6 +133,7 @@ def run(games, p=None, short=None, prior=None):
             inj = p["INJ"] * (sh - sa)
         g["inj"] = inj
         diff = elo[h] - elo[a] + hca + rest + inj
+        g["core_margin"] = (elo[h] - elo[a] + hca) / p["ELO_PER_PT"]   # ratings + home court only
         g["pred_margin"] = diff / p["ELO_PER_PT"]
         g["home_prob"] = win_prob(diff)
         g["home_elo"], g["away_elo"] = elo[h], elo[a]
@@ -191,3 +192,18 @@ if __name__ == "__main__":
     for s in sorted({x["season"] for x in g}):
         r = score(g, {s})
         print(s, f"{r['n']} games  winners {r['acc']:.1%}  brier {r['brier']:.4f}  avg miss {r['miss']:.2f}  ATS {r['ats']}")
+
+
+# Blend with a second, margin-based rating (nba_srs.py). Tested in nba_lab4.py:
+# on unseen seasons a 25% blend picked more winners with better win chances.
+SRS_BLEND = 0.25
+SRS_SETTINGS = dict(half=60, carry=0.6, iters=10)
+
+
+def blend_srs(games, srs, B=SRS_BLEND):
+    """Moves each game's predicted margin B of the way from the Elo rating gap to the
+    margin rating's, keeping the rest/injury adjustments. Call after run()."""
+    for g in games:
+        if g["id"] in srs and "core_margin" in g:
+            g["pred_margin"] += B * (srs[g["id"]] - g["core_margin"])
+            g["home_prob"] = win_prob(g["pred_margin"] * PARAMS["ELO_PER_PT"])

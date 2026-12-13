@@ -32,7 +32,9 @@ def about_html(n_checks=None):
         "winners, more accurate win chances.",
         "<b>Quarterbacks:</b> a team starting a backup QB loses 4 points. For upcoming games, that comes from nflverse's "
         "expected starter and the injury report (usual starter listed Out or Doubtful).",
-        "<b>Predicted margin:</b> home rating minus away rating, plus home field and the QB adjustment.",
+        "<b>Predicted margin:</b> home rating minus away rating, plus home field and the QB and injury adjustments, "
+        "then blended 50/50 with an Elo rating (a second rating that moves after every game, more for bigger wins). "
+        "Over 12 seasons the blend picked 14 more winners and missed by less in every season.",
         "<b>No peeking:</b> a pick for Week N only uses games from before Week N. The model starts in Week 3, once there's enough data.",
         "<b>Locked vs. backtested:</b> each pick is saved the day of the game, after the week's injury reports, and "
         "never edited. Live picks started in Week 13. Earlier weeks are backtested by re-running the same model with "
@@ -79,6 +81,8 @@ def about_html(n_checks=None):
         "<b>Team ratings:</b> an Elo rating for every team that moves after each game, more for bigger wins (with a "
         "damper so a favorite running up the score doesn't count too much). Ratings carry over between seasons but "
         "are pulled partway back to average, because rosters change.",
+        "<b>Second opinion:</b> the Elo margin is blended 25% with a rating built from opponent-adjusted point "
+        "margins, which made unseen-season picks and win chances slightly better.",
         "<b>Predicted margin:</b> rating gap plus home court (about 2 points) and a back-to-back penalty (about 2 "
         "points for a team that played the night before), plus the injury adjustment.",
         "<b>Season start:</b> each team's first rating of a season is pulled 20% toward what its current roster is "
@@ -97,7 +101,8 @@ def about_html(n_checks=None):
         "through this season that the model never saw: 67.4% of winners picked (always picking the home team: 54.6%). "
         "The injury adjustment and the roster-based season start were kept because they made the win chances more "
         "accurate on those games. Ideas that didn't help were left out: extra penalties for 3 games in 4 nights and "
-        "long road trips, an altitude edge for Denver and Utah, and extra weight for stars' absences.",
+        "long road trips, an altitude edge for Denver and Utah, extra weight for stars' absences, adding players' "
+        "plus-minus to their values, a team rating built only from players' box scores, and a separate playoff mode.",
         "<b>Playoff odds:</b> 5,000 simulations of the rest of the season, the play-in and every round. Teams get "
         "better or worse as a season goes on, so each simulation lets every rating drift by about as much as real "
         "ratings have moved after mid-December since 2016. Ties use a coin flip, not the NBA's full tiebreakers.",
