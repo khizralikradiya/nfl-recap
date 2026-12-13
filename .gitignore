@@ -2,3 +2,14 @@ __pycache__/
 .DS_Store
 *.tmp
 nba/preview_test.html
+nba/data/box-2015.csv
+nba/data/box-2016.csv
+nba/data/box-2017.csv
+nba/data/box-2018.csv
+nba/data/box-2019.csv
+nba/data/box-2020.csv
+nba/data/box-2021.csv
+nba/data/box-2022.csv
+nba/data/box-2023.csv
+nba/data/box-2024.csv
+nba/data/box-2025.csv

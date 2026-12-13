@@ -46,7 +46,10 @@ jobs:
 
       - name: Get latest NBA data (free ESPN API, no key)
         continue-on-error: true      # an NBA hiccup must never stop the NFL update
-        run: python nba/get_nba.py
+        run: |
+          python nba/get_nba.py
+          python nba/get_box.py
+          python nba/get_injuries.py
 
       - name: NBA AI recap of last night (fact-checked)
         continue-on-error: true

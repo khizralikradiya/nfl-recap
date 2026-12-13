@@ -21,7 +21,12 @@ CONF = {**{t: "East" for t in EAST}, **{t: "West" for t in WEST}}
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 # Tuned in nba/nba_lab.py on 2016-2024, checked on 2025 onward.
-PARAMS = dict(K=15.0, HCA=50.0, CARRY=0.65, B2B=40.0, ELO_PER_PT=22.5)
+PARAMS = dict(K=15.0, HCA=50.0, CARRY=0.65, B2B=40.0, ELO_PER_PT=22.5,
+              INJ=6.0, INJ_UPDATE=0)
+# INJ: Elo points per unit of player-value shortfall (who's missing tonight vs the
+#      team's recent games; see nba_players.py). 0 = ignore injuries.
+# INJ_UPDATE: 1 = judge results against the injury-adjusted expectation, so a
+#      team that loses without its star isn't marked down as much.
 
 
 def load(seasons=None):
@@ -35,6 +40,7 @@ def load(seasons=None):
                 continue          # All-Star and exhibition games
             r["season"] = s
             r.setdefault("note", "")
+            r["tip"] = tip_time(r.get("tip"))
             r["stype"] = int(r["stype"])
             r["completed"] = int(r["completed"])
             r["neutral"] = int(r["neutral"])
@@ -44,6 +50,17 @@ def load(seasons=None):
             games.append(r)
     games.sort(key=lambda g: (g["date"], g["id"]))
     return games
+
+
+def tip_time(s):
+    """ESPN's '2026-12-13T00:00Z' -> aware UTC datetime, or None for old files."""
+    from datetime import datetime, timezone
+    if not s:
+        return None
+    try:
+        return datetime.strptime(s[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
 
 
 def home_line(g):
@@ -68,9 +85,10 @@ def mov_mult(margin, diff):
     return ((abs(margin) + 3) ** 0.8) / (7.5 + 0.006 * diff)
 
 
-def run(games, p=None):
+def run(games, p=None, short=None):
     """Walks games in date order. Adds pred fields to each game dict (before the
-    game is played) and returns the final ratings dict."""
+    game is played) and returns the final ratings dict.
+    short: {game_id: (home shortfall, away shortfall)} from nba_players, optional."""
     p = {**PARAMS, **(p or {})}
     elo = defaultdict(lambda: 1500.0)
     last_day = {}
@@ -89,7 +107,12 @@ def run(games, p=None):
         if last_day.get(a) and (d - last_day[a]).days == 1:
             rest += p["B2B"]
         hca = 0.0 if g["neutral"] else p["HCA"]
-        diff = elo[h] - elo[a] + hca + rest
+        inj = 0.0
+        if short and g["id"] in short and p["INJ"]:
+            sh, sa = short[g["id"]]
+            inj = p["INJ"] * (sh - sa)
+        g["inj"] = inj
+        diff = elo[h] - elo[a] + hca + rest + inj
         g["pred_margin"] = diff / p["ELO_PER_PT"]
         g["home_prob"] = win_prob(diff)
         g["home_elo"], g["away_elo"] = elo[h], elo[a]
@@ -98,8 +121,10 @@ def run(games, p=None):
         last_day[h] = last_day[a] = d
         margin = g["home_score"] - g["away_score"]
         won = 1.0 if margin > 0 else 0.0
+        if not p["INJ_UPDATE"]:
+            diff -= inj
         fav_diff = diff if margin > 0 else -diff
-        shift = p["K"] * mov_mult(margin, fav_diff) * (won - g["home_prob"])
+        shift = p["K"] * mov_mult(margin, fav_diff) * (won - win_prob(diff))
         elo[h] += shift
         elo[a] -= shift
     return dict(elo)

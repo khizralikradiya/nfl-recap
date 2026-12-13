@@ -30,10 +30,12 @@ def latest_night(games):
         if g["stype"] in (2, 3, 5):
             by_day[g["date"]].append(g)
     done = [d for d, gs in by_day.items() if all(x["completed"] for x in gs)]
-    for d in sorted(done, reverse=True)[:3]:
-        if not os.path.exists(os.path.join(OUT, f"{d}.md")):
-            return d, by_day[d]
-    return None, []
+    if not done:
+        return None, []
+    d = max(done)
+    if os.path.exists(os.path.join(OUT, f"{d}.md")):
+        return None, []
+    return d, by_day[d]
 
 
 def box(game_id):

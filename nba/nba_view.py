@@ -11,9 +11,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nba_model as M
 import nba_playoffs as PO
+import nba_players as PL
 import markdown
 
 PICKS = os.path.join(HERE, "picks.csv")
+INJURIES = os.path.join(HERE, "data", "injuries.csv")
+LOCK_BEFORE = timedelta(minutes=75)   # lock each pick in the last run before tip-off
 PICK_FIELDS = ["id", "date", "home", "away", "pick", "prob", "model_line", "vegas_line", "locked_at"]
 ET = ZoneInfo("America/New_York")
 NAMES = {"ATL": "Hawks", "BOS": "Celtics", "BKN": "Nets", "CHA": "Hornets", "CHI": "Bulls",
@@ -63,15 +66,24 @@ def read_picks():
     return {r["id"]: r for r in csv.DictReader(open(PICKS))}
 
 
+def read_injuries():
+    if not os.path.exists(INJURIES):
+        return []
+    return list(csv.DictReader(open(INJURIES)))
+
+
 def lock_picks(games):
-    """Save a pick for every unplayed game on the next 2 game days that isn't locked yet."""
+    """Lock the pick for every game tipping off within the next 75 minutes.
+    The pre-game job runs every 30 minutes, so each pick is made 45-75 minutes
+    before tip, after most injury news is out. Never after tip-off."""
     picks = read_picks()
-    today = datetime.now(ET).date().isoformat()
-    days = sorted({g["date"] for g in games if not g["completed"] and g["date"] >= today})[:2]
-    now = datetime.now(ET).strftime("%Y-%m-%d %H:%M ET")
+    now = datetime.now(ET)
+    stamp = now.strftime("%Y-%m-%d %H:%M ET")
     new = 0
     for g in games:
-        if g["completed"] or g["id"] in picks or g["date"] not in days:
+        if g["completed"] or g["id"] in picks or not g.get("tip"):
+            continue
+        if not (now < g["tip"] <= now + LOCK_BEFORE):
             continue
         home_fav = g["home_prob"] >= 0.5
         picks[g["id"]] = {"id": g["id"], "date": g["date"], "home": g["home"], "away": g["away"],
@@ -79,7 +91,7 @@ def lock_picks(games):
                           "prob": round(max(g["home_prob"], 1 - g["home_prob"]), 3),
                           "model_line": round(-g["pred_margin"], 1),
                           "vegas_line": "" if M.home_line(g) is None else M.home_line(g),
-                          "locked_at": now}
+                          "locked_at": stamp}
         new += 1
     with open(PICKS, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=PICK_FIELDS)
@@ -128,29 +140,55 @@ def nba_html(V):
     if not seasons:
         return card("NBA", '<p class="empty">NBA data not downloaded yet.</p>')
     games = M.load()
-    ratings = M.run(games)
+    injuries = read_injuries()
+    try:
+        short, missing, _ = PL.shortfalls_all(games, injuries=injuries)
+    except Exception as e:             # no box scores yet: run without injuries
+        print("::warning::NBA injury adjustment skipped:", e)
+        short, missing = {}, {}
+    ratings = M.run(games, short=short)
+    names = {r["player_id"]: r["player"] for r in injuries}
     season = max(seasons)
     cur = [g for g in games if g["season"] == season]
     picks = lock_picks(cur)
     body = ""
 
-    # Next slate
+    # Next slate: locked picks, or the live projection until it locks
     today = datetime.now(ET).date().isoformat()
     upcoming = sorted({g["date"] for g in cur if not g["completed"] and g["date"] >= today})
     if upcoming:
         day = upcoming[0]
         rows = []
-        for g in [x for x in cur if x["date"] == day and not x["completed"]]:
+        for g in sorted([x for x in cur if x["date"] == day and not x["completed"]], key=lambda x: x.get("tip") or 0):
             p = picks.get(g["id"])
-            if not p:
+            if p:
+                pick, prob, mline = p["pick"], float(p["prob"]), float(p["model_line"])
+                t = datetime.strptime(p["locked_at"][:16], "%Y-%m-%d %H:%M")
+                status = "Locked " + t.strftime("%-I:%M %p")
+            elif g.get("tip") and datetime.now(ET) >= g["tip"]:
+                rows.append((f"{g['away']} @ {g['home']}", g["tip"].astimezone(ET).strftime("%-I:%M %p"),
+                             "—", "—", "—", "—", "—", "Started before a pick locked (not counted)"))
                 continue
-            rows.append((f"{g['away']} @ {g['home']}", p["pick"], f"{float(p['prob']):.0%}",
-                         fmt_line(g["home"], float(p["model_line"])),
-                         fmt_line(g["home"], float(p["vegas_line"])) if p["vegas_line"] != "" else "—"))
+            else:
+                pick = g["home"] if g["home_prob"] >= 0.5 else g["away"]
+                prob, mline = max(g["home_prob"], 1 - g["home_prob"]), -g["pred_margin"]
+                status = "Updating (locks ~1 hr before tip)"
+            tip = g["tip"].astimezone(ET).strftime("%-I:%M %p") if g.get("tip") else ""
+            outs = []
+            for side in ("away", "home"):
+                for val, pid, ch in missing.get((g["id"], side), [])[:3]:
+                    if val > 2:          # only players who matter
+                        tag = "Out" if ch == 0 else ("Doubtful" if ch <= 0.25 else "Questionable")
+                        outs.append(f"{g[side]} {names.get(pid, 'player')} ({tag})")
+            vl = M.home_line(g) if not p else (float(p["vegas_line"]) if p["vegas_line"] != "" else None)
+            rows.append((f"{g['away']} @ {g['home']}", tip, pick, f"{prob:.0%}", fmt_line(g["home"], mline),
+                         fmt_line(g["home"], vl), "; ".join(outs) or "—", status))
         nice = datetime.fromisoformat(day).strftime("%A, %b %-d")
-        body += card(f"Picks for {nice}", V.table_html(["Game", "Pick", "Win chance", "My line", "Vegas"], rows, cell, limit=15)
-                     if rows else '<p class="empty">No games.</p>',
-                     "Locked before tip-off. My line comes from the ratings below plus home court and rest.")
+        body += card(f"Picks for {nice}",
+                     V.table_html(["Game", "Tip (ET)", "Pick", "Win chance", "My line", "Vegas", "Key injuries", "Status"],
+                                  rows, cell, limit=15) if rows else '<p class="empty">No games.</p>',
+                     "Picks update with the injury report and lock about an hour before tip-off. "
+                     "Only locked picks count in the record.")
 
     # Record
     gr = graded(cur, picks)

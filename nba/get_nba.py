@@ -20,7 +20,7 @@ try:                       # Mac Python can't find root certificates on its own
 except ImportError:
     CTX = ssl.create_default_context()
 FIELDS = ["id", "season", "stype", "date", "home", "away", "home_score",
-          "away_score", "completed", "neutral", "fav", "spread", "total", "note"]
+          "away_score", "completed", "neutral", "fav", "spread", "total", "note", "tip"]
 
 
 def current_season(today=None):
@@ -123,6 +123,7 @@ def season_games(season):
             rows[ev["id"]] = {
                 "id": ev["id"], "season": season, "stype": stype,
                 "date": us_date(ev["date"]),
+                "tip": ev["date"],           # tip-off time, UTC
                 "home": teams["home"]["team"]["abbreviation"],
                 "away": teams["away"]["team"]["abbreviation"],
                 "home_score": teams["home"].get("score", "") if done else "",

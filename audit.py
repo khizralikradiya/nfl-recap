@@ -170,7 +170,12 @@ except Exception as e:
     warns.append(f"NBA checks skipped: {e}")
 if nba_games:
     picks = NV.read_picks()
+    tips = {g["id"]: g["tip"] for g in nba_games if g.get("tip")}
+    from datetime import datetime as _dt
     for pid, r in picks.items():
+        if pid in tips:
+            locked = _dt.strptime(r["locked_at"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=NV.ET)
+            ok(locked < tips[pid], f"NBA pick {r['away']}@{r['home']} locked after tip-off")
         ok(r["locked_at"][:10] <= r["date"], f"NBA pick {r['away']}@{r['home']} locked after its game day")
         ok(r["pick"] in (r["home"], r["away"]), f"NBA pick {pid} picks a team that isn't playing")
     season = max(g["season"] for g in nba_games)

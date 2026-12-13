@@ -1,0 +1,80 @@
+name: NBA pre-game (injuries + lock picks)
+
+# Every 30 minutes from about 10 AM to 11:30 PM Central. Each run pulls the latest
+# NBA injury report, updates the projections, and locks the pick for any game
+# tipping off within 75 minutes. Never spends Odds API credits.
+on:
+  schedule:
+    - cron: "7,37 15-23 * * *"
+    - cron: "7,37 0-5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: nightly-update        # never overlaps the nightly run
+  cancel-in-progress: false
+
+jobs:
+  pregame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Is there an NBA game in the next 2 hours?
+        id: check
+        run: |
+          python nba/get_nba.py
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "nba")
+          import nba_model as M
+          from datetime import datetime, timezone, timedelta
+          now = datetime.now(timezone.utc)
+          soon = [g for g in M.load({max(g["season"] for g in M.load())})
+                  if not g["completed"] and g.get("tip") and now < g["tip"] <= now + timedelta(hours=2)]
+          print(f"{len(soon)} game(s) tip off in the next 2 hours")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"go={'yes' if soon else 'no'}\n")
+          PY
+
+      - name: Injury report, box scores, lock picks, rebuild the site
+        if: steps.check.outputs.go == 'yes'
+        env:
+          NBA_ONLY: "1"
+        run: |
+          python nba/get_injuries.py
+          python nba/get_box.py
+          python build_page.py
+          python audit.py
+
+      - name: Save changes
+        if: steps.check.outputs.go == 'yes'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "NBA pre-game update $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Republish the site
+        if: steps.check.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

@@ -23,7 +23,7 @@ GAMES = P.load_games()
 LOCKED_WEEK = P.lock_picks(GAMES)   # save next week's picks before kickoff
 PSTATS = PR.load_stats()
 PROP_WEEK = PR.lock_props(PSTATS, GAMES)   # save next week's player projections before kickoff
-if PROP_WEEK:
+if PROP_WEEK and not os.environ.get("NBA_ONLY"):   # the NBA pre-game job never spends Odds API credits
     try:
         OD.fetch_lines(GAMES, PROP_WEEK)     # sportsbook prop lines (needs ODDS_API_KEY)
     except Exception as e:
