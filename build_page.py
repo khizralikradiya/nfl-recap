@@ -180,30 +180,35 @@ sections += f'<section id="model" class="pane">{body}</section>'
 try:
     sys.path.insert(0, "nba")
     import nba_view as NBA
-    nba_body = NBA.nba_html(V)
+    nba = NBA.nba_html(V)
 except Exception as e:                  # an NBA problem must never take down the NFL site
     print("::warning::NBA tab failed:", e)
-    nba_body = '<div class="card"><p class="empty">NBA data is updating. Check back soon.</p></div>'
-sections += f'<section id="nba" class="pane">{nba_body}</section>'
+    msg = '<div class="card"><p class="empty">NBA data is updating. Check back soon.</p></div>'
+    nba = {"tonight": msg, "standings": msg, "model": msg}
+sections += f'<section id="nba" class="pane">{nba["tonight"]}</section>'
+sections += f'<section id="nba-standings" class="pane">{nba["standings"]}</section>'
+sections += f'<section id="nba-model" class="pane">{nba["model"]}</section>'
 sections += f'<section id="about" class="pane">{AB.about_html(1900)}</section>'
 
 css = open("style.css").read()
 updated = datetime.datetime.now(P.ET).strftime("%b %-d, %Y at %-I:%M %p ET")
 page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI NFL Recap</title>
-<meta name="description" content="2026 NFL results, game picks locked before kickoff, playoff odds and player projections. Updated every night.">
+<title>AI Sports Recap: NFL + NBA</title>
+<meta name="description" content="NFL and NBA results, game picks locked before kickoff and tip-off, playoff odds and AI recaps from my own models. Updated every night.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AI NFL Recap">
-<meta property="og:description" content="2026 NFL results, game picks locked before kickoff, playoff odds and player projections. Updated every night.">
+<meta property="og:title" content="AI Sports Recap: NFL + NBA">
+<meta property="og:description" content="NFL and NBA results, game picks locked before kickoff and tip-off, playoff odds and AI recaps from my own models. Updated every night.">
 <meta property="og:url" content="https://khizralikradiya.github.io/nfl-recap/">
 <meta property="og:image" content="https://khizralikradiya.github.io/nfl-recap/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
-<header><div class="wrap"><div class="brand">AI NFL Recap<small>2026 season results, picks and projections from my own model</small></div>
-<nav class="views"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button><button data-v="nba" onclick="go('nba')">NBA</button><button data-v="about" onclick="go('about')">How it works</button></nav>
+<header><div class="wrap"><div class="brand">AI Sports Recap<small>NFL and NBA results, picks and projections from my own models</small></div>
+<div class="sport"><button data-s="nfl" onclick="go('week')">NFL</button><button data-s="nba" onclick="go('nba')">NBA</button></div></div>
+<div class="wrap"><nav class="views" id="nav-nfl"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button><button data-v="about" onclick="go('about')">How it works</button></nav>
+<nav class="views" id="nav-nba"><button data-v="nba" onclick="go('nba')">Tonight</button><button data-v="nba-standings" onclick="go('nba-standings')">Standings &amp; odds</button><button data-v="nba-model" onclick="go('nba-model')">Model</button><button data-v="about" onclick="go('about')">How it works</button></nav>
 </div></header>
 <div class="wrap"><div class="weeks" id="weeks">{chips}</div><p class="upd">Updated {updated}</p></div>
 <main class="wrap">{sections}</main>
@@ -259,17 +264,22 @@ function show(id){{
   if (id=="model" && !charts.cal) drawCal(document.getElementById("calpick").value);
 }}
 function pickWeek(w){{curWeek=w;document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==w));go('week')}}
+let curSport = 'nfl';
 function go(v, fromHash){{
+  if (v.startsWith('nba')) curSport = 'nba'; else if (v != 'about') curSport = 'nfl';
+  document.querySelectorAll('.sport button').forEach(b=>b.classList.toggle('on',b.dataset.s==curSport));
+  document.getElementById('nav-nfl').style.display = curSport=='nfl' ? 'flex' : 'none';
+  document.getElementById('nav-nba').style.display = curSport=='nba' ? 'flex' : 'none';
   document.querySelectorAll('nav.views button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
   document.getElementById('weeks').style.display = v=='week' ? 'flex' : 'none';
   const id = v=='week' ? curWeek : v;
   if (!fromHash && location.hash.slice(1) != id) history.replaceState(null, '', '#' + id);
   show(id);
 }}
-// Remember the open tab or week in the address (#model, #season, #nba, #about, #w13), so a refresh stays put
+// Remember the open tab or week in the address (#model, #season, #nba, #nba-standings, #about, #w13), so a refresh stays put
 function fromHash(){{
   const h = location.hash.slice(1);
-  if (['season','model','nba','about'].includes(h)) {{ go(h, true); return; }}
+  if (['season','model','about','nba','nba-standings','nba-model'].includes(h)) {{ go(h, true); return; }}
   if (/^w[0-9]+$/.test(h) && document.getElementById(h)) curWeek = h;
   document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==curWeek));
   go('week', true);

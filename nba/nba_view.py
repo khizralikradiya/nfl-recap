@@ -144,10 +144,27 @@ def card(title, inner, note=""):
     return f'<div class="card"><h2 class="sec">{title}</h2>{sub}{inner}</div>'
 
 
+def calibration(games, seasons):
+    """How often picks at each confidence level won, on the given seasons."""
+    b = {}
+    for g in games:
+        if g["season"] not in seasons or not g["completed"] or g["home_score"] is None or g["home_score"] == g["away_score"]:
+            continue
+        p = max(g["home_prob"], 1 - g["home_prob"])
+        won = (g["home_prob"] >= 0.5) == (g["home_score"] > g["away_score"])
+        k = min(int(p * 10), 9)
+        b.setdefault(k, [0, 0, 0.0])
+        b[k][0] += 1; b[k][1] += won; b[k][2] += p
+    return [(f"{k * 10}-{k * 10 + 10}%", n, f"{100 * e / n:.0f}%", f"{100 * w / n:.0f}%")
+            for k, (n, w, e) in sorted(b.items())]
+
+
 def nba_html(V):
+    """Returns {"tonight": html, "standings": html, "model": html}."""
     seasons = [int(f[6:10]) for f in os.listdir(M.DATA) if f.startswith("games-")]
     if not seasons:
-        return card("NBA", '<p class="empty">NBA data not downloaded yet.</p>')
+        empty = card("NBA", '<p class="empty">NBA data not downloaded yet.</p>')
+        return {"tonight": empty, "standings": empty, "model": empty}
     games = M.load()
     injuries = read_injuries()
     try:
@@ -160,7 +177,9 @@ def nba_html(V):
     season = max(seasons)
     cur = [g for g in games if g["season"] == season]
     picks = lock_picks(cur)
-    body = ""
+    body = ""                # Tonight tab
+    stand = ""               # Standings & odds tab
+    mdl = ""                 # Model tab
 
     # Next slate: locked picks, or the live projection until it locks
     today = datetime.now(ET).date().isoformat()
@@ -206,8 +225,14 @@ def nba_html(V):
         aw = sum(r["ats"] == "W" for r in gr); al = sum(r["ats"] == "L" for r in gr)
         ats = f" · Against the spread {aw}-{al} ({aw / max(aw + al, 1):.0%})" if aw + al else ""
         recent = [(r["date"], r["score"], r["pick"], "✓" if r["right"] else "✗") for r in reversed(gr)]
-        body += card("Season record", V.table_html(["Date", "Final", "Pick", "Right?"], recent, cell),
-                     f"<b>{w}-{len(gr) - w} picking winners ({w / len(gr):.0%})</b>{ats}. Only picks locked before tip-off count.")
+        summary = f"<b>{w}-{len(gr) - w} picking winners ({w / len(gr):.0%})</b>{ats}. Only picks locked before tip-off count."
+        mdl += card("Season record (locked picks)", V.table_html(["Date", "Final", "Pick", "Right?"], recent, cell, limit=15), summary)
+        last = max(r["date"] for r in gr)
+        lr = [x for x in recent if x[0] == last]
+        lw = sum(x[3] == "✓" for x in lr)
+        body += card(f"How the picks did ({datetime.fromisoformat(last).strftime('%b %-d')})",
+                     V.table_html(["Date", "Final", "Pick", "Right?"], lr, cell, limit=15),
+                     f"{lw}-{len(lr) - lw} that night. Season: {summary}")
 
     # Recap
     rec_dir = os.path.join(HERE, "recaps")
@@ -224,7 +249,7 @@ def nba_html(V):
     order = sorted(M.CONF, key=lambda t: -ratings.get(t, 1500))
     rows = [(i + 1, t, f"{rec[t][0]}-{rec[t][1]}", round(ratings.get(t, 1500)),
              f"{(ratings.get(t, 1500) - 1500) / M.PARAMS['ELO_PER_PT']:+.1f}") for i, t in enumerate(order)]
-    body += card("Power ratings", V.table_html(["Rank", "Team", "Record", "Rating", "vs average team"], rows, cell),
+    stand += card("Power ratings", V.table_html(["Rank", "Team", "Record", "Rating", "vs average team"], rows, cell),
                  "Ratings move after every game, more for bigger wins. 'vs average team' = expected margin on a neutral court.")
 
     # Playoff odds
@@ -237,6 +262,17 @@ def nba_html(V):
                          [(r["team"], f"{r['w']}-{r['l']}", f"{r['proj_w']:.0f}", pct(r["top6"]),
                            pct(r["playin"]), pct(r["playoffs"]), pct(r["conf_title"], 1),
                            pct(r["title"], 1)) for r in rs]))
-        body += V.tabs_card("Playoff and title odds", tabs, "nbapo", cell,
+        stand += V.tabs_card("Playoff and title odds", tabs, "nbapo", cell,
                             "5,000 simulations of the rest of the season, the play-in and every playoff round. Each simulation lets teams get better or worse as the season goes, by about as much as real teams have since 2016.")
-    return body
+
+    # Model tab: how well it's been tested
+    test = {s for s in seasons if 2025 <= s < season}
+    if test:
+        r = M.score(games, test)
+        mdl = card("Tested on seasons it never saw",
+                   V.table_html(["Confidence", "Picks", "Expected to win", "Actually won"], calibration(games, test), cell),
+                   f"Settings were tuned on 2016-2024, then run on {r['n']:,} games from "
+                   f"{min(test) - 1}-{str(min(test))[2:]} to {max(test) - 1}-{str(max(test))[2:]}: "
+                   f"<b>{r['acc']:.1%} of winners picked</b>. Picks it called 70-80% likely should win about 75% of the time; "
+                   "this table shows they do. Full method on the How it works tab.") + mdl
+    return {"tonight": body, "standings": stand, "model": mdl}
