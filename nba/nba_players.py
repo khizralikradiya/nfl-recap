@@ -149,6 +149,9 @@ def shortfalls_all(games, box=None, injuries=None, repl=REPL):
             rot = tr.rotation(g[s])
             av = {p: min(chance.get(p, 1.0), tr.usual_chance(g[s], p)) for p in rot}
             sides.append(tr.shortfall(g[s], av))
-            missing[(g["id"], s)] = sorted(((tr.value(p), p, av[p]) for p in rot if av[p] < 1.0), reverse=True)
+            # only players on the injury report, with the value they take away vs. a normal night
+            missing[(g["id"], s)] = sorted(
+                ((tr.value(p) * (tr.usual_chance(g[s], p) - av[p]), p, chance[p]) for p in rot
+                 if p in chance and av[p] < tr.usual_chance(g[s], p)), reverse=True)
         out[g["id"]] = tuple(sides)
     return out, missing, tr

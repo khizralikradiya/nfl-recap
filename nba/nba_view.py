@@ -130,6 +130,21 @@ def graded(games, picks):
     return sorted(rows, key=lambda r: r["date"])
 
 
+def injury_line(g, missing, names, status):
+    """'DEN @ UTAH · DEN: Nikola Jokic (Out)' for players who matter, or ''."""
+    scale = M.PARAMS["INJ"] / M.PARAMS["ELO_PER_PT"]      # player value -> points
+    parts = []
+    for side in ("away", "home"):
+        lost = missing.get((g["id"], side), [])
+        pts = sum(v for v, _, _ in lost) * scale
+        if pts < 0.5:                     # under half a point: not worth listing
+            continue
+        who = ", ".join(f"{html.escape(names.get(pid, ''))} ({html.escape(status.get(pid, ''))})"
+                        for v, pid, _ in lost if v * scale >= 0.3 and names.get(pid))
+        parts.append(f"{g[side]}: {who}")
+    return f"<b>{g['away']} @ {g['home']}</b> · " + " · ".join(parts) if parts else ""
+
+
 def pct(v, digits=0):
     """Never show 100% or 0% for something that isn't certain."""
     if 0 < v < 0.5 * 10 ** -digits:
@@ -186,7 +201,8 @@ def nba_html(V):
     upcoming = sorted({g["date"] for g in cur if not g["completed"] and g["date"] >= today})
     if upcoming:
         day = upcoming[0]
-        rows = []
+        rows, inj_lines = [], []
+        inj_status = {r["player_id"]: r["status"] for r in injuries}
         for g in sorted([x for x in cur if x["date"] == day and not x["completed"]], key=lambda x: x.get("tip") or 0):
             p = picks.get(g["id"])
             if p:
@@ -202,21 +218,22 @@ def nba_html(V):
                 prob, mline = max(g["home_prob"], 1 - g["home_prob"]), -g["pred_margin"]
                 status = "Updating (locks ~1 hr before tip)"
             tip = g["tip"].astimezone(ET).strftime("%-I:%M %p") if g.get("tip") else ""
-            outs = []
-            for side in ("away", "home"):
-                for val, pid, ch in missing.get((g["id"], side), [])[:3]:
-                    if val > 2:          # only players who matter
-                        tag = "Out" if ch == 0 else ("Doubtful" if ch <= 0.25 else "Questionable")
-                        outs.append(f"{g[side]} {names.get(pid, 'player')} ({tag})")
+            inj_lines.append(injury_line(g, missing, names, inj_status))
             vl = M.home_line(g) if not p else (float(p["vegas_line"]) if p["vegas_line"] != "" else None)
             rows.append((f"{g['away']} @ {g['home']}", tip, pick, f"{prob:.0%}", fmt_line(g["home"], mline),
-                         fmt_line(g["home"], vl), "; ".join(outs) or "—", status))
+                         fmt_line(g["home"], vl), status))
         nice = datetime.fromisoformat(day).strftime("%A, %b %-d")
         body += card(f"Picks for {nice}",
-                     V.table_html(["Game", "Tip (ET)", "Pick", "Win chance", "My line", "Vegas", "Key injuries", "Status"],
+                     V.table_html(["Game", "Tip (ET)", "Pick", "Win chance", "My line", "Vegas", "Status"],
                                   rows, cell, limit=15) if rows else '<p class="empty">No games.</p>',
                      "Picks update with the injury report and lock about an hour before tip-off. "
                      "Only locked picks count in the record.")
+        inj_lines = [x for x in inj_lines if x]
+        body += card("Injuries that move the line",
+                     ("<ul class=\"defs\">" + "".join(f"<li>{x}</li>" for x in inj_lines) + "</ul>") if inj_lines
+                     else '<p class="empty">No injuries that change tonight\'s lines.</p>',
+                     "From ESPN's injury report. Only players whose absence changes my line are listed; "
+                     "long-term injuries already show in each team's recent games.")
 
     # Record
     gr = graded(cur, picks)
