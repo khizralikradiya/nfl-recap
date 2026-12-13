@@ -1,9 +1,9 @@
-# AI NFL Recap
+# AI NFL Recap (+ NBA)
 
 **Live site:** https://khizralikradiya.github.io/nfl-recap/
 **Case study:** [How I built and tested the model](CASE_STUDY.md)
 
-An automated NFL site that recaps every week, picks every game before kickoff, and checks its own numbers. It rebuilds itself every night for free.
+An automated NFL and NBA site that recaps the games, picks every game before it starts, and checks its own numbers. It rebuilds itself every night (and every 30 minutes on NBA game days) for free.
 
 ## What it does
 - **Weekly recaps:** scores, upsets, top players and an AI-written summary, fact-checked against the data
@@ -12,16 +12,25 @@ An automated NFL site that recaps every week, picks every game before kickoff, a
 - **Model tab:** record vs. Vegas, calibration chart, playoff and Super Bowl odds (10,000 simulations), award races and player prop projections
 - **Self-audit:** about 2,250 checks rebuild every record, standing, line and lock time from the raw data. If one fails, the site doesn't update.
 
+## NBA tab
+- **Game picks:** Elo team ratings with home court, back-to-backs and **injuries**. Each player gets a value from his box scores, and the live injury report adjusts the line when a player who usually plays is out.
+- **Picks lock 45-75 minutes before tip-off**, after most injury news, and are never edited. A job runs every 30 minutes on game days.
+- **AI recap** of the latest night, written by Gemini from box scores and fact-checked by code (every number must be in the data and every player named must have played)
+- **Power ratings** and **playoff, play-in and title odds** from 5,000 simulations
+- **Tested on 13 seasons:** tuned on 2016-2024, checked on 3,000 games it never saw: **67.4%** of winners (always picking the home team: 54.6%)
+
 ## Results
-Tuned on 2015-2024 and tested on 2025-2026 (seasons it never saw): **65.2%** of winners picked, about the same as the Vegas favorites (65.4%). Against the spread it's about 49%, below break-even, and the site says so. Details in the [case study](CASE_STUDY.md).
+NFL: tuned on 2015-2024 and tested on 2025-2026 (seasons it never saw): **65.2%** of winners picked, about the same as the Vegas favorites (65.4%). Against the spread it's about 49%, below break-even, and the site says so. Details in the [case study](CASE_STUDY.md).
 
 ## How it works
-nflverse data → DuckDB (SQL) → rating model + simulations → Gemini API recap → fact-check + audit → GitHub Pages
+NFL: nflverse data → DuckDB (SQL) → rating model + simulations → Gemini API recap → fact-check + audit → GitHub Pages
 
-Runs on GitHub Actions every night, plus pregame line pulls triggered by a free external scheduler.
+NBA: ESPN data (scores, box scores, injury report) → Elo + player-value injury model → simulations → Gemini API recap → fact-check + audit → GitHub Pages
+
+Runs on GitHub Actions every night, plus pregame jobs (NFL lines, NBA injuries and pick locks) triggered by a free external scheduler.
 
 ## Tools
-Python · SQL (DuckDB) · Gemini API · GitHub Actions · GitHub Pages · Chart.js · The Odds API (free tier)
+Python · SQL (DuckDB) · Gemini API · GitHub Actions · GitHub Pages · Chart.js · The Odds API (free tier) · ESPN public data
 
 ## Key files
 | File | What it does |
@@ -33,6 +42,10 @@ Python · SQL (DuckDB) · Gemini API · GitHub Actions · GitHub Pages · Chart.
 | `line_fix.py`, `odds.py` | Sportsbook lines captured before kickoff |
 | `fact_check.py`, `audit.py` | Recap fact-check and the nightly audit |
 | `model_lab*.py` | The tests behind every model setting |
+| `nba/get_nba.py`, `nba/get_box.py`, `nba/get_injuries.py` | NBA schedule and scores, box scores, injury report |
+| `nba/nba_model.py`, `nba/nba_players.py` | NBA Elo ratings and the injury (player value) adjustment |
+| `nba/nba_playoffs.py`, `nba/nba_recap.py`, `nba/nba_view.py` | NBA playoff odds, AI recap, the NBA tab and pick locks |
+| `nba/nba_lab*.py` | The tests behind every NBA setting |
 | `build_page.py` | Builds the site |
 
 ## How I used AI

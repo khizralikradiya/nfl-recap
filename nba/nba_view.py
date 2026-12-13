@@ -93,6 +93,15 @@ def lock_picks(games):
                           "vegas_line": "" if M.home_line(g) is None else M.home_line(g),
                           "locked_at": stamp}
         new += 1
+    # ESPN sometimes posts a line late. The pick never looks at the line, so a
+    # missing one can be filled in by any later run that's still before tip-off.
+    by_id = {g["id"]: g for g in games}
+    for pid, p in picks.items():
+        g = by_id.get(pid)
+        if p["vegas_line"] in ("", None) and g and not g["completed"] and g.get("tip") and now < g["tip"]:
+            line = M.home_line(g)
+            if line is not None:
+                p["vegas_line"] = line
     with open(PICKS, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=PICK_FIELDS)
         w.writeheader()

@@ -1,4 +1,4 @@
-# Case study: building and testing an NFL prediction model
+# Case study: building and testing NFL and NBA prediction models
 
 **Live site:** https://khizralikradiya.github.io/nfl-recap/ · **Code:** this repo
 **Built by:** Khizrali Kradiya · Python, SQL (DuckDB), GitHub Actions, Gemini API
@@ -52,7 +52,36 @@ It doesn't beat the spread. Against the closing line it's right about **49%** of
 
 AI wrote much of the code and the weekly recaps. I directed the work, decided what to test, ran every test, and built the checks that verify the output, because AI-generated code and text both need to be verified, not trusted.
 
+## Adding the NBA
+
+The NBA is a different problem. Teams play almost every night, a single star can swing a game by several points, and injury news often breaks an hour before tip-off. So the NBA side needed three things the NFL side didn't.
+
+**1. Ratings that update every game.** Each team has an Elo rating that moves after every game, more for bigger wins, with home court and a back-to-back penalty. I tuned it on 2016 to 2024 and checked it on 3,000 games from 2024-25 through this season that it never saw: **67.4%** of winners picked (always picking the home team gets 54.6%), and picks it gives a 70-80% chance won 75.6% of the time.
+
+**2. A way to value players.** I downloaded about 16,000 box scores (400,000 player-games) and gave every player a value from his recent production minus what a bench replacement would produce. The key design choice: compare tonight's expected lineup with the team's last 10 games, not with full strength. A player who's been out for a month is already in the team's rating, so only new absences should move the line.
+
+| Idea tested (unseen games) | Result | Kept? |
+|---|---|---|
+| Elo ratings with home court and back-to-backs | 67.3% winners | Yes |
+| Adjust for who's missing (from box scores) | Win chances more accurate (Brier 0.2112 → 0.2088), average miss 11.30 → 11.18 points | Yes |
+| Re-grade results using the injury-adjusted line | Worse on training seasons | No |
+
+**3. Picks that wait for injury news.** A job runs every 30 minutes on game days, pulls ESPN's injury report, and locks each pick 45 to 75 minutes before tip-off.
+
+### A bug I caught
+
+On the first run, a manual update locked a night's picks at 7:12 PM, after two games had already tipped off. Nothing was wrong with the picks themselves, but counting them would have made the record dishonest. I removed the two that had started (I checked each game's tip-off time), made the code refuse to lock any game that has started, and added an audit check that fails the update if a pick is ever locked after tip-off.
+
+### A bias I caught
+
+With no injury news, the live model first assumed every rotation player would play. Real teams rarely have everyone (rest days, minor knocks), so every team looked stronger than its recent baseline. Giving each player his recent play rate by default fixed it: with no news, the adjustment is exactly zero, and only the injury report moves the line.
+
+### What the NBA side can't do yet
+
+ESPN doesn't keep historical betting lines, so there's no backtest against the spread. The record against Vegas starts with the first locked picks and builds up from there.
+
 ## What I'd do next
 
-- Rate each quarterback individually instead of a flat backup penalty (being tested now)
+- **NFL:** I tested rating each quarterback individually instead of a flat backup penalty. It didn't beat the simpler version on unseen games (one extra correct pick in about 400), so I kept the flat penalty.
+- **NBA:** grade picks against the spread as the season goes, and test whether star players' value should depend on the opponent
 - Track whether Vegas lines move toward the model's picks between open and close

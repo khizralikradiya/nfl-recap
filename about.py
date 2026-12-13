@@ -2,7 +2,7 @@
 
 def about_html(n_checks=None):
     steps = [
-        ("Pull the data", "Every night, scores and player stats come from nflverse, a free public NFL dataset."),
+        ("Pull the data", "Every night, NFL scores and player stats come from nflverse, a free public NFL dataset. NBA data comes from ESPN, and on game days the injury report is pulled every 30 minutes."),
         ("Clean and query it", "20+ SQL queries (DuckDB) build the standings, leaders, upsets and player tables."),
         ("Pick every game", "A rating model predicts each game's margin, adjusting for backup QBs. Picks are saved before kickoff and never edited."),
         ("Capture the Vegas line", "DraftKings' line is saved 10 to 25 minutes before kickoff and frozen once the game starts."),
@@ -69,11 +69,41 @@ def about_html(n_checks=None):
         "The AI gets two tries to fix any mistake. If it still fails, the recap isn't published.",
         "<b>Line check:</b> sportsbook lines are compared with nflverse, and any disagreement is logged.",
     ])
+    nba = (sec("NBA: how it works", [
+        "<b>Data:</b> scores, schedules, box scores, betting lines and the injury report come from ESPN's free public "
+        "data, refreshed every night and every 30 minutes on game days.",
+        "<b>Team ratings:</b> an Elo rating for every team that moves after each game, more for bigger wins (with a "
+        "damper so a favorite running up the score doesn't count too much). Ratings carry over between seasons but "
+        "are pulled partway back to average, because rosters change.",
+        "<b>Predicted margin:</b> rating gap plus home court (about 2 points) and a back-to-back penalty (about 2 "
+        "points for a team that played the night before), plus the injury adjustment.",
+        "<b>Injuries:</b> each player gets a value from his last 20 box scores (points, shooting efficiency, rebounds, "
+        "assists, steals, blocks and turnovers, minus what a bench replacement would produce in those minutes). "
+        "Before each game, the team's expected value tonight is compared with its average over its last 10 games, so "
+        "only new absences move the line; a player who's been out for a month is already in the rating. Out counts "
+        "as not playing, Doubtful as a 25% chance to play, Questionable 50%, Day-To-Day 60%.",
+        "<b>When picks lock:</b> every 30 minutes on game days the injury report is pulled again, and each game's "
+        "pick locks 45 to 75 minutes before tip-off. Picks are never edited, and a game that tips off before its "
+        "pick locks isn't counted.",
+        "<b>Vegas line:</b> ESPN's line when the pick locks (or the latest one before tip-off if it wasn't posted yet). "
+        "The model never looks at it.",
+        "<b>Tested on 13 seasons:</b> settings were tuned on 2016 to 2024 and checked on 3,000 games from 2024-25 "
+        "through this season that the model never saw: 67.4% of winners picked (always picking the home team: 54.6%). "
+        "The injury adjustment was kept because it made the win chances more accurate on those games.",
+        "<b>Playoff odds:</b> 5,000 simulations of the rest of the season, the play-in and every round. Teams get "
+        "better or worse as a season goes on, so each simulation lets every rating drift by about as much as real "
+        "ratings have moved after mid-December since 2016. Ties use a coin flip, not the NBA's full tiebreakers.",
+        "<b>AI recap:</b> Gemini writes a recap of the latest night from the box scores. Code checks that every "
+        "number appears in the data and every player named actually played; if not, the AI rewrites it (up to 3 "
+        "tries) or it isn't published.",
+        "<b>Checked nightly:</b> the audit fails the update if a pick was ever locked after tip-off, picks a team "
+        "that isn't playing, or the playoff and title odds don't add up.",
+    ]))
     return (f'<div class="card about"><h2 class="sec">How it works</h2>'
             f'<p class="sub">Everything on this site is rebuilt automatically every night. Here\'s the pipeline, '
             f'where each number comes from, and how it gets checked.</p>'
             f'<ol class="flow">{flow}</ol></div>'
-            f'<div class="card about">{data}{model}{terms}{checks}'
+            f'<div class="card about">{data}{model}{terms}{checks}{nba}'
             f'<p class="sub"><a href="https://github.com/khizralikradiya/nfl-recap/blob/main/CASE_STUDY.md">Read the case study</a>: how the model was built and tested, what didn\'t work, and what it can\'t do.</p>'
             f'<p class="sub">Built with Python, SQL (DuckDB), the Gemini API and GitHub Actions. '
             f'<a href="https://github.com/khizralikradiya/nfl-recap">See the code on GitHub</a>.</p></div>')
