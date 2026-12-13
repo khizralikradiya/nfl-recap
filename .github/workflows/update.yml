@@ -44,6 +44,16 @@ jobs:
           REFRESH_SEASON: ${{ inputs.refresh_season }}
         run: python auto.py
 
+      - name: Get latest NBA data (free ESPN API, no key)
+        continue-on-error: true      # an NBA hiccup must never stop the NFL update
+        run: python nba/get_nba.py
+
+      - name: NBA AI recap of last night (fact-checked)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python nba/nba_recap.py
+
       - name: Lock picks and props, pull prop lines, build the site
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}

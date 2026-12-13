@@ -160,6 +160,30 @@ try:
 except ImportError:
     warns.append("recap fact-check skipped (duckdb not installed here)")
 
+# 10. NBA tab: picks locked before game day, playoff odds add up, tab on the page
+sys.path.insert(0, "nba")
+try:
+    import nba_model as NM, nba_playoffs as NP, nba_view as NV
+    nba_games = NM.load()
+except Exception as e:
+    nba_games = []
+    warns.append(f"NBA checks skipped: {e}")
+if nba_games:
+    picks = NV.read_picks()
+    for pid, r in picks.items():
+        ok(r["locked_at"][:10] <= r["date"], f"NBA pick {r['away']}@{r['home']} locked after its game day")
+        ok(r["pick"] in (r["home"], r["away"]), f"NBA pick {pid} picks a team that isn't playing")
+    season = max(g["season"] for g in nba_games)
+    rat = NM.run(nba_games)
+    if any(not g["completed"] for g in nba_games if g["season"] == season and NP.counts(g)):
+        nsim = NP.simulate(nba_games, season, rat, sims=1000)
+        ok(abs(sum(r["title"] for r in nsim) - 100) < 0.01, "NBA title odds don't add to 100")
+        for c in ("East", "West"):
+            ok(abs(sum(r["conf_title"] for r in nsim if r["conf"] == c) - 100) < 0.01, f"NBA {c} title odds don't add to 100")
+        ok(all(r["title"] <= r["conf_title"] <= r["playoffs"] + 1e-9 for r in nsim), "NBA: title odds exceed conference or playoff odds")
+    if html:
+        ok('id="nba"' in html, "NBA tab missing from page")
+
 print(f"Audit: {passed[0]} checks passed, {len(fails)} failed, {len(warns)} warnings")
 for w in warns: print("::warning::" + w)
 for f in fails: print("::error::" + f)

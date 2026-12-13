@@ -1,4 +1,4 @@
-import duckdb, markdown, re, os, datetime, html, json
+import duckdb, markdown, re, os, sys, datetime, html, json
 import predict as P
 import playoffs as PO
 import props as PR
@@ -177,6 +177,14 @@ body += V.tabs_card("Player props", prop_tabs, "propsrec", cell,
 if next_wk and next_wk > latest:
     body += PV.props_html(PR.graded(PSTATS, next_wk), next_wk, logo, SHOTS)
 sections += f'<section id="model" class="pane">{body}</section>'
+try:
+    sys.path.insert(0, "nba")
+    import nba_view as NBA
+    nba_body = NBA.nba_html(V)
+except Exception as e:                  # an NBA problem must never take down the NFL site
+    print("::warning::NBA tab failed:", e)
+    nba_body = '<div class="card"><p class="empty">NBA data is updating. Check back soon.</p></div>'
+sections += f'<section id="nba" class="pane">{nba_body}</section>'
 sections += f'<section id="about" class="pane">{AB.about_html(1900)}</section>'
 
 css = open("style.css").read()
@@ -195,11 +203,11 @@ page = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script><style>{css}</style></head><body>
 <header><div class="wrap"><div class="brand">AI NFL Recap<small>2026 season results, picks and projections from my own model</small></div>
-<nav class="views"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button><button data-v="about" onclick="go('about')">How it works</button></nav>
+<nav class="views"><button data-v="week" onclick="go('week')">This week</button><button data-v="season" onclick="go('season')">Season</button><button data-v="model" onclick="go('model')">Model</button><button data-v="nba" onclick="go('nba')">NBA</button><button data-v="about" onclick="go('about')">How it works</button></nav>
 </div></header>
 <div class="wrap"><div class="weeks" id="weeks">{chips}</div><p class="upd">Updated {updated}</p></div>
 <main class="wrap">{sections}</main>
-<footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse, DraftKings and FanDuel lines via The Odds API</footer>
+<footer>Built by Khizrali Kradiya · Python, SQL (DuckDB), Gemini API · Data: nflverse, ESPN, DraftKings and FanDuel lines via The Odds API</footer>
 <script>
 let charts = {{}};
 if (window.Chart) {{ Chart.defaults.font.family = 'Barlow, sans-serif'; Chart.defaults.color = '#627D98'; }}
@@ -258,10 +266,10 @@ function go(v, fromHash){{
   if (!fromHash && location.hash.slice(1) != id) history.replaceState(null, '', '#' + id);
   show(id);
 }}
-// Remember the open tab or week in the address (#model, #season, #about, #w13), so a refresh stays put
+// Remember the open tab or week in the address (#model, #season, #nba, #about, #w13), so a refresh stays put
 function fromHash(){{
   const h = location.hash.slice(1);
-  if (['season','model','about'].includes(h)) {{ go(h, true); return; }}
+  if (['season','model','nba','about'].includes(h)) {{ go(h, true); return; }}
   if (/^w[0-9]+$/.test(h) && document.getElementById(h)) curWeek = h;
   document.querySelectorAll('#weeks button').forEach(b=>b.classList.toggle('on',b.dataset.w==curWeek));
   go('week', true);
