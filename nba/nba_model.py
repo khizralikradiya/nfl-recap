@@ -22,7 +22,12 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 # Tuned in nba/nba_lab.py on 2016-2024, checked on 2025 onward.
 PARAMS = dict(K=15.0, HCA=50.0, CARRY=0.65, B2B=40.0, ELO_PER_PT=22.5,
-              INJ=6.0, INJ_UPDATE=0)
+              INJ=6.0, INJ_UPDATE=0, ROSTER_W=0.2, ROSTER_S=24.0,
+              F34=0.0, ALT=0.0, TRIP=0.0)
+# ROSTER_W/ROSTER_S: at each season start, blend 20% toward what the roster is worth
+#      (player values; see nba_players.roster_priors).
+# F34: penalty for a 3rd game in 4 nights. ALT: extra home edge in Denver and Utah.
+# TRIP: penalty per road game in a row beyond the 2nd (capped at 4 extra).
 # INJ: Elo points per unit of player-value shortfall (who's missing tonight vs the
 #      team's recent games; see nba_players.py). 0 = ignore injuries.
 # INJ_UPDATE: 1 = judge results against the injury-adjusted expectation, so a
@@ -85,20 +90,28 @@ def mov_mult(margin, diff):
     return ((abs(margin) + 3) ** 0.8) / (7.5 + 0.006 * diff)
 
 
-def run(games, p=None, short=None):
+def run(games, p=None, short=None, prior=None):
     """Walks games in date order. Adds pred fields to each game dict (before the
     game is played) and returns the final ratings dict.
-    short: {game_id: (home shortfall, away shortfall)} from nba_players, optional."""
+    short: {game_id: (home shortfall, away shortfall)} from nba_players, optional.
+    prior: {season: {team: roster value vs league average}}, optional. Blends each
+           team's starting rating toward what its current roster is worth."""
     p = {**PARAMS, **(p or {})}
     elo = defaultdict(lambda: 1500.0)
     last_day = {}
+    recent = defaultdict(list)          # team -> dates of its recent games
+    away_run = defaultdict(int)         # team -> road games in a row
     season = None
     for g in games:
         if g["season"] != season:
             season = g["season"]
             for t in list(elo):
                 elo[t] = 1500 + p["CARRY"] * (elo[t] - 1500)
+            if prior and season in prior and p.get("ROSTER_W"):
+                for t, rv in prior[season].items():
+                    elo[t] = (1 - p["ROSTER_W"]) * elo[t] + p["ROSTER_W"] * (1500 + p["ROSTER_S"] * rv)
             last_day = {}
+            recent = defaultdict(list); away_run = defaultdict(int)
         d = date.fromisoformat(g["date"])
         h, a = g["home"], g["away"]
         rest = 0.0
@@ -106,7 +119,14 @@ def run(games, p=None, short=None):
             rest -= p["B2B"]
         if last_day.get(a) and (d - last_day[a]).days == 1:
             rest += p["B2B"]
+        for t, sign in ((h, -1), (a, 1)):
+            if p["F34"] and len([x for x in recent[t] if (d - x).days <= 3]) >= 2:
+                rest += sign * p["F34"]                  # tonight is a 3rd game in 4 nights
+        if p["TRIP"]:
+            rest += p["TRIP"] * min(max(away_run[a] + 1 - 2, 0), 4)
         hca = 0.0 if g["neutral"] else p["HCA"]
+        if not g["neutral"] and h in ("DEN", "UTAH"):
+            hca += p["ALT"]
         inj = 0.0
         if short and g["id"] in short and p["INJ"]:
             sh, sa = short[g["id"]]
@@ -119,6 +139,10 @@ def run(games, p=None, short=None):
         if not g["completed"] or g["home_score"] is None:
             continue
         last_day[h] = last_day[a] = d
+        recent[h] = [x for x in recent[h] if (d - x).days <= 3] + [d]
+        recent[a] = [x for x in recent[a] if (d - x).days <= 3] + [d]
+        away_run[a] += 1
+        away_run[h] = 0
         margin = g["home_score"] - g["away_score"]
         won = 1.0 if margin > 0 else 0.0
         if not p["INJ_UPDATE"]:

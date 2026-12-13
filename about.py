@@ -27,6 +27,9 @@ def about_html(n_checks=None):
         "<b>Team ratings:</b> half from each team's point margins and half from its EPA margins (how well it actually "
         "played, snap by snap), both adjusted for strength of schedule and home field. EPA leaves out garbage time: "
         "plays where a team's win chance was under 15% or over 85%.",
+        "<b>Other injuries:</b> each non-QB starter listed Out (or Doubtful, counted 75%) moves the line by up to "
+        "1.5 points on offense or 1 on defense, scaled by his usual share of snaps. Tested on unseen seasons: same "
+        "winners, more accurate win chances.",
         "<b>Quarterbacks:</b> a team starting a backup QB loses 4 points. For upcoming games, that comes from nflverse's "
         "expected starter and the injury report (usual starter listed Out or Doubtful).",
         "<b>Predicted margin:</b> home rating minus away rating, plus home field and the QB adjustment.",
@@ -36,8 +39,9 @@ def about_html(n_checks=None):
         "only the games before each week. They're shown separately.",
         "<b>Tested on 12 seasons:</b> every setting was chosen on 2015 to 2024, then checked on 2025 and 2026 games "
         "it never saw. On those, the model picked 65.2% of winners, about the same as the Vegas favorites (65.4%). "
-        "Ideas that didn't beat that on unseen games (recent-game weighting, rest days, non-QB injuries, success rate) "
-        "were left out.",
+        "Ideas that didn't beat that on unseen games (recent-game weighting, rest days, success rate, wind and cold) "
+        "were left out. Starting each season from the sportsbooks' preseason win totals helped in 9 of 12 seasons "
+        "but cost picks in 2025 and 2026, so it starts with the 2027 season.",
         "<b>Win chances:</b> each pick's predicted margin is turned into a win chance. Early in the season the "
         "margin is trusted less, since the ratings rest on only a few games. The settings were fit on 2015 to 2024, "
         "and the Model tab charts how often picks at each confidence level actually won.",
@@ -77,6 +81,8 @@ def about_html(n_checks=None):
         "are pulled partway back to average, because rosters change.",
         "<b>Predicted margin:</b> rating gap plus home court (about 2 points) and a back-to-back penalty (about 2 "
         "points for a team that played the night before), plus the injury adjustment.",
+        "<b>Season start:</b> each team's first rating of a season is pulled 20% toward what its current roster is "
+        "worth (player values, so offseason trades and signings count right away).",
         "<b>Injuries:</b> each player gets a value from his last 20 box scores (points, shooting efficiency, rebounds, "
         "assists, steals, blocks and turnovers, minus what a bench replacement would produce in those minutes). "
         "Before each game, the team's expected value tonight is compared with its average over its last 10 games, so "
@@ -89,7 +95,9 @@ def about_html(n_checks=None):
         "The model never looks at it.",
         "<b>Tested on 13 seasons:</b> settings were tuned on 2016 to 2024 and checked on 3,000 games from 2024-25 "
         "through this season that the model never saw: 67.4% of winners picked (always picking the home team: 54.6%). "
-        "The injury adjustment was kept because it made the win chances more accurate on those games.",
+        "The injury adjustment and the roster-based season start were kept because they made the win chances more "
+        "accurate on those games. Ideas that didn't help were left out: extra penalties for 3 games in 4 nights and "
+        "long road trips, an altitude edge for Denver and Utah, and extra weight for stars' absences.",
         "<b>Playoff odds:</b> 5,000 simulations of the rest of the season, the play-in and every round. Teams get "
         "better or worse as a season goes on, so each simulation lets every rating drift by about as much as real "
         "ratings have moved after mid-December since 2016. Ties use a coin flip, not the NBA's full tiebreakers.",

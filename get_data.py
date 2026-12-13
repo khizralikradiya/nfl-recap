@@ -31,6 +31,13 @@ try:
 except Exception as e:
     print("::warning::Injury reports skipped:", e)
 
+# Snap counts (who's a regular, for valuing non-QB injuries)
+try:
+    nfl.load_snap_counts([SEASON]).write_csv("snaps.csv")
+    print("Snap counts saved")
+except Exception as e:
+    print("::warning::Snap counts skipped:", e)
+
 # Vegas lines: save sportsbook lines for upcoming games, then use the best line for every game
 import line_fix
 line_fix.pull(only_missing=True)

@@ -6,6 +6,7 @@ opponents were (and for home-field advantage). Predicted margin for a game:
 Predictions for week N only use games from weeks before N, so the accuracy
 numbers are honest (no peeking at results).
 """
+import nfl_injuries as NI
 import csv, os, datetime
 from zoneinfo import ZoneInfo
 
@@ -57,6 +58,22 @@ def load_games(path="games.csv", epa_path="team_epa.csv"):
 W_EPA = 0.5          # half points margin, half EPA margin
 EPA_SCALE = 0.8      # EPA margins run a bit larger than point margins
 QB_PENALTY = 4.0     # points taken off a team starting a backup QB
+# Preseason win totals (nfl_prior_lab.py): early in a season, blend the margin with
+# one implied by the sportsbooks' preseason win totals, trusting them less each week.
+# Helped picks in 9 of 12 seasons and win chances in 11 of 12, but cost picks in
+# 2025 and 2026, so it starts with the 2027 season. Add each new season's totals to
+# history/win_totals.csv before Week 1.
+WT_FROM = 2027       # first season that uses it
+WT_PTS = 3.0         # points per win of difference in preseason win totals
+WT_GAMES = 6         # weight on the win totals, in games (fades as games are played)
+WT_HOME = 2.0        # home edge in the win-total margin
+_WT = {}
+
+def win_totals():
+    if not _WT and os.path.exists("history/win_totals.csv"):
+        for r in csv.DictReader(open("history/win_totals.csv")):
+            _WT[(int(r["season"]), r["team"])] = float(r["win_total"])
+    return _WT
 QB_RECENT = 4        # the usual starter = most starts in the team's last 4 games
 
 def _srs(played, margin_of):
@@ -97,8 +114,11 @@ def ratings(games, before_week):
     r = {t: (1 - W_EPA) * rp.get(t, 0) + W_EPA * EPA_SCALE * re_.get(t, 0) for t in teams}
     return r, (1 - W_EPA) * hp + W_EPA * EPA_SCALE * he
 
+INJ_PATH = ["injuries.csv"]   # the injury file in use (calibration and the labs point it at past seasons)
+
 def load_injuries(path="injuries.csv"):
     """{(week, player id): report status} from the weekly injury reports."""
+    INJ_PATH[0] = path
     if not os.path.exists(path):
         return {}
     out = {}
@@ -149,6 +169,13 @@ def predict(games, week):
         margin = r.get(g["home"], 0) - r.get(g["away"], 0) + (0 if g["neutral"] else hfa)
         qb = {"home": backup_qb(games, g, "home", injuries), "away": backup_qb(games, g, "away", injuries)}
         margin += (-QB_PENALTY if qb["home"] else 0) + (QB_PENALTY if qb["away"] else 0)
+        margin += NI.adjustment(week, g["home"], g["away"], INJ_PATH[0])   # non-QB starters Out/Doubtful
+        season = int(g["game_id"][:4]) if g.get("game_id") else 0
+        wt = win_totals()
+        if season >= WT_FROM and (season, g["home"]) in wt and (season, g["away"]) in wt:
+            w = (week - 1) / (week - 1 + WT_GAMES)
+            prior = WT_PTS * (wt[(season, g["home"])] - wt[(season, g["away"])]) + (0 if g["neutral"] else WT_HOME)
+            margin = w * margin + (1 - w) * prior
         out.append(dict(g, model=margin, backup_qb=qb))
     return out
 

@@ -20,6 +20,8 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 REPL = 0.35          # Game Score per minute of a replacement-level player
 LAST_GAMES = 20      # player games averaged for his value
 ROTATION = 10        # team games that define the rotation and the baseline
+STAR_LINE = 8.0      # value above which a player counts as a star (top ~25 players)
+STAR = 0.0           # extra weight on star value (tested in nba_lab3.py)
 
 
 def num(x):
@@ -62,8 +64,9 @@ class Tracker:
     """Walks games in date order and keeps each player's recent games and each
     team's recent lineups. Call value()/strength() BEFORE add() for a game."""
 
-    def __init__(self, repl=REPL):
+    def __init__(self, repl=REPL, star=0.0):
         self.repl = repl
+        self.star = star          # extra weight on value above STAR_LINE (stars matter more?)
         self.player = defaultdict(lambda: deque(maxlen=LAST_GAMES))   # (min, gmsc)
         self.team = defaultdict(lambda: deque(maxlen=ROTATION))       # sets of player ids
         self.team_season = {}
@@ -75,7 +78,8 @@ class Tracker:
             return 0.0
         mins = sum(m for m, _ in h) / len(h)
         gs = sum(g for _, g in h) / len(h)
-        return gs - self.repl * mins
+        v = gs - self.repl * mins
+        return v + self.star * max(v - STAR_LINE, 0.0)
 
     def rotation(self, team):
         """Players who played for this team in its last 10 games and haven't since
@@ -121,12 +125,12 @@ PLAY_CHANCE = {"out": 0.0, "suspension": 0.0, "doubtful": 0.25, "questionable": 
                "day-to-day": 0.6, "probable": 0.9}
 
 
-def shortfalls_all(games, box=None, injuries=None, repl=REPL):
+def shortfalls_all(games, box=None, injuries=None, repl=REPL, star=None):
     """{game_id: (home shortfall, away shortfall)} for every game.
     Played games use who actually played. Unplayed games use the current injury
     report: each rotation player counts by his chance to play."""
     box = box if box is not None else load_box()
-    tr = Tracker(repl)
+    tr = Tracker(repl, STAR if star is None else star)
     out, pending = {}, []
     for g in games:
         if g["completed"]:
@@ -155,3 +159,36 @@ def shortfalls_all(games, box=None, injuries=None, repl=REPL):
                  if p in chance and av[p] < tr.usual_chance(g[s], p)), reverse=True)
         out[g["id"]] = tuple(sides)
     return out, missing, tr
+
+
+def roster_priors(games, box=None, repl=REPL, first_games=3, top=8):
+    """{season: {team: roster value minus league average}} at the start of each season.
+    Roster = players who appear for the team in its first few games (a stand-in for the
+    opening-night roster, which isn't in the historical data). Each player's value is
+    from his last 20 games before the season, wherever he played; rookies count as 0."""
+    box = box if box is not None else load_box()
+    tr = Tracker(repl)
+    out, season, roster, seen = {}, None, {}, {}
+    def close(season):
+        if season is None or not roster:
+            return
+        vals = {t: sum(sorted((max(v, 0) for v in roster[t].values()), reverse=True)[:top]) for t in roster}
+        avg = sum(vals.values()) / len(vals)
+        out[season] = {t: v - avg for t, v in vals.items()}
+    for g in games:
+        if g["season"] != season:
+            close(season)
+            season, roster, seen = g["season"], {}, {}
+            frozen = {pid: tr.value(pid) for pid in tr.player}     # values as of season start
+        if not g["completed"] or g["id"] not in box:
+            continue
+        b = box[g["id"]]
+        for s in ("home", "away"):
+            t = g[s]
+            if seen.get(t, 0) < first_games:
+                seen[t] = seen.get(t, 0) + 1
+                for pid, _, _ in b.get(t, []):
+                    roster.setdefault(t, {})[pid] = frozen.get(pid, 0.0)
+            tr.add(g["season"], t, b.get(t, []))
+    close(season)
+    return out

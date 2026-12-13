@@ -31,7 +31,10 @@ I tuned every setting on **2015 to 2024** and judged it only on **2025 and 2026*
 | Backup-QB adjustment | Tuning kept it at 4 to 6 points every time | Yes |
 | Leaving out garbage time (win chance under 15% or over 85%) | Same winners, smaller average miss | Yes |
 | Weighting recent games more | No gain | No |
-| Rest days, non-QB injuries, last season's ratings as a starting point, capping blowouts | Margins got more accurate but fewer winners were picked | No |
+| Rest days, last season's ratings as a starting point, capping blowouts | Margins got more accurate but fewer winners were picked | No |
+| Non-QB injuries, valued by each player's snap share | Same winners (65.2%), more accurate win chances (Brier 0.2261 → 0.2245) | Yes |
+| Wind and cold weather | Fewer winners on unseen seasons (65.2% → 64.5%) | No |
+| Starting each season from preseason Vegas win totals | More winners in 9 of 12 seasons (+63 picks overall) and better win chances in 11 of 12, but fewer winners in 2025 and 2026 | From 2027 |
 | Success rate instead of EPA | Fewer winners (62.2%) | No |
 
 ## Finding: the model was overconfident early in the season
@@ -65,6 +68,9 @@ The NBA is a different problem. Teams play almost every night, a single star can
 | Elo ratings with home court and back-to-backs | 67.3% winners | Yes |
 | Adjust for who's missing (from box scores) | Win chances more accurate (Brier 0.2112 → 0.2088), average miss 11.30 → 11.18 points | Yes |
 | Re-grade results using the injury-adjusted line | Worse on training seasons | No |
+| Start each season from the roster's value (player values after trades and signings) | First 20 games of a season: 66.7% → 67.8% of winners, better win chances | Yes |
+| 3 games in 4 nights, long road trips, Denver/Utah altitude | No gain on unseen seasons | No |
+| Extra weight when a star is out | Slightly worse on unseen seasons | No |
 
 **3. Picks that wait for injury news.** A job runs every 30 minutes on game days, pulls ESPN's injury report, and locks each pick 45 to 75 minutes before tip-off.
 
@@ -82,6 +88,7 @@ ESPN doesn't keep historical betting lines, so there's no backtest against the s
 
 ## What I'd do next
 
+- **A judgment call on win totals:** across 12 seasons, starting from preseason win totals clearly helped, but it lost picks in the two most recent seasons. Rather than switch the model mid-season, it turns on for 2027, and the case study reports both sides.
 - **NFL:** I tested rating each quarterback individually instead of a flat backup penalty. It didn't beat the simpler version on unseen games (one extra correct pick in about 400), so I kept the flat penalty.
 - **NBA:** grade picks against the spread as the season goes, and test whether star players' value should depend on the opponent
 - Track whether Vegas lines move toward the model's picks between open and close

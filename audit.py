@@ -179,7 +179,9 @@ if nba_games:
         ok(r["locked_at"][:10] <= r["date"], f"NBA pick {r['away']}@{r['home']} locked after its game day")
         ok(r["pick"] in (r["home"], r["away"]), f"NBA pick {pid} picks a team that isn't playing")
     season = max(g["season"] for g in nba_games)
-    rat = NM.run(nba_games)
+    import nba_players as NPL
+    _box = NPL.load_box()
+    rat = NM.run(nba_games, short=NPL.shortfalls_all(nba_games, _box)[0], prior=NPL.roster_priors(nba_games, _box))
     if any(not g["completed"] for g in nba_games if g["season"] == season and NP.counts(g)):
         nsim = NP.simulate(nba_games, season, rat, sims=1000)
         ok(abs(sum(r["title"] for r in nsim) - 100) < 0.01, "NBA title odds don't add to 100")

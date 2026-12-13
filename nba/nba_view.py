@@ -183,11 +183,13 @@ def nba_html(V):
     games = M.load()
     injuries = read_injuries()
     try:
-        short, missing, _ = PL.shortfalls_all(games, injuries=injuries)
-    except Exception as e:             # no box scores yet: run without injuries
-        print("::warning::NBA injury adjustment skipped:", e)
-        short, missing = {}, {}
-    ratings = M.run(games, short=short)
+        box = PL.load_box()
+        short, missing, _ = PL.shortfalls_all(games, box, injuries=injuries)
+        prior = PL.roster_priors(games, box)
+    except Exception as e:             # no box scores yet: run without injuries or roster ratings
+        print("::warning::NBA injury and roster adjustments skipped:", e)
+        short, missing, prior = {}, {}, {}
+    ratings = M.run(games, short=short, prior=prior)
     names = {r["player_id"]: r["player"] for r in injuries}
     season = max(seasons)
     cur = [g for g in games if g["season"] == season]
