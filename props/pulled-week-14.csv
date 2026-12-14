@@ -67,3 +67,8 @@ NYG@SEA,player_rush_yds
 NYG@SEA,player_reception_yds
 NYG@SEA,player_receptions
 NYG@SEA,player_pass_tds
+PIT@JAX,player_pass_yds
+PIT@JAX,player_rush_yds
+PIT@JAX,player_reception_yds
+PIT@JAX,player_receptions
+PIT@JAX,player_pass_tds
