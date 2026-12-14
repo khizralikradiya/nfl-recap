@@ -1,6 +1,6 @@
 player_id,player,team,status,detail
+4701230,Jalen Johnson,ATL,Out,"Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
 4397020,Luguentz Dort,ATL,Out,Dort (shoulder) is listed as questionable for Monday's game against the Suns.
-4701230,Jalen Johnson,ATL,Out,Johnson (ankle) won't play in Monday's game against the Suns.
 4712863,Mouhamed Gueye,ATL,Out,"Gueye (foot) is continuing to progress in his on-court activities and will be re-evaluated in approximately three-to-four weeks, Kevin Chouinard of the Hawks' official site reports."
 4873201,Asa Newell,ATL,Out,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 2490149,CJ McCollum,ATL,Out,"McCollum (calf) will miss at least four weeks, per Brad Rowland of the Locked On Podcast Network."
@@ -58,7 +58,6 @@ player_id,player,team,status,detail
 4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) has been ruled out for Monday's game against the Lakers.
 4431823,Miles McBride,NY,Out,McBride (groin) has been ruled out for Monday's game against the Rockets.
 6585,Andre Drummond,NY,Day-To-Day,Drummond (illness) has been downgraded to questionable for Monday's game against the Rockets.
-3934672,Jalen Brunson,NY,Day-To-Day,Brunson is questionable for Monday's game against the Rockets due to left wrist soreness.
 2528426,Jordan Clarkson,NY,Out,"Clarkson (foot) is out for Saturday's game against Miami, Stefan Bondy of The New York Post reports."
 4222252,Isaiah Hartenstein,OKC,Day-To-Day,Hartenstein (back) has been ruled out for Sunday's game against the Raptors.
 4593803,Jalen Williams,OKC,Out,"Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
@@ -72,7 +71,6 @@ player_id,player,team,status,detail
 4432573,Paolo Banchero,ORL,Out,"Banchero (ankle) is ""progressing well"" in his recovery and has done some on-court work, though head coach Sean Sweeney said Friday that he's still without a timetable to return, Jason Beede of the Orl"
 3917376,Jaylen Brown,PHI,Out,"Brown (hamstring) is targeting Thursday's game against Dallas for his return to game action, Shams Charania of ESPN reports."
 3059318,Joel Embiid,PHI,Day-To-Day,"Embiid (hip) has been downgraded to probable for Monday's game against the Magic, Austin Krell of Vertical 76 reports."
-4870562,Dominick Barlow,PHI,Day-To-Day,Barlow (knee) is listed as probable for Monday's game against the Magic.
 3912848,Dean Wade,PHI,Out,Wade (hamstring) won't play in Monday's game against Orlando.
 4871141,Ariel Hukporti,PHI,Out,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
 3913174,Luke Kennard,PHX,Out,"Kennard (back) has been ruled out for Monday's game against the Hawks, Duane Rankin of The Arizona Republic reports."
