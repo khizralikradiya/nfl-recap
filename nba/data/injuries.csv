@@ -29,7 +29,6 @@ player_id,player,team,status,detail
 4432171,Moses Moody,GS,Out,Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.
 6430,Jimmy Butler III,GS,Out,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
 3102531,Kristaps Porzingis,GS,Out,Porzingis announced on his social media that he's stepping away from basketball.
-2991230,Fred VanVleet,HOU,Day-To-Day,VanVleet (knee) has been ruled out for Monday's game against the Knicks.
 4871144,Alperen Sengun,HOU,Day-To-Day,Sengun (illness) is listed as out for Monday's game against New York.
 5157066,Johnny Furphy,IND,Out,Furphy (knee) will remain on the inactive list for Wednesday's game against the Warriors.
 4396993,Tyrese Haliburton,IND,Day-To-Day,Haliburton (calf) is questionable for Wednesday's game against the Warriors.
@@ -38,30 +37,30 @@ player_id,player,team,status,detail
 5108024,Yanic Konan Niederhauser,LAC,Out,"Niederhauser (toe) has been ruled out for Thursday's game against the Rockets, Tomer Azarly of ClutchPoints.com reports."
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-4683774,Bronny James,LAL,Day-To-Day,"James (illness) has been ruled out for Monday's game against the Pelicans, Trevor Lane of LakersNation.com reports."
-3945274,Luka Doncic,LAL,Day-To-Day,"Doncic (calf) is expected to practice Tuesday, and the team is hopeful he'll be cleared to return at some point during the upcoming three-game road trip, Broderick Turner of the Los Angeles Times repo"
+4683774,Bronny James,LAL,Out,James (illness) is out for Wednesday's game in Minnesota.
+3945274,Luka Doncic,LAL,Day-To-Day,Doncic (calf) is questionable for Wednesday's game in Minnesota.
 4596528,Lawson Lovering,MEM,Day-To-Day,Lovering will come off the bench in Tuesday's tilt with the 76ers.
 5231919,Karim Lopez,MEM,Day-To-Day,Lopez (hamstring) has been ruled out for Monday's game against the Warriors.
 4065733,Ty Jerome,MEM,Out,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
 5041935,Cameron Boozer,MEM,Out,"Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports."
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
-4997528,Nikola Jovic,MIA,Day-To-Day,"Jovic logged 15 points (5-6 FG, 4-5 3Pt, 1-2 FT) and two rebounds in 16 minutes during Monday's 125-120 win over the Bulls."
+4997528,Nikola Jovic,MIA,Day-To-Day,Jovic (elbow) is listed as questionable for Wednesday's game against the Grizzlies.
 5164559,Nate Ament,MIL,Day-To-Day,Ament (back) is listed as questionable for Wednesday's game against the Rockets.
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.
 3134907,Kyle Kuzma,MIL,Day-To-Day,Kuzma (right adductor injury management) is probable for Wednesday's game against the Rockets.
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and "
-4432847,Terrence Shannon Jr.,MIN,Day-To-Day,Shannon (wrist) has been ruled out for Monday's game against Utah.
-5279133,Joan Beringer,MIN,Day-To-Day,Beringer won't return to Monday's game against Utah due to a left knee sprain. He totaled three rebounds and one steal in eight minutes prior to exiting.
-4432247,Jaylen Clark,MIN,Out,Clark (hamstring) has been ruled out for Monday's game against Utah.
+4432847,Terrence Shannon Jr.,MIN,Day-To-Day,Shannon (wrist) is questionable for Wednesday's meeting with the Lakers.
+4432247,Jaylen Clark,MIN,Out,Clark (hamstring) is questionable to play Wednesday against the Lakers.
+5279133,Joan Beringer,MIN,Day-To-Day,Beringer (knee) is questionable to play Wednesday against the Lakers.
 3934673,Donte DiVincenzo,MIN,Out,DiVincenzo (Achilles) was recalled from the G League's Iowa Wolves by Minnesota on Monday.
 4594268,Anthony Edwards,MIN,Out,"Edwards underwent a successful arthroscopic procedure on his right knee Thursday, the Timberwolves announced."
-4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) has been ruled out for Monday's game against the Lakers.
-4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) has been ruled out for Monday's game against the Lakers.
+4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) won't play in Wednesday's game against the Knicks.
+4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) has been ruled out for Wednesday's game against the Knicks.
 5289900,Mohamed Diawara,NY,Out,Diawara (calf) has been ruled out for Wednesday's game against the Pelicans.
 2528426,Jordan Clarkson,NY,Out,Clarkson (right plantar fasciitis) is out for Wednesday's game against the Pelicans.
 4431823,Miles McBride,NY,Out,McBride (groin) won't play Wednesday in New Orleans.
-4222252,Isaiah Hartenstein,OKC,Day-To-Day,Hartenstein (back) has been ruled out for Sunday's game against the Raptors.
+4222252,Isaiah Hartenstein,OKC,Day-To-Day,Hartenstein (back) is listed as questionable for Wednesday's game against the Kings.
 4593803,Jalen Williams,OKC,Out,"Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
 5061603,Thomas Sorber,OKC,Out,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve Mc"
 4683692,Cason Wallace,OKC,Out,"Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports."
