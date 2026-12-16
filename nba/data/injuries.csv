@@ -8,8 +8,9 @@ player_id,player,team,status,detail
 3150844,Moritz Wagner,BKN,Out,Wagner (knee) has been ruled out for Thursday's game against the Pelicans.
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports."
-5095151,Caleb Wilson,CHI,Out,"Wilson was assigned to the Windy City Bulls in the G League on Wednesday, per Joe Cowley of the Chicago Sun-Times."
+5095151,Caleb Wilson,CHI,Out,"Wilson (hand) was recalled from the G League's Windy City Bulls on Wednesday, Joe Cowley of the Chicago Sun-Times reports."
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.
+5106040,Tobi Lawal,DAL,Out,Lawal (ankle) has been ruled out for Wednesday's game against the Nets.
 5105806,Jett Howard,DAL,Out,Howard (calf) is available for Saturday's game against the Spurs.
 5279129,Sergio de Larrea,DAL,Out,De Larrea (knee) has been ruled out for Wednesday's game against the Nets.
 4278078,P.J. Washington,DAL,Out,Washington (finger) has been ruled out for Wednesday's game at Brooklyn.
@@ -37,6 +38,7 @@ player_id,player,team,status,detail
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
 4683774,Bronny James,LAL,Out,James (illness) is out for Wednesday's game in Minnesota.
 3945274,Luka Doncic,LAL,Day-To-Day,Doncic (calf) is questionable for Wednesday's game in Minnesota.
+4593016,Quinten Post,MEM,Day-To-Day,Post (left ankle sprain) is questionable for Wednesday's game against the Heat.
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Wednesday's game against the Heat.
 4596528,Lawson Lovering,MEM,Day-To-Day,Lovering will come off the bench in Tuesday's tilt with the 76ers.
 4065733,Ty Jerome,MEM,Out,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
@@ -70,16 +72,16 @@ player_id,player,team,status,detail
 4432573,Paolo Banchero,ORL,Out,Banchero (right high ankle sprain) is out for Wednesday's game against the Cavaliers.
 4566434,Franz Wagner,ORL,Out,"Wagner (ankle) will be re-evaluated in seven to 10 days after an MRI revealed no major injury, Shams Charania of ESPN reports."
 5107251,Izaiyah Nelson,ORL,Out,"Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
-4873090,Labaron Philon Jr.,PHI,Out,"Philon (illness) didn't participate in Wednesday's practice, Noah Levick of NBC Sports Philadelphia reports."
+4873090,Labaron Philon Jr.,PHI,Day-To-Day,"Philon (illness) didn't participate in Wednesday's practice, Noah Levick of NBC Sports Philadelphia reports."
 3917376,Jaylen Brown,PHI,Out,"Brown (hamstring) was a full participant in Wednesday's practice, Noah Levick of NBC Sports Philadelphia reports."
 4871141,Ariel Hukporti,PHI,Out,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
 3913174,Luke Kennard,PHX,Out,"Kennard (back soreness) is doubtful for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com."
 5041953,Koa Peat,PHX,Out,"Peat (left ankle boney edema) is out for Wednesday's game against Detroit, per Kellan Olson of ArizonaSports.com."
 4278585,Collin Gillespie,PHX,Out,"Gillespie (right ankle sprain) is out for Wednesday's game against the Pistons, per Kellan Olson of ArizonaSports.com."
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+5217746,Yang Hansen,POR,Out,Hansen (ankle) won't play in Thursday's game against the Pacers.
+3995,Jrue Holiday,POR,Out,Holiday (shoulder) is doubtful to play Thursday in Indiana.
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
-5217746,Yang Hansen,POR,Out,Hansen (ankle) has been ruled out for Tuesday's game against Denver.
-3995,Jrue Holiday,POR,Out,Holiday (shoulder) has been ruled out for Tuesday's game against the Nuggets.
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
 3907387,Ben Simmons,SAC,Out,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
