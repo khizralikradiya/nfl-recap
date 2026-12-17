@@ -44,8 +44,8 @@ player_id,player,team,status,detail
 3064290,Aaron Gordon,LAC,Out,"Gordon is out for Friday's game against Miami, per Tomer Azarly of ClutchPoints.com."
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-4683774,Bronny James,LAL,Day-To-Day,James (illness) is out for Wednesday's game in Minnesota.
-5113969,Cameron Carr,LAL,Day-To-Day,Carr (illness) won't play in Wednesday's game against the Timberwolves.
+3945274,Luka Doncic,LAL,Day-To-Day,"Doncic provided 42 points (13-28 FG, 8-16 3Pt, 8-10 FT), four rebounds and four assists in 35 minutes during Wednesday's 121-118 win over Minnesota."
+4683774,Bronny James,LAL,Out,James (illness) is listed as out for Friday's game in Minnesota.
 4593016,Quinten Post,MEM,Day-To-Day,Post (ankle) has been ruled out for Wednesday's game against the Heat.
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Wednesday's game against the Heat.
 4596528,Lawson Lovering,MEM,Day-To-Day,Lovering will come off the bench in Tuesday's tilt with the 76ers.
@@ -53,9 +53,9 @@ player_id,player,team,status,detail
 5041935,Cameron Boozer,MEM,Out,"Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports."
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
-4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (left ankle inflammation) is out for Wednesday's game against the Rockets.
-5164559,Nate Ament,MIL,Day-To-Day,Ament (back) is listed as out for Wednesday's game against the Rockets.
-3134907,Kyle Kuzma,MIL,Out,Kuzma (groin) has been ruled out for Wednesday's game against the Rockets.
+3134907,Kyle Kuzma,MIL,Out,Kuzma (groin) is listed as probable for Friday's game against the Suns.
+4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) is listed as out for Friday's game versus Phoenix.
+5164559,Nate Ament,MIL,Day-To-Day,Ament (back) is listed as doubtful for Friday's game against the Suns.
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and "
 4592492,Bones Hyland,MIN,Day-To-Day,"Hyland (shin) has been ruled out for Wednesday's game against the Lakers, Dane Moore of 'The Dane Moore NBA Podcast' reports."
 4432847,Terrence Shannon Jr.,MIN,Out,Shannon (wrist) has been ruled out for Wednesday's game against the Lakers.
@@ -92,6 +92,7 @@ player_id,player,team,status,detail
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
+4594327,Keegan Murray,SAC,Out,Murray (ankle) is listed as out for Friday's game against New Orleans.
 3907387,Ben Simmons,SAC,Out,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
 3064560,Luke Kornet,SA,Day-To-Day,"Kornet (personal) won't play Wednesday in Toronto, per Jared Weiss of The Athletic."
 6440,Tobias Harris,SA,Day-To-Day,"Harris (calf) won't play Wednesday in Toronto, per Jared Weiss of The Athletic."
