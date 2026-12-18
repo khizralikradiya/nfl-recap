@@ -4,3 +4,8 @@ SF@LAC,player_rush_yds
 SF@LAC,player_reception_yds
 SF@LAC,player_receptions
 SF@LAC,player_pass_tds
+SEA@PHI,player_pass_yds
+SEA@PHI,player_rush_yds
+SEA@PHI,player_reception_yds
+SEA@PHI,player_receptions
+SEA@PHI,player_pass_tds
