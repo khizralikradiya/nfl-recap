@@ -1,5 +1,5 @@
 player_id,player,team,status,detail
-4397183,Aaron Wiggins,ATL,Day-To-Day,"Wiggins (Achilles) won't return to Thursday's game against Denver. He finished with two points (0-3 FG, 0-1 3Pt, 2-2 FT), one assist and one steal over 11 minutes."
+4397183,Aaron Wiggins,ATL,Out,"Wiggins (Achilles) won't play in Saturday's game against the Magic, Brad Rowland of the Locked On Podcast Network reports."
 4712863,Mouhamed Gueye,ATL,Out,Atlanta recalled Gueye (foot) from the G League's College Park Skyhawks on Tuesday.
 2490149,CJ McCollum,ATL,Out,The Hawks announced Tuesday that McCollum (calf) has progressed to basketball activities and will be re-evaluated in approximately 10-to-14 days.
 4701230,Jalen Johnson,ATL,Out,"Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
@@ -30,8 +30,8 @@ player_id,player,team,status,detail
 4395702,Isaiah Joe,DET,Day-To-Day,Joe (illness) is listed as questionable for Friday's game against the Cavaliers.
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
 2990962,Taurean Prince,DET,Out,"Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports."
+4066436,De'Anthony Melton,GS,Out,Melton (knee) has been ruled out for Friday's game at Toronto.
 6589,Draymond Green,GS,Out,Green (abdomen) has been ruled out for Friday's game against the Raptors.
-4066436,De'Anthony Melton,GS,Day-To-Day,"Melton (left knee soreness) is questionable for Friday's game against Toronto, Luca Evans of the San Francisco Chronicle reports."
 3975,Stephen Curry,GS,Day-To-Day,Curry (right elbow soreness) is questionable for Friday's game against the Raptors.
 4432171,Moses Moody,GS,Out,Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.
 6430,Jimmy Butler III,GS,Out,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
@@ -89,8 +89,8 @@ player_id,player,team,status,detail
 5041953,Koa Peat,PHX,Out,Peat (ankle) has been ruled out for Friday's game against the Bucks.
 4278585,Collin Gillespie,PHX,Out,Gillespie (ankle) has been ruled out for Friday's game against the Bucks.
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
-3995,Jrue Holiday,POR,Out,Holiday (shoulder) is listed as out for Thursday's game versus the Pacers.
-5217746,Yang Hansen,POR,Out,Hansen (ankle) won't play in Thursday's game against the Pacers.
+5217746,Yang Hansen,POR,Out,Hansen (ankle) is questionable for Saturday's game against Charlotte.
+3995,Jrue Holiday,POR,Out,Holiday (shoulder) is questionable for Saturday's game in Charlotte.
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
