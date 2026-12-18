@@ -9,3 +9,8 @@ SEA@PHI,player_rush_yds
 SEA@PHI,player_reception_yds
 SEA@PHI,player_receptions
 SEA@PHI,player_pass_tds
+CHI@BUF,player_pass_yds
+CHI@BUF,player_rush_yds
+CHI@BUF,player_reception_yds
+CHI@BUF,player_receptions
+CHI@BUF,player_pass_tds
