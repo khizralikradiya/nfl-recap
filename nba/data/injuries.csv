@@ -19,9 +19,10 @@ player_id,player,team,status,detail
 6442,Kyrie Irving,DAL,Out,Irving (knee) has been ruled out for Saturday's game against the Bulls.
 4278078,P.J. Washington,DAL,Out,"Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
 4683688,Dereck Lively II,DAL,Out,Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks.
+4698719,Trevon Brazile,DEN,Out,Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain.
+2991139,Kris Dunn,DEN,Day-To-Day,Dunn (trade) is questionable for Saturday's game against the Lakers.
 3936099,Derrick Jones Jr.,DEN,Day-To-Day,"Jones (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post."
 4066648,Rui Hachimura,DEN,Day-To-Day,"Hachimura (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post."
-2991139,Kris Dunn,DEN,Day-To-Day,"Dunn (trade pending) won't play Thursday against the Hawks, per Bennett Durando of The Denver Post."
 4592427,Spencer Jones,DEN,Out,Jones (thumb) has been ruled out for Thursday's game against the Hawks.
 2596112,Javonte Green,DET,Out,Green (adductor) has been ruled out for Friday's game against the Cavaliers.
 4278562,Paul Reed,DET,Out,Reed (ankle) has been ruled out for Friday's game against the Cavaliers.
@@ -41,7 +42,6 @@ player_id,player,team,status,detail
 4431690,Zeke Nnaji,LAC,Out,"Nnaji is out for Friday's game against the Heat, per Tomer Azarly of ClutchPoints.com."
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-3945274,Luka Doncic,LAL,Day-To-Day,"Doncic (right calf contusion) is questionable for Friday's game against Minnesota, per Thuc Nhi Nguyen of the Los Angeles Times."
 4683774,Bronny James,LAL,Out,James (illness) is listed as out for Friday's game in Minnesota.
 4593016,Quinten Post,MEM,Day-To-Day,Post (ankle) is doubtful for Friday's game against Houston.
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Wednesday's game against the Heat.
@@ -52,9 +52,9 @@ player_id,player,team,status,detail
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
 4278053,Davion Mitchell,MIA,Out,"Mitchell (hamstring) won't play in Friday's game against the Clippers, Eric Nehm of The Athletic reports."
 3059319,Andrew Wiggins,MIA,Out,Wiggins (personal) is out for Friday's game against the Clippers.
+2991043,Caris LeVert,MIL,Out,LeVert (knee) won't play Friday against the Suns.
+4395725,Tyler Herro,MIL,Out,Herro (foot) has been ruled out for Friday's game against the Suns.
 5164559,Nate Ament,MIL,Out,Ament (back) is listed as out for Friday's game against the Suns.
-2991043,Caris LeVert,MIL,Day-To-Day,LeVert (left knee soreness) is questionable for Friday's game against Phoenix.
-4395725,Tyler Herro,MIL,Day-To-Day,Herro (foot) is listed as questionable for Friday's game against the Suns.
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) is listed as out for Friday's game versus Phoenix.
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and "
 4432847,Terrence Shannon Jr.,MIN,Out,Shannon (wrist) has been ruled out for Friday's game against the Lakers.
