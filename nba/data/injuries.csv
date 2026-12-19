@@ -8,15 +8,15 @@ player_id,player,team,status,detail
 4397424,Neemias Queta,BOS,Day-To-Day,Queta (knee) is questionable for Sunday's game against the Pistons.
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports."
+4395626,Tre Jones,CHI,Day-To-Day,Jones (illness) has been upgraded to probable ahead of Saturday's matchup with the Mavericks.
 2595516,Norman Powell,CHI,Day-To-Day,Powell (illness) is listed as questionable ahead of Saturday's game against the Mavericks.
 4431687,Patrick Williams,CHI,Day-To-Day,Williams (hamstring) is listed as probable for Saturday's game against the Mavericks.
 4397189,Jalen Smith,CHI,Day-To-Day,Smith (calf) is listed as doubtful for Saturday's game versus Dallas.
-4395626,Tre Jones,CHI,Day-To-Day,Jones is questionable for Saturday's game against Dallas due to an illness.
 5242496,Noa Essengue,CHI,Day-To-Day,Essengue is listed as questionable for Saturday's game against the Mavericks due to a left pelvic contusion.
 4871145,Josh Giddey,CHI,Day-To-Day,Giddey (shoulder) is listed as probable for Saturday's game in Dallas.
 5095151,Caleb Wilson,CHI,Out,"Wilson (hand) has been cleared for controlled contact and will be re-evaluated in approximately two weeks, Brett Siegel of ClutchPoints.com reports."
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.
-5279129,Sergio de Larrea,DAL,Out,De Larrea (knee) is listed as doubtful for Saturday's game against the Bulls.
+5279129,Sergio de Larrea,DAL,Out,De Larrea (knee) won't play Saturday versus the Bulls.
 5148538,Tarik Biberovic,DAL,Out,Biberovic (heel) has been ruled out for Saturday's game against Chicago.
 5105806,Jett Howard,DAL,Out,Howard (knee) has been ruled out for Saturday's game against the Bulls.
 6442,Kyrie Irving,DAL,Out,Irving (knee) has been ruled out for Saturday's game against the Bulls.
@@ -50,11 +50,11 @@ player_id,player,team,status,detail
 3907498,Matisse Thybulle,LAL,Day-To-Day,"Thybulle (knee) is questionable for Saturday's game against Denver, Dave McMenamin of ESPN.com reports."
 4683774,Bronny James,LAL,Out,"James (illness) is out for Saturday's game in Denver, Dave McMenamin of ESPN.com reports."
 3945274,Luka Doncic,LAL,Out,"Doncic has been ruled out for Saturday's game against the Nuggets due to a right calf contusion, Dave McMenamin of ESPN.com reports."
-4593016,Quinten Post,MEM,Day-To-Day,Post (ankle) has been ruled out for Friday's game against Houston.
-5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Wednesday's game against the Heat.
+5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Sunday's game against Phoenix.
+4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Sunday's game against the Suns.
+5041935,Cameron Boozer,MEM,Out,Boozer (ankle) is listed as doubtful for Sunday's game against the Suns.
 4596528,Lawson Lovering,MEM,Day-To-Day,Lovering will come off the bench in Tuesday's tilt with the 76ers.
 4065733,Ty Jerome,MEM,Out,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports."
-5041935,Cameron Boozer,MEM,Out,"Boozer (ankle) will be re-evaluated in four weeks, Brett Siegel of ClutchPoints.com reports."
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
 3059319,Andrew Wiggins,MIA,Day-To-Day,Wiggins (personal) is listed as questionable for Sunday's game versus Sacramento.
