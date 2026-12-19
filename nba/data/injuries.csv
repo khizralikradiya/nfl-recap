@@ -5,8 +5,8 @@ player_id,player,team,status,detail
 4701230,Jalen Johnson,ATL,Out,"Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
 4873201,Asa Newell,ATL,Out,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
+4397424,Neemias Queta,BOS,Day-To-Day,Queta (knee) is questionable for Sunday's game against the Pistons.
 4593841,Baylor Scheierman,BOS,Day-To-Day,"Scheierman (rest) won't play in Friday's game against the Jazz, Zack Cox of the Boston Herald reports."
-4397424,Neemias Queta,BOS,Day-To-Day,"Queta (knee) won't return to Friday's game against the Jazz, Bobby Manning of CLNS Media Network reports."
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
 4433287,Brandon Miller,CHA,Day-To-Day,Miller (concussion-like symptoms) is listed as probable for Saturday's game against the Trail Blazers.
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) remains without a timetable for a return, Owen O'Connor of SI.com reports."
@@ -96,7 +96,6 @@ player_id,player,team,status,detail
 3155526,Dillon Brooks,PHX,Day-To-Day,"Brooks (knee) has been ruled out for the remainder of Friday's game against Milwaukee, Duane Rankin of The Arizona Republic reports."
 5041953,Koa Peat,PHX,Out,Peat (ankle) has been ruled out for Friday's game against the Bucks.
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
-5217746,Yang Hansen,POR,Out,Hansen (ankle) is questionable for Saturday's game against Charlotte.
 3995,Jrue Holiday,POR,Out,Holiday (shoulder) is questionable for Saturday's game in Charlotte.
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
@@ -106,9 +105,10 @@ player_id,player,team,status,detail
 5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
-4433134,Scottie Barnes,TOR,Out,Barnes (knee) is out for Friday's game against the Warriors.
-4431893,Jamison Battle,TOR,Day-To-Day,"Battle (back) won't play in Friday's game against the Warriors, Blake Murphy of Sportsnet.ca reports."
-3134908,Jakob Poeltl,TOR,Day-To-Day,"Poeltl won't return to Friday's game against the Warriors due to an oblique injury, Eric Smith of Sportsnet 590 The Fan reports."
+4431893,Jamison Battle,TOR,Day-To-Day,Battle (back) is questionable for Sunday's game versus the Rockets.
+3134908,Jakob Poeltl,TOR,Day-To-Day,Poeltl (oblique) is listed as questionable for Sunday's game against the Rockets.
+4432241,Jamal Shead,TOR,Day-To-Day,Shead is questionable to play Saturday against the Rockets due to an illness.
+4433134,Scottie Barnes,TOR,Out,Barnes (knee) is out for Sunday's tilt with the Rockets.
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
 4411057,Kevin McCullar Jr.,TOR,Day-To-Day,McCullar (illness) has been transferred from the G League's Raptors 905 to Toronto and is listed as available for Wednesday's game against the Wizards.
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports."
