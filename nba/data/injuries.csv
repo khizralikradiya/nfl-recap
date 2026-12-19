@@ -23,7 +23,7 @@ player_id,player,team,status,detail
 4278078,P.J. Washington,DAL,Out,"Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
 4683688,Dereck Lively II,DAL,Out,Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks.
 4698719,Trevon Brazile,DEN,Out,Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain.
-4433621,Jalen Duren,DET,Day-To-Day,"Duren (hamstring) won't play in Friday's game against Cleveland, Hunter Patterson of The Athletic reports."
+4433621,Jalen Duren,DET,Day-To-Day,Duren (hamstring) is questionable for Sunday's game in Boston.
 2596112,Javonte Green,DET,Out,Green (adductor) has been ruled out for Friday's game against the Cavaliers.
 4278562,Paul Reed,DET,Out,Reed (ankle) has been ruled out for Friday's game against the Cavaliers.
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
@@ -33,7 +33,7 @@ player_id,player,team,status,detail
 4432171,Moses Moody,GS,Out,Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.
 6430,Jimmy Butler III,GS,Out,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
 3102531,Kristaps Porzingis,GS,Out,Porzingis announced on his social media that he's stepping away from basketball.
-2991235,Steven Adams,HOU,Day-To-Day,Adams (back) has been ruled out for Friday's game at Memphis.
+2991235,Steven Adams,HOU,Out,Adams (back) won't play Sunday in Toronto.
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 5157066,Johnny Furphy,IND,Out,Furphy (reconditioning) has been ruled out for Thursday's game against Portland.
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
@@ -66,10 +66,10 @@ player_id,player,team,status,detail
 5279133,Joan Beringer,MIN,Out,Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.
 3934673,Donte DiVincenzo,MIN,Out,DiVincenzo (Achilles) was recalled from the G League's Iowa Wolves by Minnesota on Monday.
 4594268,Anthony Edwards,MIN,Out,"Edwards underwent a successful arthroscopic procedure on his right knee Thursday, the Timberwolves announced."
+4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) won't play in Sunday's game versus San Antonio.
 4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) has been ruled out for Sunday's game versus the Spurs.
 4576086,Bryce McGowens,NO,Day-To-Day,McGowens (illness) is probable to face the Spurs on Sunday.
 4431675,Trendon Watford,NO,Day-To-Day,Watford is questionable for Sunday's game against the Spurs due to a right ankle sprain.
-4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) has been ruled out for Friday's game against the Kings.
 5170947,AJ Johnson,NO,Day-To-Day,New Orleans recalled Johnson from the G League's Laketown Squadron on Wednesday.
 3914044,Landry Shamet,NY,Day-To-Day,Shamet won't play Friday against the Wizards due to a right calf injury.
 5289900,Mohamed Diawara,NY,Out,"Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
@@ -98,7 +98,7 @@ player_id,player,team,status,detail
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
-4594327,Keegan Murray,SAC,Day-To-Day,Murray (ankle) is listed as out for Friday's game against New Orleans.
+4594327,Keegan Murray,SAC,Out,Murray (ankle) has been ruled out for Sunday's game against the Heat.
 3907387,Ben Simmons,SAC,Out,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports."
 5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
