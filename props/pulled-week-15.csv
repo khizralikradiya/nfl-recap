@@ -74,3 +74,8 @@ DET@MIN,player_rush_yds
 DET@MIN,player_reception_yds
 DET@MIN,player_receptions
 DET@MIN,player_pass_tds
+NE@KC,player_pass_yds
+NE@KC,player_rush_yds
+NE@KC,player_reception_yds
+NE@KC,player_receptions
+NE@KC,player_pass_tds
