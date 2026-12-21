@@ -6,8 +6,8 @@ player_id,player,team,status,detail
 4873201,Asa Newell,ATL,Out,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 4397424,Neemias Queta,BOS,Day-To-Day,"Queta (knee) is out for Sunday's game against the Pistons, Jack Simone of BostonSportsJournal.com reports."
+4432194,Day'Ron Sharpe,BKN,Out,Sharpe (hip) has been ruled out for Monday's game against the Trail Blazers.
 5175643,Egor Demin,BKN,Day-To-Day,Demin is listed as probable for Monday's game against Portland due to a right hip contusion.
-4432194,Day'Ron Sharpe,BKN,Day-To-Day,Sharpe is listed as doubtful for Monday's game against Portland due to right hip impingement.
 5101761,Mikel Brown Jr.,BKN,Out,Brown (back/rest) has been ruled out for Monday's game against the Trail Blazers.
 4397688,Trey Murphy III,BKN,Out,Murphy (knees/rest) has been ruled out for Monday's game against the Trail Blazers.
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
@@ -35,17 +35,18 @@ player_id,player,team,status,detail
 3102531,Kristaps Porzingis,GS,Out,Porzingis announced on his social media that he's stepping away from basketball.
 2991235,Steven Adams,HOU,Day-To-Day,Adams (back) won't play Sunday in Toronto.
 4432639,Jabari Smith Jr.,HOU,Day-To-Day,"Smith (ankle) won't return to Sunday's game versus Toronto, Adam Wexler of Sportstalk 790 Houston reports."
-5105854,Braden Smith,IND,Day-To-Day,Smith (shoulder) is listed as out for Sunday's game versus the Clippers.
+5157066,Johnny Furphy,IND,Day-To-Day,Furphy (left knee injury management) is listed as questionable for Monday's game against the Lakers.
+2530530,T.J. McConnell,IND,Day-To-Day,McConnell (hamstring) is questionable for Monday's game against the Lakers.
+5105854,Braden Smith,IND,Out,Smith (illness) has been ruled out for Monday's game against the Lakers.
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
-4432170,Isaiah Jackson,LAC,Day-To-Day,"Jackson will not return to Sunday's game against the Pacers due to an illness, Tomer Azarly of ClutchPoints.com reports."
-5108024,Yanic Konan Niederhauser,LAC,Out,"Niederhauser (toe) is listed as out for Sunday's game versus the Pacers, NBA writer Justin Russo reports."
-3064290,Aaron Gordon,LAC,Out,Gordon (reconditioning) is out for Sunday's game against the Pacers.
+4432170,Isaiah Jackson,LAC,Out,Jackson (illness) has been ruled out for Monday's game against Denver.
+4396907,Darius Garland,LAC,Out,Garland (rest) has been ruled out for Monday's game against the Nuggets.
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
+5060631,Adou Thiero,LAL,Out,Thiero (face) has been ruled out for Monday's game against the Pacers.
 3907498,Matisse Thybulle,LAL,Day-To-Day,"Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
-5060631,Adou Thiero,LAL,Day-To-Day,"Thiero (face) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
 5041935,Cameron Boozer,MEM,Out,Boozer (ankle) is listed as questionable for Monday's game against New Orleans.
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
 4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Monday's game against New Orleans.
@@ -106,10 +107,10 @@ player_id,player,team,status,detail
 5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
-3134908,Jakob Poeltl,TOR,Day-To-Day,"Poeltl (oblique) is listed as out for Sunday's game versus the Rockets, Blake Murphy of Sportsnet.ca reports."
+4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
+3134908,Jakob Poeltl,TOR,Day-To-Day,"Poeltl (oblique) is questionable for Tuesday's game against the Wizards, Blake Murphy of Sportsnet.ca reports."
 4433134,Scottie Barnes,TOR,Out,"Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, though he avoided structural damage, per NBA reporter Marc Stein."
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
-4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) will miss at least two weeks, Blake Murphy of Sportsnet.ca reports."
 5041955,Darryn Peterson,UTAH,Out,"Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
 4432811,Josh Green,UTAH,Out,"Green's sprained right ankle is scheduled for re-evaluation in roughly 10 days, Eric Spyropoulos of the Jazz's official site reports."
 5238230,Tre Johnson,WSH,Day-To-Day,Johnson (knee) has been ruled out for Sunday's game against the Nets.
