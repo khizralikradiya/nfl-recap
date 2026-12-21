@@ -19,7 +19,7 @@ player_id,player,team,status,detail
 5105806,Jett Howard,DAL,Out,Howard (knee) has been ruled out for Saturday's game against the Bulls.
 4278078,P.J. Washington,DAL,Out,"Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
 4683688,Dereck Lively II,DAL,Out,Lively (foot) has progressed to non-contact work in team practices and will be re-evaluated in approximately two weeks.
-4698719,Trevon Brazile,DEN,Day-To-Day,Brazile has been ruled out for Saturday's game against the Lakers due to a right thumb sprain.
+4698719,Trevon Brazile,DEN,Out,Brazile (thumb) is out for Monday's game against the Clippers.
 4433621,Jalen Duren,DET,Out,Duren (hamstring) has been ruled out for Sunday's game against the Celtics.
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
 2990962,Taurean Prince,DET,Out,"Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports."
@@ -31,20 +31,15 @@ player_id,player,team,status,detail
 4432639,Jabari Smith Jr.,HOU,Day-To-Day,"Smith (ankle) won't return to Sunday's game versus Toronto, Adam Wexler of Sportstalk 790 Houston reports."
 2991235,Steven Adams,HOU,Out,Adams (back) won't play Sunday in Toronto.
 5105854,Braden Smith,IND,Day-To-Day,Smith (shoulder) is listed as questionable for Sunday's game against the Clippers.
-5157066,Johnny Furphy,IND,Out,Furphy (reconditioning) is listed as questionable for Sunday's game against the Clippers.
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
 5108024,Yanic Konan Niederhauser,LAC,Out,"Niederhauser (toe) is listed as out for Sunday's game versus the Pacers, NBA writer Justin Russo reports."
-3913176,Brandon Ingram,LAC,Day-To-Day,"Ingram (head) is listed as probable for Sunday's game versus Indiana, NBA writer Justin Russo reports."
-4432170,Isaiah Jackson,LAC,Day-To-Day,"Jackson (head) has been upgraded to probable for Sunday's game against Indiana, NBA writer Justin Russo reports."
 3064290,Aaron Gordon,LAC,Out,Gordon (reconditioning) is out for Sunday's game against the Pacers.
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-5060631,Adou Thiero,LAL,Day-To-Day,Thiero (face) is out for Saturday's game against the Nuggets.
-3907498,Matisse Thybulle,LAL,Day-To-Day,"Thybulle (knee) has been ruled out for Saturday's game against the Nuggets, Ryan Ward of SI.com reports."
-3945274,Luka Doncic,LAL,Day-To-Day,"Doncic has been ruled out for Saturday's game against the Nuggets due to a right calf contusion, Dave McMenamin of ESPN.com reports."
-4683774,Bronny James,LAL,Out,"James (illness) is out for Saturday's game in Denver, Dave McMenamin of ESPN.com reports."
+3907498,Matisse Thybulle,LAL,Day-To-Day,"Thybulle (knee) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
+5060631,Adou Thiero,LAL,Day-To-Day,"Thiero (face) is questionable for Monday's game against the Pacers, Thuc Nhi Nguyen of the Los Angeles Times reports."
 5041935,Cameron Boozer,MEM,Out,Boozer (ankle) has been ruled out for Sunday's game against the Suns.
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Sunday's game against Phoenix.
 4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Sunday's game against the Suns.
@@ -93,6 +88,7 @@ player_id,player,team,status,detail
 5041953,Koa Peat,PHX,Out,Peat (ankle) has been ruled out for Sunday's game against the Grizzlies.
 4278585,Collin Gillespie,PHX,Out,Gillespie (ankle) has been ruled out for Sunday's game against Memphis.
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+3995,Jrue Holiday,POR,Day-To-Day,Holiday is questionable for Monday's game against the Nets due to left shoulder soreness.
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
