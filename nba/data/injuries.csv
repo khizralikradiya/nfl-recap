@@ -35,8 +35,7 @@ player_id,player,team,status,detail
 3102531,Kristaps Porzingis,GS,Out,Porzingis announced on his social media that he's stepping away from basketball.
 2991235,Steven Adams,HOU,Day-To-Day,Adams (back) won't play Sunday in Toronto.
 4432639,Jabari Smith Jr.,HOU,Day-To-Day,"Smith (ankle) won't return to Sunday's game versus Toronto, Adam Wexler of Sportstalk 790 Houston reports."
-5157066,Johnny Furphy,IND,Day-To-Day,Furphy (left knee injury management) is listed as questionable for Monday's game against the Lakers.
-2530530,T.J. McConnell,IND,Day-To-Day,McConnell (hamstring) is questionable for Monday's game against the Lakers.
+2530530,T.J. McConnell,IND,Out,McConnell (hamstring) is questionable for Monday's game against the Lakers.
 5105854,Braden Smith,IND,Out,Smith (illness) has been ruled out for Monday's game against the Lakers.
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
@@ -46,6 +45,7 @@ player_id,player,team,status,detail
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
 5060631,Adou Thiero,LAL,Out,Thiero (face) has been ruled out for Monday's game against the Pacers.
+5112087,Jaylen Wells,MEM,Day-To-Day,"Wells finished with eight points (3-5 FG, 2-3 3Pt), four rebounds and three assists across 20 minutes in Saturday's 136-103 win over Milwaukee."
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
 4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Monday's game against New Orleans.
 4596528,Lawson Lovering,MEM,Day-To-Day,Lovering will come off the bench in Tuesday's tilt with the 76ers.
@@ -88,6 +88,7 @@ player_id,player,team,status,detail
 5041953,Koa Peat,PHX,Out,Peat (ankle) has been ruled out for Monday's game against Minnesota due to left ankle bone edema.
 3155526,Dillon Brooks,PHX,Out,Brooks (knee) has been ruled out for Monday's game at Minnesota.
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
+4279888,Ja Morant,POR,Day-To-Day,"Morant tallied 31 points (11-19 FG, 4-7 3Pt, 5-5 FT), three rebounds, seven assists and one steal in 39 minutes during Saturday's 119-108 overtime win over the Hornets."
 4066211,Robert Williams III,POR,Day-To-Day,Williams is questionable to return to Monday's game against the Nets due to a left knee injury.
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
