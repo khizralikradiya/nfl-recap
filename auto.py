@@ -36,7 +36,24 @@ if latest and not os.path.exists(f"recaps/week-{latest:02d}.md"):
     if not new_recap:
         print(f"::warning::AI recap for week {latest} failed - check the GEMINI_API_KEY secret")
 force = os.environ.get("REFRESH_SEASON") == "true"
-if new_recap or force or not os.path.exists("recaps/season.md"):
+
+# The season summary can fall behind if the AI was down right after a weekly recap.
+# If it no longer matches the data through the latest recap week, rewrite it.
+stale = False
+if os.path.exists("recaps/season.md"):
+    import glob, re, fact_check
+    wks = [int(re.findall(r"\d+", os.path.basename(p))[0]) for p in glob.glob("recaps/week-*.md")]
+    if wks:
+        try:
+            probs = fact_check.check(open("recaps/season.md").read(),
+                                     fact_check.tables_from_duckdb(fact_check.SEASON, max(wks)))
+            stale = bool(probs)
+            if stale:
+                print(f"::notice::Season summary is out of date ({len(probs)} mismatches) - rewriting it")
+        except Exception as e:
+            print(f"::warning::Couldn't check the season summary ({e})")
+
+if new_recap or force or stale or not os.path.exists("recaps/season.md"):
     if not run("make_season.py"):
         print("::warning::AI season summary failed - check the GEMINI_API_KEY secret")
 print("latest complete week:", latest)
