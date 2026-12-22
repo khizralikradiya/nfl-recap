@@ -1,20 +1,18 @@
-Here is the current State of the NFL based on the official season data:
+Here is the State of the NFL based on the latest season data.
 
-**Team Standings**
+### Team Standings
+San Francisco leads the league with a 13-1-0 record (.929 win percentage), followed closely by Buffalo at 12-2-0 (.857). Denver, Chicago, and Detroit are also among the elite teams, each holding an 11-3-0 record (.786). At the bottom of the standings, Miami struggles with the worst record at 1-13-0 (.071), while the Los Angeles Chargers (2-12-0, .143) and Tennessee (3-11-0, .214) round out the lowest spots.
 
-* **Best Teams:** SF leads the league with a 12-1-0 record (.923 win %), followed by CHI and BUF, who both sit at 11-2-0 (.846 win %).
-* **Worst Teams:** MIA holds the worst record in the NFL at 1-12-0 (.077 win %), while LAC and TEN are tied for the second-worst mark at 2-11-0 (.154 win %).
+### League Stat Leaders
 
-**Individual Stat Leaders**
+*   **Passing:** Joe Burrow (CIN) leads the league with 4,016 passing yards and ties Brock Purdy (SF) for the most passing touchdowns with 32.
+*   **Rushing:** Jahmyr Gibbs (DET) commands the ground game, leading all players with 1,470 rushing yards and 19 rushing touchdowns.
+*   **Receiving:** Jaxon Smith-Njigba (SEA) paces all receivers with 1,613 receiving yards and 15 receiving touchdowns.
 
-* **Passing:** Joe Burrow (CIN) leads the league in passing with 3,759 yards and 30 touchdowns. Jordan Love (GB) ranks second in yards with 3,662 and has 27 touchdowns.
-* **Rushing:** Jahmyr Gibbs (DET) tops the rushing yards chart with 1,337 yards and 17 touchdowns. James Cook (BUF) follows with 1,326 yards and 13 touchdowns, while Chuba Hubbard (CAR) is third with 1,254 yards and 15 touchdowns.
-* **Receiving:** Jaxon Smith-Njigba (SEA) leads all receivers with 1,548 yards and 14 touchdowns. CeeDee Lamb (DAL) is second with 1,341 yards and 10 touchdowns.
+### Top Fantasy Performers
 
-**Top Fantasy Performers**
-
-* Jahmyr Gibbs (RB, DET) – 352.9 PPR Pts
-* Jaxon Smith-Njigba (WR, SEA) – 337.3 PPR Pts
-* Chuba Hubbard (RB, CAR) – 303.5 PPR Pts
-* Joe Burrow (QB, CIN) – 296.3 PPR Pts
-* Josh Allen (QB, BUF) – 295.5 PPR Pts
+*   **Jahmyr Gibbs** (RB, DET) – 383.1 PPR Pts
+*   **Jaxon Smith-Njigba** (WR, SEA) – 354.8 PPR Pts
+*   **Chuba Hubbard** (RB, CAR) – 329.5 PPR Pts
+*   **Josh Allen** (QB, BUF) – 328.1 PPR Pts
+*   **Christian McCaffrey** (RB, SF) – 312.9 PPR Pts
