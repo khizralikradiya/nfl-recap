@@ -4,3 +4,13 @@ HOU@PHI,player_rush_yds
 HOU@PHI,player_reception_yds
 HOU@PHI,player_receptions
 HOU@PHI,player_pass_tds
+GB@CHI,player_pass_yds
+GB@CHI,player_rush_yds
+GB@CHI,player_reception_yds
+GB@CHI,player_receptions
+GB@CHI,player_pass_tds
+BUF@DEN,player_pass_yds
+BUF@DEN,player_rush_yds
+BUF@DEN,player_reception_yds
+BUF@DEN,player_receptions
+BUF@DEN,player_pass_tds
