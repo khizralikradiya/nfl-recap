@@ -14,3 +14,8 @@ BUF@DEN,player_rush_yds
 BUF@DEN,player_reception_yds
 BUF@DEN,player_receptions
 BUF@DEN,player_pass_tds
+LA@SEA,player_pass_yds
+LA@SEA,player_rush_yds
+LA@SEA,player_reception_yds
+LA@SEA,player_receptions
+LA@SEA,player_pass_tds
