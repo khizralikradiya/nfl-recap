@@ -24,3 +24,8 @@ CIN@IND,player_rush_yds
 CIN@IND,player_reception_yds
 CIN@IND,player_receptions
 CIN@IND,player_pass_tds
+WAS@MIN,player_pass_yds
+WAS@MIN,player_rush_yds
+WAS@MIN,player_reception_yds
+WAS@MIN,player_receptions
+WAS@MIN,player_pass_tds
