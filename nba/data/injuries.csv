@@ -7,9 +7,9 @@ player_id,player,team,status,detail
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 4702745,Amari Williams,BOS,Out,"Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
-4433249,Moussa Diabate,CHA,Day-To-Day,Diabate (concussion) is out for Wednesday's game against the Magic.
-4395651,Coby White,CHA,Day-To-Day,White won't return to Wednesday's game against the Magic due to a left groin injury.
-3135045,Grayson Allen,CHA,Day-To-Day,"Allen won't return to Wednesday's game against the Magic due to a right knee injury. He'll finish with zero points (0-4 FG, 0-1 3Pt), one rebound, one assist and one steal in eight minutes."
+4395651,Coby White,CHA,Out,White (groin) has been ruled out for Saturday's game against the Hawks.
+4433249,Moussa Diabate,CHA,Out,Diabate (concussion) has been ruled out for Saturday's game against the Hawks.
+3135045,Grayson Allen,CHA,Day-To-Day,Allen (knee) is listed as questionable for Saturday's game against the Hawks.
 5061575,Kon Knueppel,CHA,Out,Knueppel (hamstring) is listed as out for Monday's game against the 76ers.
 5242496,Noa Essengue,CHI,Day-To-Day,Essengue (hip) has been ruled out for Wednesday's game at Miami.
 4431687,Patrick Williams,CHI,Day-To-Day,Williams (hamstring) has been ruled out for Wednesday's game at Miami.
@@ -65,9 +65,9 @@ player_id,player,team,status,detail
 4592492,Bones Hyland,MIN,Out,Hyland (right ankle sprain) is out for Friday's game against the Thunder.
 5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Friday's game against Oklahoma City.
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
+4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) is listed as questionable for Saturday's game against Brooklyn.
+4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) is questionable for Saturday's game against the Nets.
 4395628,Zion Williamson,NO,Day-To-Day,"Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
-4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder.
-4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) won't play in Sunday's game versus San Antonio.
 4431823,Miles McBride,NY,Out,McBride (groin) won't play in Friday's game against the Spurs.
 3914044,Landry Shamet,NY,Out,Shamet (calf) won't play Friday against the Spurs.
 5289900,Mohamed Diawara,NY,Out,"Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
@@ -77,7 +77,7 @@ player_id,player,team,status,detail
 5061603,Thomas Sorber,OKC,Out,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve Mc"
 4683692,Cason Wallace,OKC,Out,"Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports."
 4433255,Chet Holmgren,OKC,Out,"Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports."
-5239561,Jase Richardson,ORL,Day-To-Day,Richardson (concussion) has been ruled out for Wednesday's game against Charlotte.
+5239561,Jase Richardson,ORL,Day-To-Day,Richardson (concussion) is questionable for Saturday's game against the Raptors.
 4566434,Franz Wagner,ORL,Out,"Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of OrlandoMagicDaily.com reports."
 4432573,Paolo Banchero,ORL,Out,Banchero (ankle) has been ruled out for Monday's game against the Kings.
 4348700,Goga Bitadze,ORL,Out,"Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando Sentinel reports."
@@ -90,7 +90,6 @@ player_id,player,team,status,detail
 5041953,Koa Peat,PHX,Out,"Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
 4278585,Collin Gillespie,PHX,Out,"Gillespie (ankle) won't suit up for Wednesday's game versus the Pacers, Dustin Dopirak of The Indianapolis Star reports."
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports."
-4279888,Ja Morant,POR,Day-To-Day,Morant (nose) is out for Wednesday's game against the Celtics.
 6606,Damian Lillard,POR,Out,"Lillard (calf) is under review by the NBA's fitness-to-play panel over the possibility of a new blood clot in the same calf he dealt with in 2025 and is awaiting clearance, per Shams Charania of ESPN."
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports."
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN."
@@ -101,14 +100,15 @@ player_id,player,team,status,detail
 5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
-4431893,Jamison Battle,TOR,Day-To-Day,"Battle (ankle) is out for Wednesday's game in Memphis, Vivek Jacob of the Raptors' official site reports."
-3134908,Jakob Poeltl,TOR,Out,"Poeltl (oblique) has been ruled out for Wednesday's game at Memphis, Vivek Jacob of the Raptors' official site reports."
+4431893,Jamison Battle,TOR,Day-To-Day,Battle (ankle) is considered questionable for Saturday's game against the Magic.
+3134908,Jakob Poeltl,TOR,Out,Poeltl (oblique) is questionable for Saturday's game against Orlando.
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
 4433134,Scottie Barnes,TOR,Out,"Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, though he avoided structural damage, per NBA reporter Marc Stein."
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
 4432811,Josh Green,UTAH,Out,"Green (ankle) was spotted participating in shooting drills during Tuesday's practice, per Shreyas Laddha of The Salt Lake Tribune."
 5041955,Darryn Peterson,UTAH,Out,"Peterson is expected to miss one to two weeks with a strained groin, Tim MacMahon of ESPN.com reports."
-6583,Anthony Davis,WSH,Day-To-Day,Davis (back) has been ruled out for Wednesday's game against Cleveland.
+6583,Anthony Davis,WSH,Day-To-Day,Davis (back) is listed as questionable for Saturday's game against the Trail Blazers.
+5174563,Kyshawn George,WSH,Day-To-Day,George (groin) is questionable for Saturday's game against Portland.
 4997537,Tristan Vukcevic,WSH,Out,Vukcevic (hip) has been ruled out for Thursday's game at Miami.
 4432907,Justin Champagnie,WSH,Out,"Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
 4606840,Jamir Watkins,WSH,Out,The Wizards announced Thursday that Watkins has undergone surgery for a torn ACL.
