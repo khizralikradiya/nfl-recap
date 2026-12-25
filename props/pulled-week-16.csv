@@ -19,3 +19,8 @@ LA@SEA,player_rush_yds
 LA@SEA,player_reception_yds
 LA@SEA,player_receptions
 LA@SEA,player_pass_tds
+CIN@IND,player_pass_yds
+CIN@IND,player_rush_yds
+CIN@IND,player_reception_yds
+CIN@IND,player_receptions
+CIN@IND,player_pass_tds

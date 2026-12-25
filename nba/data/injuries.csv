@@ -5,7 +5,7 @@ player_id,player,team,status,detail
 4701230,Jalen Johnson,ATL,Out,"Johnson will be re-evaluated in approximately 10-14 days due to a sprained left ankle, Kevin Chouinard of the Hawks' official site reports."
 4873201,Asa Newell,ATL,Out,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports."
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
-4702745,Amari Williams,BOS,Out,"Williams (teeth) will not play Wednesday against Portland following wisdom teeth extraction, John Karalis of Boston Sports Journal reports."
+4702745,Amari Williams,BOS,Out,"Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
 4395651,Coby White,CHA,Day-To-Day,White won't return to Wednesday's game against the Magic due to a left groin injury.
 3135045,Grayson Allen,CHA,Day-To-Day,"Allen won't return to Wednesday's game against the Magic due to a right knee injury. He'll finish with zero points (0-4 FG, 0-1 3Pt), one rebound, one assist and one steal in eight minutes."
@@ -24,11 +24,15 @@ player_id,player,team,status,detail
 6442,Kyrie Irving,DAL,Out,"Head coach Dusty May said Monday that Irving (knee) won't play in either leg of Dallas' upcoming back-to-back set Tuesday and Wednesday, Christian Clark of The Athletic reports."
 4683688,Dereck Lively II,DAL,Out,Lively (foot) has been cleared for full-contact practices and scrimmages.
 4278078,P.J. Washington,DAL,Out,"Washington (finger) will miss at least one week, Mike Curtis of The Dallas Morning News reports."
-4698719,Trevon Brazile,DEN,Out,Brazile (thumb) will remain on the inactive list for Wednesday's game against the Lakers.
+4592427,Spencer Jones,DEN,Out,Jones (thumb) has been ruled out for Friday's game against Golden State.
+4698719,Trevon Brazile,DEN,Out,Brazile (thumb) has been ruled out for Friday's game against Golden State.
+3978,DeMar DeRozan,DEN,Out,"DeRozan will be away from the Nuggets while both sides work through a potential separation, Shams Charania of ESPN reports."
 4433621,Jalen Duren,DET,Out,Duren (right hamstring injury management) is out for Wednesday's game against the Hawks.
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) will miss at least two more weeks, per Shams Charania of ESPN."
 2990962,Taurean Prince,DET,Out,"Prince underwent arthroscopic right knee surgery Nov. 18 and will be re-evaluated in four weeks, Eric Vincent of ClutchPoints.com reports."
-4066436,De'Anthony Melton,GS,Out,Melton (left knee injury management) is out for Wednesday's game against the Clippers.
+4066436,De'Anthony Melton,GS,Out,Melton (knee) has been ruled out for Friday's game against Denver.
+6589,Draymond Green,GS,Out,Green (abdomen) is probable for Friday's game against the Nuggets.
+3975,Stephen Curry,GS,Day-To-Day,Curry (elbow) is questionable for Friday's game against Denver.
 4432171,Moses Moody,GS,Out,Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.
 6430,Jimmy Butler III,GS,Out,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
 3102531,Kristaps Porzingis,GS,Out,Porzingis announced on his social media that he's stepping away from basketball.
@@ -42,7 +46,7 @@ player_id,player,team,status,detail
 4432170,Isaiah Jackson,LAC,Out,"Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
-3945274,Luka Doncic,LAL,Day-To-Day,"Dave McMenamin of ESPN.com reports that no medical imaging is expected to be necessary for Doncic after he left Wednesday's game with a right quad contusion, per a source familiar with the injury."
+3945274,Luka Doncic,LAL,Out,Doncic (quadriceps) has been ruled out for Friday's game against the 76ers.
 4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Wednesday's game against the Raptors.
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.
 4596528,Lawson Lovering,MEM,Day-To-Day,Lovering will come off the bench in Tuesday's tilt with the 76ers.
@@ -54,18 +58,20 @@ player_id,player,team,status,detail
 2991043,Caris LeVert,MIL,Out,LeVert (knee) has been ruled out for Wednesday's game against Minnesota.
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) is out for Wednesday's game against Minnesota.
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and "
-4432847,Terrence Shannon Jr.,MIN,Out,"Shannon (wrist) has been ruled out for Wednesday's game against Milwaukee, according to the Timberwolves' official injury report."
-4594268,Anthony Edwards,MIN,Out,Edwards (knee) has been ruled out for Monday's game against the Suns.
-5279133,Joan Beringer,MIN,Out,Beringer has been diagnosed with a left knee posterior capsule sprain and will be re-evaluated in 7-10 days.
+3934673,Donte DiVincenzo,MIN,Out,DiVincenzo (Achilles) is listed as questionable for Friday's game against Oklahoma City.
+4432847,Terrence Shannon Jr.,MIN,Out,Shannon (wrist) has been ruled out for Friday's game against Oklahoma City.
+4592492,Bones Hyland,MIN,Out,Hyland (right ankle sprain) is out for Friday's game against the Thunder.
+5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Friday's game against Oklahoma City.
+4433247,Jonathan Kuminga,MIN,Day-To-Day,Kuminga (right foot / heel injury management) is questionable for Friday's game against the Thunder.
+4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
 4395628,Zion Williamson,NO,Out,"Williamson (personal) has been ruled out for Wednesday's game against Oklahoma City, according to the Pelicans."
 4997538,Karlo Matkovic,NO,Out,Matkovic (Achilles) has been ruled out for Wednesday's game against the Thunder.
 4683634,Bennedict Mathurin,NO,Out,Mathurin (foot) won't play in Sunday's game versus San Antonio.
-4431823,Miles McBride,NY,Out,McBride (groin) won't play in Wednesday's game against the Jazz.
-3914044,Landry Shamet,NY,Out,Shamet (calf) has been ruled out for Wednesday's game against the Jazz.
+4431823,Miles McBride,NY,Out,McBride (groin) won't play in Friday's game against the Spurs.
+3914044,Landry Shamet,NY,Out,Shamet (calf) won't play Friday against the Spurs.
+2528426,Jordan Clarkson,NY,Out,Clarkson (right plantar fasciitis) is questionable for Friday's game against the Spurs.
 5289900,Mohamed Diawara,NY,Out,"Diawara (calf) will miss at least one week, Kristian Winfield of the New York Daily News reports."
-2528426,Jordan Clarkson,NY,Out,"Clarkson (foot) will be re-evaluated in one week, Stefan Bondy of The New York Post reports."
-4432823,Jaylin Williams,OKC,Out,"Williams (illness) is out for Wednesday's game against the Pelicans, per Rylan Stiles of SI.com."
-2991350,Alex Caruso,OKC,Out,"Caruso (ankle) is out for Wednesday's game against the Pelicans, per Clemente Almanza of USA Today."
+4432823,Jaylin Williams,OKC,Out,"Williams (illness) is out for Friday's game against the Timberwolves, per Clemente Almanza of USA Today."
 4900671,Ajay Mitchell,OKC,Out,"The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports."
 4593803,Jalen Williams,OKC,Out,"Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report."
 5061603,Thomas Sorber,OKC,Out,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve Mc"
@@ -78,7 +84,8 @@ player_id,player,team,status,detail
 5214637,Noah Penda,ORL,Out,Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.
 4065654,Jonathan Isaac,ORL,Out,Isaac (knee) won't play Wednesday versus the Cavs.
 5107251,Izaiyah Nelson,ORL,Out,"Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
-1966,LeBron James,PHI,Out,James (back) won't play in Wednesday's game against the Rockets.
+5105637,Adem Bona,PHI,Day-To-Day,Bona (hamstring) is probable for Friday's game against the Lakers.
+1966,LeBron James,PHI,Day-To-Day,James (back) is probable for Friday's game against the Lakers.
 3059318,Joel Embiid,PHI,Out,"Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
 4871141,Ariel Hukporti,PHI,Out,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
 3155526,Dillon Brooks,PHX,Out,"Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
