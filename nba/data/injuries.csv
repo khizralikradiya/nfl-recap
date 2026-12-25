@@ -11,8 +11,8 @@ player_id,player,team,status,detail
 4395651,Coby White,CHA,Day-To-Day,White won't return to Wednesday's game against the Magic due to a left groin injury.
 3135045,Grayson Allen,CHA,Day-To-Day,"Allen won't return to Wednesday's game against the Magic due to a right knee injury. He'll finish with zero points (0-4 FG, 0-1 3Pt), one rebound, one assist and one steal in eight minutes."
 5061575,Kon Knueppel,CHA,Out,Knueppel (hamstring) is listed as out for Monday's game against the 76ers.
-4431687,Patrick Williams,CHI,Out,Williams (hamstring) has been ruled out for Wednesday's game at Miami.
-5242496,Noa Essengue,CHI,Out,Essengue (hip) has been ruled out for Wednesday's game at Miami.
+5242496,Noa Essengue,CHI,Day-To-Day,Essengue (hip) has been ruled out for Wednesday's game at Miami.
+4431687,Patrick Williams,CHI,Day-To-Day,Williams (hamstring) has been ruled out for Wednesday's game at Miami.
 5095151,Caleb Wilson,CHI,Out,Wilson (hand) has been ruled out for Wednesday's game against Miami.
 4397189,Jalen Smith,CHI,Out,Smith (left calf strain) is out for Wednesday's game against the Heat.
 4683747,Jaylon Tyson,CLE,Out,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.
@@ -41,9 +41,9 @@ player_id,player,team,status,detail
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
+4432170,Isaiah Jackson,LAC,Day-To-Day,"Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
 5254165,Keaton Wagler,LAC,Day-To-Day,"Head coach Tyronn Lue said that Wagler is day-to-day due to groin soreness, Tomer Azarly of ClutchPoints.com reports."
 4396907,Darius Garland,LAC,Day-To-Day,"Garland (ankle) appeared to tweak his ankle during Wednesday's 114-109 win over the Warriors, Farbod Esnaashari of SI.com reports."
-4432170,Isaiah Jackson,LAC,Out,"Jackson (illness) has been ruled out for Wednesday's game against the Warriors, NBA writer Justin Russo reports."
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
 3945274,Luka Doncic,LAL,Out,Doncic (quadriceps) has been ruled out for Friday's game against the 76ers.
@@ -83,9 +83,9 @@ player_id,player,team,status,detail
 5214637,Noah Penda,ORL,Out,Penda (hamstring) has been ruled out for Wednesday's game against Cleveland.
 4065654,Jonathan Isaac,ORL,Out,Isaac (knee) won't play Wednesday versus the Cavs.
 5107251,Izaiyah Nelson,ORL,Out,"Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports."
+3059318,Joel Embiid,PHI,Out,"Embiid (ankle) has been ruled out for Friday's game against the Lakers, per the official NBA injury report."
 5105637,Adem Bona,PHI,Day-To-Day,Bona (hamstring) is probable for Friday's game against the Lakers.
 1966,LeBron James,PHI,Day-To-Day,James (back) is probable for Friday's game against the Lakers.
-3059318,Joel Embiid,PHI,Out,"Embiid will be re-evaluated in one week due to a left ankle sprain/bone bruise, Kris Rhim of ESPN reports."
 4871141,Ariel Hukporti,PHI,Out,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN."
 3155526,Dillon Brooks,PHX,Out,"Brooks remains week-to-week in his recovery from a left knee strain, Hayden Cilley of ClutchPoints.com reports."
 5041953,Koa Peat,PHX,Out,"Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports."
