@@ -69,3 +69,8 @@ SF@KC,player_rush_yds
 SF@KC,player_reception_yds
 SF@KC,player_receptions
 SF@KC,player_pass_tds
+JAX@DAL,player_pass_yds
+JAX@DAL,player_rush_yds
+JAX@DAL,player_reception_yds
+JAX@DAL,player_receptions
+JAX@DAL,player_pass_tds
