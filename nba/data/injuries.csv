@@ -7,9 +7,9 @@ player_id,player,team,status,detail
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 4702745,Amari Williams,BOS,Day-To-Day,"Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
-4395651,Coby White,CHA,Out,"White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
-3135045,Grayson Allen,CHA,Out,Allen (knee) has been ruled out for Saturday's game at Atlanta.
-4433249,Moussa Diabate,CHA,Out,Diabate (concussion) has been ruled out for Saturday's game against the Hawks.
+4433249,Moussa Diabate,CHA,Day-To-Day,Diabate (concussion) has been ruled out for Saturday's game against the Hawks.
+3135045,Grayson Allen,CHA,Day-To-Day,Allen (knee) has been ruled out for Saturday's game at Atlanta.
+4395651,Coby White,CHA,Day-To-Day,"White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
 5061575,Kon Knueppel,CHA,Out,Knueppel (hamstring) is listed as out for Monday's game against the 76ers.
 5242496,Noa Essengue,CHI,Day-To-Day,Essengue (hip) has been upgraded to probable for Saturday's game against Detroit.
 4431687,Patrick Williams,CHI,Out,Williams (hamstring) has been ruled out for Saturday's game against Detroit.
@@ -17,9 +17,7 @@ player_id,player,team,status,detail
 4397189,Jalen Smith,CHI,Out,Smith (calf) has been ruled out for Saturday's game against the Pistons.
 4683747,Jaylon Tyson,CLE,Out,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.
-5148538,Tarik Biberovic,DAL,Out,Biberovic (heel) has been upgraded to probable for Saturday's game against the Suns.
 5106040,Tobi Lawal,DAL,Day-To-Day,Lawal (ankle) has been downgraded to doubtful for Saturday's game against Phoenix.
-4278594,Naji Marshall,DAL,Day-To-Day,Marshall (shoulder) has been upgraded to probable for Saturday's game against Phoenix.
 6442,Kyrie Irving,DAL,Out,Irving (knee) has been ruled out for Saturday's game against the Suns.
 5105806,Jett Howard,DAL,Out,Howard (knee) has been ruled out for Wednesday's game against the Kings.
 4683688,Dereck Lively II,DAL,Out,Lively (foot) has been cleared for full-contact practices and scrimmages.
@@ -35,7 +33,7 @@ player_id,player,team,status,detail
 4432171,Moses Moody,GS,Out,Moody (knee) participated in parts of Wednesday's practice and will continue to increase his on-court workload during practice in the coming weeks.
 6430,Jimmy Butler III,GS,Out,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.
 3102531,Kristaps Porzingis,GS,Out,Porzingis announced on his social media that he's stepping away from basketball.
-4432639,Jabari Smith Jr.,HOU,Day-To-Day,"Head coach Ime Udoka said Saturday that Smith (ankle) was a full participant in practice and will likely be listed as probable for Sunday's game against the Thunder, Ben DuBose of USA Today reports."
+4432639,Jabari Smith Jr.,HOU,Day-To-Day,Smith (ankle) is listed as probable for Sunday's game against the Thunder.
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
@@ -96,7 +94,6 @@ player_id,player,team,status,detail
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 4431893,Jamison Battle,TOR,Out,"Battle (ankle) has been ruled out for Saturday's game against Orlando, Vivek Jacob of the Raptors' official site reports."
-3134908,Jakob Poeltl,TOR,Out,Poeltl (oblique) is questionable for Saturday's game against Orlando.
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
 4433134,Scottie Barnes,TOR,Out,"Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, though he avoided structural damage, per NBA reporter Marc Stein."
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
