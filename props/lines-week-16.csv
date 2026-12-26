@@ -223,3 +223,237 @@ week,game,player,player_norm,stat,line,books,pulled_at
 16,WAS@MIN,Austin Ekeler,austin ekeler,Rush Yds,15.5,2,2026-12-25 12:16 ET
 16,WAS@MIN,Rachaad White,rachaad white,Rush Yds,4.5,2,2026-12-25 12:16 ET
 16,WAS@MIN,Kirk Cousins,kirk cousins,Rush Yds,0.5,2,2026-12-25 12:16 ET
+16,ARI@NO,Spencer Rattler,spencer rattler,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Carson Beck,carson beck,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Spencer Rattler,spencer rattler,Pass Yds,241.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Carson Beck,carson beck,Pass Yds,213.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Chris Olave,chris olave,Rec Yds,69.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Trey McBride,trey mcbride,Rec Yds,62.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Harrison Wallace III,harrison wallace,Rec Yds,54.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Jordyn Tyson,jordyn tyson,Rec Yds,37.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Juwan Johnson,juwan johnson,Rec Yds,33.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Reggie Virgil,reggie virgil,Rec Yds,31.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Devaughn Vele,devaughn vele,Rec Yds,26.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Simi Fehoko,simi fehoko,Rec Yds,18.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Travis Etienne Jr.,travis etienne,Rec Yds,12.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Trey McBride,trey mcbride,Receptions,6.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Chris Olave,chris olave,Receptions,5.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Harrison Wallace III,harrison wallace,Receptions,4.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Jordyn Tyson,jordyn tyson,Receptions,3.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Juwan Johnson,juwan johnson,Receptions,3.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Devaughn Vele,devaughn vele,Receptions,2.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Reggie Virgil,reggie virgil,Receptions,2.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Travis Etienne Jr.,travis etienne,Receptions,2.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Simi Fehoko,simi fehoko,Receptions,1.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Travis Etienne Jr.,travis etienne,Rush Yds,50.0,2,2026-12-26 05:31 ET
+16,ARI@NO,Jeremiyah Love,jeremiyah love,Rush Yds,35.5,1,2026-12-26 05:31 ET
+16,ARI@NO,Audric Estime,audric estime,Rush Yds,30.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Spencer Rattler,spencer rattler,Rush Yds,18.5,2,2026-12-26 05:31 ET
+16,ARI@NO,Carson Beck,carson beck,Rush Yds,4.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Baker Mayfield,baker mayfield,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Daniel Jones,daniel jones,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Baker Mayfield,baker mayfield,Pass Yds,213.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Daniel Jones,daniel jones,Pass Yds,205.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Kyle Pitts,kyle pitts,Rec Yds,44.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Jahan Dotson,jahan dotson,Rec Yds,43.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Ted Hurst III,ted hurst,Rec Yds,38.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Emeka Egbuka,emeka egbuka,Rec Yds,37.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Zachariah Branch,zachariah branch,Rec Yds,34.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Jalen McMillan,jalen mcmillan,Rec Yds,26.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Cade Otton,cade otton,Rec Yds,26.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Josh Williams,josh williams,Rec Yds,19.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Chris Godwin,chris godwin,Rec Yds,11.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Tez Johnson,tez johnson,Rec Yds,7.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Kyle Pitts,kyle pitts,Receptions,4.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Emeka Egbuka,emeka egbuka,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Zachariah Branch,zachariah branch,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Ted Hurst III,ted hurst,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Cade Otton,cade otton,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Jahan Dotson,jahan dotson,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Josh Williams,josh williams,Receptions,2.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Jalen McMillan,jalen mcmillan,Receptions,2.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Chris Godwin,chris godwin,Receptions,1.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Tez Johnson,tez johnson,Receptions,0.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Sean Tucker,sean tucker,Rush Yds,75.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Brian Robinson Jr.,brian robinson,Rush Yds,60.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Baker Mayfield,baker mayfield,Rush Yds,15.5,2,2026-12-26 05:31 ET
+16,TB@ATL,Josh Williams,josh williams,Rush Yds,11.0,2,2026-12-26 05:31 ET
+16,TB@ATL,Daniel Jones,daniel jones,Rush Yds,9.0,2,2026-12-26 05:31 ET
+16,CLE@BAL,Jacoby Brissett,jacoby brissett,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Shedeur Sanders,shedeur sanders,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Jacoby Brissett,jacoby brissett,Pass Yds,229.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Shedeur Sanders,shedeur sanders,Pass Yds,210.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Zay Flowers,zay flowers,Rec Yds,69.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Harold Fannin Jr.,harold fannin,Rec Yds,52.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,KC Concepcion,kc concepcion,Rec Yds,46.0,2,2026-12-26 05:31 ET
+16,CLE@BAL,Denzel Boston,denzel boston,Rec Yds,37.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Ja'Kobi Lane,jakobi lane,Rec Yds,35.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Mark Andrews,mark andrews,Rec Yds,24.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Dylan Sampson,dylan sampson,Rec Yds,20.0,2,2026-12-26 05:31 ET
+16,CLE@BAL,Jerry Jeudy,jerry jeudy,Rec Yds,18.0,2,2026-12-26 05:31 ET
+16,CLE@BAL,Justice Hill,justice hill,Rec Yds,17.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Matthew Hibner,matthew hibner,Rec Yds,10.0,2,2026-12-26 05:31 ET
+16,CLE@BAL,Elijah Sarratt,elijah sarratt,Rec Yds,9.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Derrick Henry,derrick henry,Rec Yds,8.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Quinshon Judkins,quinshon judkins,Rec Yds,6.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Zay Flowers,zay flowers,Receptions,5.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Harold Fannin Jr.,harold fannin,Receptions,4.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,KC Concepcion,kc concepcion,Receptions,4.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Mark Andrews,mark andrews,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Denzel Boston,denzel boston,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Justice Hill,justice hill,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Ja'Kobi Lane,jakobi lane,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Dylan Sampson,dylan sampson,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Jerry Jeudy,jerry jeudy,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Derrick Henry,derrick henry,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Matthew Hibner,matthew hibner,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Quinshon Judkins,quinshon judkins,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Elijah Sarratt,elijah sarratt,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Derrick Henry,derrick henry,Rush Yds,59.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Quinshon Judkins,quinshon judkins,Rush Yds,40.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Shedeur Sanders,shedeur sanders,Rush Yds,26.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Justice Hill,justice hill,Rush Yds,23.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Dylan Sampson,dylan sampson,Rush Yds,13.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Raheim Sanders,raheim sanders,Rush Yds,11.5,2,2026-12-26 05:31 ET
+16,CLE@BAL,Jacoby Brissett,jacoby brissett,Rush Yds,6.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Bryce Young,bryce young,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Will Howard,will howard,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Bryce Young,bryce young,Pass Yds,229.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Will Howard,will howard,Pass Yds,174.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Tetairoa McMillan,tetairoa mcmillan,Rec Yds,70.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,DK Metcalf,dk metcalf,Rec Yds,44.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Jalen Coker,jalen coker,Rec Yds,44.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Germie Bernard,germie bernard,Rec Yds,27.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Pat Freiermuth,pat freiermuth,Rec Yds,24.5,1,2026-12-26 05:31 ET
+16,CAR@PIT,Chuba Hubbard,chuba hubbard,Rec Yds,19.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Jaylen Warren,jaylen warren,Rec Yds,17.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Michael Pittman Jr.,michael pittman,Rec Yds,9.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Rico Dowdle,rico dowdle,Rec Yds,8.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Roman Wilson,roman wilson,Rec Yds,5.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Tetairoa McMillan,tetairoa mcmillan,Receptions,5.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Jalen Coker,jalen coker,Receptions,3.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,DK Metcalf,dk metcalf,Receptions,3.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Germie Bernard,germie bernard,Receptions,3.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Chuba Hubbard,chuba hubbard,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Pat Freiermuth,pat freiermuth,Receptions,2.5,1,2026-12-26 05:31 ET
+16,CAR@PIT,Jaylen Warren,jaylen warren,Receptions,2.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Rico Dowdle,rico dowdle,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Michael Pittman Jr.,michael pittman,Receptions,1.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Roman Wilson,roman wilson,Receptions,0.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Chuba Hubbard,chuba hubbard,Rush Yds,80.5,2,2026-12-26 05:31 ET
+16,CAR@PIT,Jaylen Warren,jaylen warren,Rush Yds,54.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Rico Dowdle,rico dowdle,Rush Yds,38.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Will Howard,will howard,Rush Yds,18.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Jonathon Brooks,jonathon brooks,Rush Yds,17.0,2,2026-12-26 05:31 ET
+16,CAR@PIT,Bryce Young,bryce young,Rush Yds,4.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Justin Herbert,justin herbert,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Malik Willis,malik willis,Pass TDs,1.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Justin Herbert,justin herbert,Pass Yds,222.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Malik Willis,malik willis,Pass Yds,193.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Ladd McConkey,ladd mcconkey,Rec Yds,62.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Caleb Douglas,caleb douglas,Rec Yds,45.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Greg Dulcich,greg dulcich,Rec Yds,29.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Chris Bell,chris bell,Rec Yds,29.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Kevin Coleman Jr.,kevin coleman,Rec Yds,13.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Omarion Hampton,omarion hampton,Rec Yds,9.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Ladd McConkey,ladd mcconkey,Receptions,5.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Caleb Douglas,caleb douglas,Receptions,3.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Greg Dulcich,greg dulcich,Receptions,2.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Chris Bell,chris bell,Receptions,2.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Omarion Hampton,omarion hampton,Receptions,2.0,2,2026-12-26 05:31 ET
+16,LAC@MIA,Kevin Coleman Jr.,kevin coleman,Receptions,1.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Omarion Hampton,omarion hampton,Rush Yds,70.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Malik Willis,malik willis,Rush Yds,26.5,2,2026-12-26 05:31 ET
+16,LAC@MIA,Justin Herbert,justin herbert,Rush Yds,26.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Geno Smith,geno smith,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Tommy DeVito,tommy devito,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Geno Smith,geno smith,Pass Yds,211.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Tommy DeVito,tommy devito,Pass Yds,190.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,Garrett Wilson,garrett wilson,Rec Yds,52.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Mack Hollins,mack hollins,Rec Yds,32.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Adonai Mitchell,adonai mitchell,Rec Yds,30.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Hunter Henry,hunter henry,Rec Yds,32.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,Omar Cooper Jr.,omar cooper,Rec Yds,26.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,DeMario Douglas,demario douglas,Rec Yds,26.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Romeo Doubs,romeo doubs,Rec Yds,24.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Kenyon Sadiq,kenyon sadiq,Rec Yds,22.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,Mason Taylor,mason taylor,Rec Yds,22.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Eli Raridon,eli raridon,Rec Yds,23.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,Rhamondre Stevenson,rhamondre stevenson,Rec Yds,20.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,Breece Hall,breece hall,Rec Yds,16.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Braelon Allen,braelon allen,Rec Yds,8.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Garrett Wilson,garrett wilson,Receptions,4.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Mack Hollins,mack hollins,Receptions,3.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Hunter Henry,hunter henry,Receptions,3.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Rhamondre Stevenson,rhamondre stevenson,Receptions,3.0,2,2026-12-26 05:31 ET
+16,NE@NYJ,Mason Taylor,mason taylor,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,DeMario Douglas,demario douglas,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Kenyon Sadiq,kenyon sadiq,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Eli Raridon,eli raridon,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Adonai Mitchell,adonai mitchell,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Omar Cooper Jr.,omar cooper,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Romeo Doubs,romeo doubs,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Breece Hall,breece hall,Receptions,2.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Braelon Allen,braelon allen,Receptions,1.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Rhamondre Stevenson,rhamondre stevenson,Rush Yds,69.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Braelon Allen,braelon allen,Rush Yds,58.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Breece Hall,breece hall,Rush Yds,42.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Tommy DeVito,tommy devito,Rush Yds,11.5,2,2026-12-26 05:31 ET
+16,NE@NYJ,Geno Smith,geno smith,Rush Yds,4.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Fernando Mendoza,fernando mendoza,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Cam Ward,cam ward,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Cam Ward,cam ward,Pass Yds,233.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Fernando Mendoza,fernando mendoza,Pass Yds,227.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Brock Bowers,brock bowers,Rec Yds,79.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Elic Ayomanor,elic ayomanor,Rec Yds,52.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Xavier Restrepo,xavier restrepo,Rec Yds,52.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Ashton Jeanty,ashton jeanty,Rec Yds,36.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Tre Tucker,tre tucker,Rec Yds,34.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Tony Pollard,tony pollard,Rec Yds,15.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Brock Bowers,brock bowers,Receptions,5.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Xavier Restrepo,xavier restrepo,Receptions,5.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Elic Ayomanor,elic ayomanor,Receptions,4.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Ashton Jeanty,ashton jeanty,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Tony Pollard,tony pollard,Receptions,3.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Tre Tucker,tre tucker,Receptions,2.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Tony Pollard,tony pollard,Rush Yds,88.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Ashton Jeanty,ashton jeanty,Rush Yds,45.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Mike Washington Jr.,mike washington,Rush Yds,38.0,2,2026-12-26 05:31 ET
+16,TEN@LV,Fernando Mendoza,fernando mendoza,Rush Yds,19.5,2,2026-12-26 05:31 ET
+16,TEN@LV,Cam Ward,cam ward,Rush Yds,14.5,2,2026-12-26 05:31 ET
+16,SF@KC,Brock Purdy,brock purdy,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Patrick Mahomes,patrick mahomes,Pass TDs,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Brock Purdy,brock purdy,Pass Yds,255.5,2,2026-12-26 05:31 ET
+16,SF@KC,Patrick Mahomes,patrick mahomes,Pass Yds,244.0,2,2026-12-26 05:31 ET
+16,SF@KC,George Kittle,george kittle,Rec Yds,64.5,2,2026-12-26 05:31 ET
+16,SF@KC,Travis Kelce,travis kelce,Rec Yds,59.0,2,2026-12-26 05:31 ET
+16,SF@KC,Keenan Allen,keenan allen,Rec Yds,44.5,1,2026-12-26 05:31 ET
+16,SF@KC,Christian McCaffrey,christian mccaffrey,Rec Yds,41.5,2,2026-12-26 05:31 ET
+16,SF@KC,Josh Downs,josh downs,Rec Yds,36.5,2,2026-12-26 05:31 ET
+16,SF@KC,Rashee Rice,rashee rice,Rec Yds,37.0,2,2026-12-26 05:31 ET
+16,SF@KC,Jordan Watkins,jordan watkins,Rec Yds,31.5,2,2026-12-26 05:31 ET
+16,SF@KC,Demarcus Robinson,demarcus robinson,Rec Yds,19.0,2,2026-12-26 05:31 ET
+16,SF@KC,Cyrus Allen,cyrus allen,Rec Yds,17.5,2,2026-12-26 05:31 ET
+16,SF@KC,Kenneth Walker III,kenneth walker,Rec Yds,16.5,2,2026-12-26 05:31 ET
+16,SF@KC,Noah Gray,noah gray,Rec Yds,14.5,2,2026-12-26 05:31 ET
+16,SF@KC,Xavier Worthy,xavier worthy,Rec Yds,12.5,2,2026-12-26 05:31 ET
+16,SF@KC,Emmett Johnson,emmett johnson,Rec Yds,9.5,2,2026-12-26 05:31 ET
+16,SF@KC,George Kittle,george kittle,Receptions,5.5,2,2026-12-26 05:31 ET
+16,SF@KC,Travis Kelce,travis kelce,Receptions,5.5,2,2026-12-26 05:31 ET
+16,SF@KC,Keenan Allen,keenan allen,Receptions,4.5,2,2026-12-26 05:31 ET
+16,SF@KC,Christian McCaffrey,christian mccaffrey,Receptions,4.5,2,2026-12-26 05:31 ET
+16,SF@KC,Rashee Rice,rashee rice,Receptions,3.5,2,2026-12-26 05:31 ET
+16,SF@KC,Josh Downs,josh downs,Receptions,3.5,2,2026-12-26 05:31 ET
+16,SF@KC,Kenneth Walker III,kenneth walker,Receptions,2.5,2,2026-12-26 05:31 ET
+16,SF@KC,Jordan Watkins,jordan watkins,Receptions,2.5,2,2026-12-26 05:31 ET
+16,SF@KC,Noah Gray,noah gray,Receptions,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Demarcus Robinson,demarcus robinson,Receptions,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Cyrus Allen,cyrus allen,Receptions,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Emmett Johnson,emmett johnson,Receptions,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Xavier Worthy,xavier worthy,Receptions,1.5,2,2026-12-26 05:31 ET
+16,SF@KC,Kenneth Walker III,kenneth walker,Rush Yds,80.0,2,2026-12-26 05:31 ET
+16,SF@KC,Christian McCaffrey,christian mccaffrey,Rush Yds,58.0,2,2026-12-26 05:31 ET
+16,SF@KC,Kaelon Black,kaelon black,Rush Yds,27.0,2,2026-12-26 05:31 ET
+16,SF@KC,Brock Purdy,brock purdy,Rush Yds,16.5,2,2026-12-26 05:31 ET
+16,SF@KC,Patrick Mahomes,patrick mahomes,Rush Yds,12.0,2,2026-12-26 05:31 ET
+16,SF@KC,Emmett Johnson,emmett johnson,Rush Yds,11.0,2,2026-12-26 05:31 ET
