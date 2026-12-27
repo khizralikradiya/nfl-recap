@@ -7,9 +7,9 @@ player_id,player,team,status,detail
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday."
 4702745,Amari Williams,BOS,Day-To-Day,"Williams (teeth) is out for Friday's game against the Heat, Bobby Krivitsky of Forbes.com reports."
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports."
+4396971,Naz Reid,CHA,Out,Reid (knee) has been ruled out for Sunday's game against the Heat.
+4433249,Moussa Diabate,CHA,Out,Diabate (concussion-like symptoms) has been ruled out for Sunday's game against Miami.
 4395651,Coby White,CHA,Out,"White (groin) will be re-evaluated after Sunday's game at Miami, Owen Watterson of Buzz City Breakdown reports."
-4433249,Moussa Diabate,CHA,Day-To-Day,Diabate (concussion) has been ruled out for Saturday's game against the Hawks.
-3135045,Grayson Allen,CHA,Day-To-Day,Allen (knee) has been ruled out for Saturday's game at Atlanta.
 5061575,Kon Knueppel,CHA,Out,Knueppel (hamstring) is listed as out for Monday's game against the 76ers.
 4431687,Patrick Williams,CHI,Day-To-Day,Williams (hamstring) has been ruled out for Saturday's game against Detroit.
 4397189,Jalen Smith,CHI,Out,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports."
@@ -50,7 +50,6 @@ player_id,player,team,status,detail
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports."
 3134907,Kyle Kuzma,MIL,Out,Kuzma (abdomen) has been ruled out for Sunday's game against the Magic.
-2991043,Caris LeVert,MIL,Out,LeVert (knee) is probable for Sunday's game against Orlando.
 4997526,Ousmane Dieng,MIL,Out,Dieng (finger) won't play in Sunday's game against the Magic.
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) has been ruled out for Sunday's game against the Magic.
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and "
@@ -73,8 +72,8 @@ player_id,player,team,status,detail
 5061603,Thomas Sorber,OKC,Out,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve Mc"
 4683692,Cason Wallace,OKC,Out,"Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports."
 4433255,Chet Holmgren,OKC,Out,"Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports."
-5239561,Jase Richardson,ORL,Day-To-Day,Richardson (concussion) has been ruled out for Saturday's game against Toronto.
-4397140,Kevin Porter Jr.,ORL,Day-To-Day,Porter (hip) won't return to Saturday's game against Toronto.
+5239561,Jase Richardson,ORL,Out,Richardson (concussion) has been ruled out for Sunday's game against the Bucks.
+4397140,Kevin Porter Jr.,ORL,Day-To-Day,Porter (hip) is listed as questionable for Sunday's game against the Bucks.
 4566434,Franz Wagner,ORL,Out,"Wagner (ankle) is progressing well in his recovery and is expected to be back on the court some time next week, Philip Rossman-Reich of OrlandoMagicDaily.com reports."
 4432573,Paolo Banchero,ORL,Out,Banchero (ankle) has been ruled out for Monday's game against the Kings.
 4348700,Goga Bitadze,ORL,Out,"Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando Sentinel reports."
@@ -101,11 +100,11 @@ player_id,player,team,status,detail
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
 4433134,Scottie Barnes,TOR,Out,"Head coach Darko Rajakovic said Sunday that Barnes will miss at least one more week due to a right knee hyperextension, though he avoided structural damage, per NBA reporter Marc Stein."
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
-3102530,Jusuf Nurkic,UTAH,Day-To-Day,Nurkic (foot) has been ruled out for Saturday's game against the Pacers.
+3102530,Jusuf Nurkic,UTAH,Out,Nurkic (foot) has been ruled out for Sunday's game against the Kings.
 4432811,Josh Green,UTAH,Out,Green (ankle) was cleared to return to practice Saturday.
 5041955,Darryn Peterson,UTAH,Out,Peterson (adductor) will be re-evaluated in one week.
-5174563,Kyshawn George,WSH,Day-To-Day,George (groin) has been ruled out for Saturday's game against Portland.
-6583,Anthony Davis,WSH,Day-To-Day,Davis (back) has been ruled out for Saturday's game against the Trail Blazers.
-4997537,Tristan Vukcevic,WSH,Out,Vukcevic (hip) has been ruled out for Thursday's game at Miami.
+4997537,Tristan Vukcevic,WSH,Out,Vukcevic (hip) has been ruled out for Sunday's game at Cleveland.
+5144126,Will Riley,WSH,Day-To-Day,Riley (migraine) is listed as questionable for Sunday's game at Cleveland.
+5174563,Kyshawn George,WSH,Out,George (groin) has been ruled out for Sunday's game at Cleveland.
 4432907,Justin Champagnie,WSH,Out,"Champagnie (foot) is expected to miss several months, per Josh Robbins of The Athletic."
 4606840,Jamir Watkins,WSH,Out,The Wizards announced Thursday that Watkins has undergone surgery for a torn ACL.
