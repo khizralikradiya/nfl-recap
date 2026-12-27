@@ -74,3 +74,8 @@ JAX@DAL,player_rush_yds
 JAX@DAL,player_reception_yds
 JAX@DAL,player_receptions
 JAX@DAL,player_pass_tds
+NYG@DET,player_pass_yds
+NYG@DET,player_rush_yds
+NYG@DET,player_reception_yds
+NYG@DET,player_receptions
+NYG@DET,player_pass_tds
