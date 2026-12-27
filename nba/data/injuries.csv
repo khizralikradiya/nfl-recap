@@ -42,9 +42,10 @@ player_id,player,team,status,detail
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports."
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star."
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports."
-3913176,Brandon Ingram,LAC,Out,"Ingram posted 19 points (5-12 FG, 2-3 3Pt, 7-8 FT) and one rebound in 29 minutes during Saturday's 122-100 loss to Memphis."
-4396907,Darius Garland,LAC,Out,Garland (ankle) is listed as out for Saturday's game versus Memphis.
-4432170,Isaiah Jackson,LAC,Out,Jackson (illness) has been ruled out for Saturday's game against the Grizzlies.
+5075626,Baba Miller,LAC,Day-To-Day,"Miller (foot) is listed as questionable for Sunday's game against Philadelphia, NBA writer Justin Russo reports."
+4432170,Isaiah Jackson,LAC,Out,Jackson (illness) has been ruled out for Sunday's game against Philadelphia.
+3913176,Brandon Ingram,LAC,Out,Ingram (heel injury management) has been ruled out for Sunday's game against the 76ers.
+4396907,Darius Garland,LAC,Out,Garland (ankle) has been ruled out for Sunday's game against Philadelphia.
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports."
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic."
 5113969,Cameron Carr,LAL,Day-To-Day,Carr (hip) is listed as questionable for Sunday's game against the Grizzlies.
@@ -69,7 +70,6 @@ player_id,player,team,status,detail
 5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Sunday's game against the Warriors.
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports."
 5289900,Mohamed Diawara,NY,Out,Diawara (calf) has been ruled out for Sunday's game against the Nets.
-3914044,Landry Shamet,NY,Out,Shamet (calf) is listed as questionable for Sunday's game against the Nets.
 4431823,Miles McBride,NY,Out,McBride (groin) has been ruled out for Sunday's game against Brooklyn.
 4222252,Isaiah Hartenstein,OKC,Out,Hartenstein (back) has been ruled out for Sunday's game against the Rockets.
 4432823,Jaylin Williams,OKC,Out,Williams (illness) won't play in Sunday's game against the Rockets.
@@ -108,9 +108,9 @@ player_id,player,team,status,detail
 5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports."
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports."
 4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports."
+4431893,Jamison Battle,TOR,Day-To-Day,"Battle (ankle) is listed as questionable for Monday's game against the Pelicans, Vivek Jacob of the Raptors' official site reports."
+4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports."
 4433134,Scottie Barnes,TOR,Out,"Barnes (knee) has been ruled out for Monday's game against the Pelicans, Vivek Jacob of the Raptors' official site reports."
-4431893,Jamison Battle,TOR,Day-To-Day,"Battle (ankle) has been ruled out for Saturday's game against Orlando, Vivek Jacob of the Raptors' official site reports."
-4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Tuesday's game at Washington, Blake Murphy of Sportsnet.ca reports."
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports."
 3102530,Jusuf Nurkic,UTAH,Out,Nurkic (foot) has been ruled out for Sunday's game against the Kings.
 4432811,Josh Green,UTAH,Out,Green (ankle) was cleared to return to practice Saturday.
