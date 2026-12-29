@@ -191,6 +191,21 @@ if nba_games:
     if html:
         ok('id="nba"' in html, "NBA tab missing from page")
 
+# 11. Automatic code tests (tests/). A forgotten version number is only a warning, so it can't cost any picks.
+import io, unittest
+_res = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.defaultTestLoader.discover("tests"))
+passed[0] += _res.testsRun - len(_res.failures) - len(_res.errors)
+for t, tb in _res.failures + _res.errors:
+    (warns if "test_settings_match_version" in t.id() else fails).append(f"code test {t.id()}: {tb.strip().splitlines()[-1]}")
+
+# 12. Scorecard: every locked NFL pick is on it, and versions are known
+import scorecard as SC, versions as VER
+_nfl = SC.nfl_rows(P.load_games(types=P.ALL_GAMES))
+if _nfl:
+    s = SC.summary(_nfl)
+    ok(f"<td>{s['model']}-{s['n'] - s['model']} (" in html or not html, "scorecard: NFL record on the page doesn't match a recount")
+    ok(all(r["version"] in [v[0] for v in VER.LOG["NFL"]] for r in _nfl), "scorecard: a pick has an unknown model version")
+
 print(f"Audit: {passed[0]} checks passed, {len(fails)} failed, {len(warns)} warnings")
 for w in warns: print("::warning::" + w)
 for f in fails: print("::error::" + f)

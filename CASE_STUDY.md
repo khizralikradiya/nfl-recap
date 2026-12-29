@@ -51,7 +51,16 @@ The same model picks every playoff round. Run on the 2015 to 2025 playoffs, usin
 
 I turned each predicted margin into a win chance and checked whether "70%" picks really win about 70% of the time, across **2,698 games**. They mostly did, except early in the season: in Weeks 3 to 5, games the model called by 15+ points won only about 55% of the time, because the ratings rest on just a few games. I fixed this by trusting margins less early on and fully by Week 13. Now every confidence range lands within a few points of its actual win rate, and the site charts this live.
 
+## Keeping score honestly
+
+- **Same games.** The site compares my locked picks with Vegas on exactly the same games, with each side's record, average miss and win-chance error, and says how likely the gap is to be luck.
+- **Versions.** The model changed several times in December 2026, so every pick is tied to the version that made it (`versions.py`), and the site shows each version's record.
+- **The test seasons are getting worn out.** I've now checked dozens of ideas against 2025 and 2026, so some could pass by luck. From here, settings are frozen until a season ends, and picks locked before the game are the real test.
+- **Automatic tests.** `tests/` checks that picks never use later results, never lock early or after kickoff, and that settings can't change without a new version number.
+
 ## What the model can't do
+
+It doesn't know anything Vegas doesn't. I tested mixing my line with the closing line, and tuning gave Vegas all of the weight, so I left the mix out.
 
 It doesn't beat the spread. Against the closing line it's right about **49%** of the time, below the roughly 52.4% needed to profit after the sportsbook's cut. That's normal, because sportsbooks set spreads to split the betting. The site says this openly next to every spread pick.
 

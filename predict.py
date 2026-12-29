@@ -8,6 +8,7 @@ numbers are honest (no peeking at results).
 """
 import nfl_injuries as NI
 import nfl_elo
+import versions as VER
 import csv, os, datetime
 from zoneinfo import ZoneInfo
 
@@ -209,10 +210,13 @@ def kickoff(g):
 def lock_path(week):
     return os.path.join(PICKS_DIR, f"week-{week:02d}.csv")
 
-def load_locks(week):
+def load_locks(week, full=False):
+    """{(away, home): (margin, locked at)}, or the whole saved row with full=True."""
     path = lock_path(week)
     if not os.path.exists(path):
         return {}
+    if full:
+        return {(r["away"], r["home"]): r for r in csv.DictReader(open(path))}
     return {(r["away"], r["home"]): (float(r["model_margin"]), r["locked_at"])
             for r in csv.DictReader(open(path))}
 
@@ -242,9 +246,10 @@ def lock_picks(games):
         with open(path, "a", newline="") as f:
             w = csv.writer(f)
             if first:
-                w.writerow(["week", "away", "home", "model_margin", "locked_at"])
+                w.writerow(["week", "away", "home", "model_margin", "locked_at", "version"])
             for p in new:
-                w.writerow([week, p["away"], p["home"], round(p["model"], 2), now.strftime("%Y-%m-%d %H:%M ET")])
+                w.writerow([week, p["away"], p["home"], round(p["model"], 2), now.strftime("%Y-%m-%d %H:%M ET"),
+                            VER.current("NFL")])
     return week
 
 def predictions(games, week):
@@ -309,6 +314,8 @@ def accuracy_table(games, start_week=3):
     pct = lambda r: round(100 * r[0] / (r[0] + r[1]), 1) if r[0] + r[1] else "—"
     rows = [["Model, locked before kickoff", f"{rec['lk'][0]}-{rec['lk'][1]}", pct(rec["lk"])],
             ["Model, backtested", f"{rec['bt'][0]}-{rec['bt'][1]}", pct(rec["bt"])],
+            ["Model, all of the above", f"{rec['bt'][0] + rec['lk'][0]}-{rec['bt'][1] + rec['lk'][1]}",
+             pct([rec["bt"][i] + rec["lk"][i] for i in (0, 1)])],
             ["Vegas favorites", f"{rec['vegas'][0]}-{rec['vegas'][1]}", pct(rec["vegas"])],
             ["Model against the spread", "-".join(map(str, rec["ats"])), pct(rec["ats"])]]
     return ["Picking Winners", "Record", "%"], rows

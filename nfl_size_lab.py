@@ -39,7 +39,7 @@ def build():
                     continue
                 h, a = g["home"], g["away"]
                 diff = lambda m, i: m.get((wk, a), (0, 0))[i] - m.get((wk, h), (0, 0))[i]
-                rows.append(dict(season=s, week=wk, actual=g["hs"] - g["as"],
+                rows.append(dict(season=s, week=wk, home=h, actual=g["hs"] - g["as"],
                                  srs=r.get(h, 0) - r.get(a, 0) + (0 if g["neutral"] else hfa), elo=em[(wk, h)],
                                  qb=int(P.backup_qb(games, g, "away", {})) - int(P.backup_qb(games, g, "home", {})),
                                  off=diff(od, 0), deff=diff(od, 1), qoff=diff(q, 0), qdef=diff(q, 1)))

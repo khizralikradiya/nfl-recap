@@ -76,6 +76,8 @@ def about_html(n_checks=None):
         "the update stops.",
         "<b>AI recap fact-check:</b> every number, player and \"biggest\" claim in a recap is matched to the data. "
         "The AI gets two tries to fix any mistake. If it still fails, the recap isn't published.",
+        "<b>Model versions:</b> every pick is tied to the model version that made it, and the Model tabs show each version's record.",
+        "<b>Code tests:</b> automatic tests check that picks never use later results and never lock after a game starts.",
         "<b>Line check:</b> sportsbook lines are compared with nflverse, and any disagreement is logged.",
     ])
     nba = (sec("NBA: how it works", [

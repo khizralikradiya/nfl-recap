@@ -8,6 +8,7 @@ import props_view as PV
 import views as V
 import about as AB
 import calibration as CAL
+import scorecard as SC
 import awards as AW
 SHOTS = PV.headshots()
 
@@ -152,7 +153,8 @@ sections += f'<section id="season" class="pane">{body}</section>'
 
 # Model page: record, next picks, playoff odds, betting, props
 next_wk = min((g["week"] for g in GAMES if g["hs"] is None), default=None)
-body = render("Model vs Vegas", *P.accuracy_table(GAMES),
+body = SC.card(SC.nfl_rows(GAMES), V, "nflsc", "Vegas has an edge here: its line is the closing one, saved after my pick.")
+body += render("Every week since Week 3", *P.accuracy_table(GAMES),
               note="Locked picks are saved before kickoff and never changed. Backtested picks re-run past weeks using only earlier games.")
 body += CAL.card_html()
 if next_wk and next_wk > latest:

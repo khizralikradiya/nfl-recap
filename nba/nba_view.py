@@ -11,13 +11,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import nba_model as M
 import nba_playoffs as PO
+sys.path.insert(0, os.path.dirname(HERE))
+import scorecard as SC
+import versions as VER
 import nba_players as PL
 import markdown
 
 PICKS = os.path.join(HERE, "picks.csv")
 INJURIES = os.path.join(HERE, "data", "injuries.csv")
 LOCK_BEFORE = timedelta(minutes=75)   # lock each pick in the last run before tip-off
-PICK_FIELDS = ["id", "date", "home", "away", "pick", "prob", "model_line", "vegas_line", "locked_at"]
+PICK_FIELDS = ["id", "date", "home", "away", "pick", "prob", "model_line", "vegas_line", "locked_at", "version"]
 ET = ZoneInfo("America/New_York")
 NAMES = {"ATL": "Hawks", "BOS": "Celtics", "BKN": "Nets", "CHA": "Hornets", "CHI": "Bulls",
          "CLE": "Cavaliers", "DET": "Pistons", "IND": "Pacers", "MIA": "Heat", "MIL": "Bucks",
@@ -91,7 +94,7 @@ def lock_picks(games):
                           "prob": round(max(g["home_prob"], 1 - g["home_prob"]), 3),
                           "model_line": round(-g["pred_margin"], 1),
                           "vegas_line": "" if M.home_line(g) is None else M.home_line(g),
-                          "locked_at": stamp}
+                          "locked_at": stamp, "version": VER.current("NBA")}
         new += 1
     # ESPN sometimes posts a line late. The pick never looks at the line, so a
     # missing one can be filled in by any later run that's still before tip-off.
@@ -102,6 +105,8 @@ def lock_picks(games):
             line = M.home_line(g)
             if line is not None:
                 p["vegas_line"] = line
+    for p in picks.values():                 # picks from before versions were saved
+        p["version"] = VER.of("NBA", p)
     with open(PICKS, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=PICK_FIELDS)
         w.writeheader()
@@ -125,7 +130,7 @@ def graded(games, picks):
             res = margin + line                       # >0: home covered
             side = float(p["model_line"]) < line      # model thinks home is better than Vegas does
             ats = "push" if res == 0 else ("W" if (res > 0) == side else "L")
-        rows.append({**p, "winner": winner, "right": winner == p["pick"], "ats": ats,
+        rows.append({**p, "margin": margin, "winner": winner, "right": winner == p["pick"], "ats": ats,
                      "score": f"{g['away']} {g['away_score']} - {g['home']} {g['home_score']}"})
     return sorted(rows, key=lambda r: r["date"])
 
@@ -296,4 +301,6 @@ def nba_html(V):
                    f"{min(test) - 1}-{str(min(test))[2:]} to {max(test) - 1}-{str(max(test))[2:]}: "
                    f"<b>{r['acc']:.1%} of winners picked</b>. Picks it called 70-80% likely should win about 75% of the time; "
                    "this table shows they do. Full method on the How it works tab.") + mdl
+    if gr:
+        mdl = SC.card(SC.nba_rows(gr), V, "nbasc", "Vegas is ESPN's line around the time my pick locked.") + mdl
     return {"tonight": body, "standings": stand, "model": mdl}
