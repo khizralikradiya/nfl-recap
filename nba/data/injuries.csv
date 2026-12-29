@@ -8,7 +8,6 @@ player_id,player,team,status,detail,espn_status
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",Out
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",Out
 4395651,Coby White,CHA,Out,"White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",Out
-4433249,Moussa Diabate,CHA,Probable,Diabate (concussion-like symptoms) is listed as probable for Tuesday's game against Orlando.,Out
 4396971,Naz Reid,CHA,Probable,Reid (right patellar tendinopathy) is probable for Tuesday's game against Orlando.,Day-To-Day
 4397189,Jalen Smith,CHI,Out,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",Out
 4683747,Jaylon Tyson,CLE,Out,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.,Out
@@ -37,9 +36,7 @@ player_id,player,team,status,detail,espn_status
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",Out
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",Out
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",Out
-5075626,Baba Miller,LAC,Probable,Miller (foot) has been upgraded to probable for Tuesday's game at Indiana.,Day-To-Day
-4432170,Isaiah Jackson,LAC,Probable,"Jackson (illness) has been upgraded to probable for Tuesday's game against Indiana, per the Clippers' official injury report.",Out
-4396907,Darius Garland,LAC,Doubtful,"Garland (ankle) has been downgraded to doubtful for Tuesday's game against Indiana, per the Clippers' official injury report.",Day-To-Day
+4396907,Darius Garland,LAC,Out,Garland (ankle) has been ruled out for Tuesday's game at Indiana.,Out
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",Out
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",Out
 3945274,Luka Doncic,LAL,Questionable,Doncic (quadriceps) is listed as questionable for Tuesday's game against the Rockets.,Day-To-Day
@@ -62,9 +59,10 @@ player_id,player,team,status,detail,espn_status
 4592492,Bones Hyland,MIN,Out,Hyland (right ankle sprain) is out for Monday's game against the Nuggets.,Out
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",Out
 4397136,Saddiq Bey,NO,Day-To-Day,Bey (illness) is questionable for Wednesday's game against the Pistons.,Day-To-Day
+3914044,Landry Shamet,NY,Day-To-Day,Shamet (calf) is listed as probable for Wednesday's game against the Jazz.,Day-To-Day
+4431823,Miles McBride,NY,Out,McBride (groin) is out for Wednesday's game against the Jazz.,Out
 4838721,Tyler Nickel,NY,Day-To-Day,"Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",Day-To-Day
 5289900,Mohamed Diawara,NY,Out,Diawara (calf) has been ruled out for Sunday's game against the Nets.,Out
-4431823,Miles McBride,NY,Out,McBride (groin) has been ruled out for Sunday's game against Brooklyn.,Out
 4432823,Jaylin Williams,OKC,Out,Williams (illness) is out for Tuesday's game against the Bucks.,Out
 4900671,Ajay Mitchell,OKC,Out,"The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports.",Out
 4593803,Jalen Williams,OKC,Out,"Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",Out
