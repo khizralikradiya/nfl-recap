@@ -69,8 +69,7 @@ jobs:
             echo "Nothing changed"
           else
             git commit -m "NBA pre-game update $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase
-            git push
+            bash save.sh
           fi
 
       - name: Republish the site
