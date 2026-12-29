@@ -85,6 +85,7 @@ The NBA is a different problem. Teams play almost every night, a single star can
 | Add each player's plus-minus to his value | Tuning chose zero weight: no gain | No |
 | Team rating built only from players' box-score values | 61% of winners alone; made the blend worse (box scores barely see defense) | No |
 | Smaller home-court edge (1.0 to 1.8 points, or one that follows the league average) | Win chances about the same, fewer winners on unseen seasons (67.7% → 67.5% at best) | No |
+| Add points when a player returns from missed games | Fewer winners on training and unseen seasons (unseen games with a return: 68.2% → 67.7%). Half credit for the biggest stars looked better, but on only 86 unseen games | No |
 | Playoff mode (bigger rating gaps, bigger star impact) | Better on training playoffs, worse on the 169 unseen playoff games | No |
 
 **3. Picks that wait for injury news.** A job runs every 30 minutes on game days, pulls ESPN's injury report, and locks each pick 45 to 75 minutes before tip-off.
