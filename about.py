@@ -4,7 +4,7 @@ def about_html(n_checks=None):
     steps = [
         ("Pull the data", "Every night, NFL scores and player stats come from nflverse, a free public NFL dataset. NBA data comes from ESPN, and on game days the injury report is pulled every 30 minutes."),
         ("Clean and query it", "20+ SQL queries (DuckDB) build the standings, leaders, upsets and player tables."),
-        ("Pick every game", "A rating model predicts each game's margin, adjusting for backup QBs. Picks are saved before kickoff and never edited."),
+        ("Pick every game", "A rating model predicts each game's margin, adjusting for backup QBs. Picks are saved about 75 minutes before kickoff and never edited."),
         ("Capture the Vegas line", "DraftKings' line is saved 10 to 25 minutes before kickoff and frozen once the game starts."),
         ("Grade and write it up", "Results are graded against the closing line, and AI writes the weekly recap from the data."),
         ("Check everything", "A nightly audit recomputes the numbers from the raw data. If anything is off, the site doesn't update."),
@@ -31,19 +31,22 @@ def about_html(n_checks=None):
         "1.5 points on offense or 1 on defense, scaled by his usual share of snaps. Tested on unseen seasons: same "
         "winners, more accurate win chances.",
         "<b>Quarterbacks:</b> a team starting a backup QB loses 4 points. For upcoming games, that comes from nflverse's "
-        "expected starter and the injury report (usual starter listed Out or Doubtful).",
+        "expected starter and the injury report (usual starter listed Out or Doubtful), checked again about 75 minutes "
+        "before kickoff.",
         "<b>Predicted margin:</b> home rating minus away rating, plus home field and the QB and injury adjustments, "
         "then blended 50/50 with an Elo rating (a second rating that moves after every game, more for bigger wins). "
         "Over 12 seasons the blend picked 14 more winners and missed by less in every season.",
         "<b>No peeking:</b> a pick for Week N only uses games from before Week N. The model starts in Week 3, once there's enough data.",
-        "<b>Locked vs. backtested:</b> each pick is saved the day of the game, after the week's injury reports, and "
-        "never edited. Live picks started in Week 13. Earlier weeks are backtested by re-running the same model with "
+        "<b>Locked vs. backtested:</b> each pick is saved about 75 minutes before kickoff (the day of the game "
+        "through Week 16) and never edited. Live picks started in Week 13. Earlier weeks are backtested by re-running the same model with "
         "only the games before each week. They're shown separately.",
         "<b>Tested on 12 seasons:</b> every setting was chosen on 2015 to 2024, then checked on 2025 and 2026 games "
         "it never saw. On those, the model picked 65.2% of winners, about the same as the Vegas favorites (65.4%). "
         "Ideas that didn't beat that on unseen games (recent-game weighting, rest days, success rate, wind and cold) "
         "were left out. Starting each season from the sportsbooks' preseason win totals helped in 9 of 12 seasons "
         "but cost picks in 2025 and 2026, so it starts with the 2027 season.",
+        "<b>Playoffs:</b> the same model picks every round. Run on the 2015 to 2025 playoffs it went 87-46 (65%); "
+        "Vegas favorites went 84-49 (63%). Most of those seasons were also used to tune it.",
         "<b>Win chances:</b> each pick's predicted margin is turned into a win chance. Early in the season the "
         "margin is trusted less, since the ratings rest on only a few games. The settings were fit on 2015 to 2024, "
         "and the Model tab charts how often picks at each confidence level actually won.",
@@ -57,7 +60,7 @@ def about_html(n_checks=None):
         "that side. Games where they agree aren't counted.",
         "<b>Vegas favorites:</b> how often the favorite won, over the same weeks the model picks (Week 3 on).",
         "<b>Close:</b> decided by 3 points or fewer. <b>Blowout:</b> 21 or more.",
-        "<b>Playoff odds:</b> 10,000 simulations of the remaining games using the model's ratings. Ties are broken by "
+        "<b>Playoff odds:</b> 10,000 simulations of the remaining games using the same blended ratings as the picks. Ties are broken by "
         "point differential, not the full NFL tiebreaker rules, so treat these as close estimates.",
         "<b>Super Bowl odds:</b> in each of those simulations, the playoff bracket is played out game by game. "
         "The projected Super Bowl is the team most likely to win each conference.",
@@ -91,7 +94,8 @@ def about_html(n_checks=None):
         "assists, steals, blocks and turnovers, minus what a bench replacement would produce in those minutes). "
         "Before each game, the team's expected value tonight is compared with its average over its last 10 games, so "
         "only new absences move the line; a player who's been out for a month is already in the rating. Out counts "
-        "as not playing, Doubtful as a 25% chance to play, Questionable 50%, Day-To-Day 60%.",
+        "as not playing, Doubtful as a 25% chance to play, Questionable 50%, Day-To-Day 60%, Probable 90%. If ESPN's note about tonight's game disagrees with its label, "
+        "the note is used.",
         "<b>When picks lock:</b> every 30 minutes on game days the injury report is pulled again, and each game's "
         "pick locks 45 to 75 minutes before tip-off. Picks are never edited, and a game that tips off before its "
         "pick locks isn't counted.",

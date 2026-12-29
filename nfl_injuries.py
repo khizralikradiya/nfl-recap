@@ -40,15 +40,13 @@ def missing(inj_path="injuries.csv", snaps_path=None):
         return {}
     share = defaultdict(list)
     for r in csv.DictReader(open(snaps_path)):
-        if r.get("game_type") != "REG":
-            continue
         o, d = float(r["offense_pct"] or 0), float(r["defense_pct"] or 0)
         if max(o, d) > 0:
             share[(r["team"], norm(r["player"]))].append((int(float(r["week"])), max(o, d)))
     for r in csv.DictReader(open(inj_path)):
         st = STATUS.get(r.get("report_status", ""))
         pos = r.get("position", "")
-        if not st or r.get("game_type", "REG") != "REG" or pos == "QB" or pos not in OFF | DEF:
+        if not st or pos == "QB" or pos not in OFF | DEF:
             continue
         wk = int(float(r["week"]))
         hist = [p for w, p in share.get((r["team"], norm(r["full_name"])), []) if w < wk]

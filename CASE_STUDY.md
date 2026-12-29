@@ -13,7 +13,7 @@ I wanted a weekly NFL site that does three things well: recaps each week with re
 2. **Query it.** 20+ SQL queries in DuckDB build standings, leaders, upsets and player tables.
 3. **Rate teams and pick games.** Each team gets a rating built half from point margins and half from EPA (how well it played, snap by snap), adjusted for schedule and home field. A team starting a backup QB loses points.
 4. **Capture the Vegas line.** DraftKings' line (FanDuel as backup) is saved 10 to 25 minutes before kickoff and frozen once the game starts.
-5. **Lock picks.** Picks are saved about a day before kickoff and never changed. Earlier weeks are backtested by re-running the model with only the games before each week, and the site shows them separately.
+5. **Lock picks.** Picks are saved about 75 minutes before kickoff, after a last check of quarterback news, and never changed. (Through Week 16 of 2026 they were saved about a day before.) Earlier weeks are backtested by re-running the model with only the games before each week, and the site shows them separately.
 6. **Write and check.** AI writes the weekly recap from the query results. A fact-checker matches every number and claim to the data and blocks anything it can't verify.
 7. **Audit everything.** About 2,250 automated checks rebuild records, standings, lines and lock times from the raw data. If one fails, the site doesn't update.
 
@@ -37,7 +37,15 @@ I tuned every setting on **2015 to 2024** and judged it only on **2025 and 2026*
 | Blending 50/50 with an Elo rating | 14 more winners over 12 seasons, smaller average miss in all 12 (test: 10.79 → 10.21 points), better win chances | Yes |
 | Opponent-adjusted rating for each QB | 2 more test-season winners but a worse average miss on training seasons | No |
 | Starting each season from preseason Vegas win totals | More winners in 9 of 12 seasons (+63 picks overall) and better win chances in 11 of 12, but fewer winners in 2025 and 2026 | From 2027 |
+| Bigger backup-QB and injury adjustments (the Elo blend had cut them in half) | More winners on training seasons (1,477 → 1,485 of 2,299), one fewer on unseen seasons, bigger average miss | No |
+| Counting "Questionable" players at part weight | No gain | No |
+| Waiting for the inactives list, non-QBs | 13 fewer winners over 12 seasons | No |
+| Waiting for the inactives list, QBs only | Rare (42 games in 12 seasons): 28 right instead of 26 | Yes |
 | Success rate instead of EPA | Fewer winners (62.2%) | No |
+
+## The playoffs
+
+The same model picks every playoff round. Run on the 2015 to 2025 playoffs, using only earlier games each time, it went **87-46 (65.4%)**; Vegas favorites went 84-49 (63.2%). Most of those seasons were also used to tune the settings, and 133 games is a small sample, so I read this as "keeps up with Vegas," not "beats it."
 
 ## Finding: the model was overconfident early in the season
 
@@ -76,6 +84,7 @@ The NBA is a different problem. Teams play almost every night, a single star can
 | Blend 25% with a second rating from opponent-adjusted point margins | Unseen seasons: 67.5% → 67.9% of winners, better win chances | Yes |
 | Add each player's plus-minus to his value | Tuning chose zero weight: no gain | No |
 | Team rating built only from players' box-score values | 61% of winners alone; made the blend worse (box scores barely see defense) | No |
+| Smaller home-court edge (1.0 to 1.8 points, or one that follows the league average) | Win chances about the same, fewer winners on unseen seasons (67.7% → 67.5% at best) | No |
 | Playoff mode (bigger rating gaps, bigger star impact) | Better on training playoffs, worse on the 169 unseen playoff games | No |
 
 **3. Picks that wait for injury news.** A job runs every 30 minutes on game days, pulls ESPN's injury report, and locks each pick 45 to 75 minutes before tip-off.
@@ -87,6 +96,10 @@ On the first run, a manual update locked a night's picks at 7:12 PM, after two g
 ### A bias I caught
 
 With no injury news, the live model first assumed every rotation player would play. Real teams rarely have everyone (rest days, minor knocks), so every team looked stronger than its recent baseline. Giving each player his recent play rate by default fixed it: with no news, the adjustment is exactly zero, and only the injury report moves the line.
+
+### A mismatch I caught
+
+ESPN's injury label can lag its own note. On one day, players marked "Out" had notes saying they were probable that night, and the model was counting them as fully out. Now, when the note is about today's game, the status comes from the note, and ESPN's original label is saved next to it.
 
 ### What the NBA side can't do yet
 

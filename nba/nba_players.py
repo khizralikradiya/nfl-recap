@@ -133,7 +133,7 @@ class Tracker:
 
 # How likely a player is to play, by ESPN injury status (anything unknown counts as playing)
 PLAY_CHANCE = {"out": 0.0, "suspension": 0.0, "doubtful": 0.25, "questionable": 0.5,
-               "day-to-day": 0.6, "probable": 0.9}
+               "day-to-day": 0.6, "probable": 0.9, "available": 1.0}
 
 
 def shortfalls_all(games, box=None, injuries=None, repl=REPL, star=None):

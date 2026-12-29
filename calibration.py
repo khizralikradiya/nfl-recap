@@ -22,8 +22,8 @@ def win_prob(margin, week, sigma=SIGMA, ramp=RAMP):
     m = abs(margin) * min(n, ramp) / ramp
     return 0.5 * (1 + math.erf(m / (sigma * math.sqrt(2))))
 
-def season_rows(season, games_path, epa_path, inj_path, start_week=3):
-    games = P.load_games(games_path, epa_path)
+def season_rows(season, games_path, epa_path, inj_path, start_week=3, types=P.REG_ONLY):
+    games = P.load_games(games_path, epa_path, types)
     old = P.load_injuries
     P.load_injuries = lambda path="injuries.csv": old(inj_path)
     try:
@@ -81,7 +81,7 @@ def brier(rows):
     return sum((win_prob(r["margin"], r["week"]) - r["right"]) ** 2 for r in rows) / len(rows)
 
 def current_rows():
-    return season_rows(2026, "games.csv", "team_epa.csv", "injuries.csv")
+    return season_rows(2026, "games.csv", "team_epa.csv", "injuries.csv", types=P.ALL_GAMES)
 
 if __name__ == "__main__":
     import sys

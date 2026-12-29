@@ -123,7 +123,7 @@ def disagreements_html(games, week, logo, top=5):
                  f'<td>{logo(side)}{side}</td></tr>')
     rec = f"{w}-{l}" + (f"-{pu}" if pu else "")
     pct = f" ({100 * w / (w + l):.0f}%)" if w + l else ""
-    return (f'<div class="card"><h2 class="sec">Week {week}: where the model disagrees with Vegas</h2>'
+    return (f'<div class="card"><h2 class="sec">{P.week_name(games, week)}: where the model disagrees with Vegas</h2>'
             f'<p class="sub">The games where my model\'s line is furthest from the Vegas line, and the side it likes '
             f'against the spread. This season, when the gap was 3+ points, that side went <b>{rec}{pct}</b> against the '
             f'spread. About 52.4% is needed to break even after the sportsbook\'s cut, so treat these as a second '

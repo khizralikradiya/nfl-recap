@@ -43,7 +43,7 @@ def write(path, rows, fields):
         w.writerows(rows)
 
 def schedule(path="games.csv"):
-    return [r for r in csv.DictReader(open(path)) if r["game_type"] == "REG"]
+    return [r for r in csv.DictReader(open(path)) if r["game_type"] in P.ALL_GAMES]
 
 def kick(r):
     return P.kickoff({"gameday": r["gameday"], "gametime": r["gametime"]})
@@ -177,12 +177,15 @@ def apply(path="games.csv"):
     print(f"line_fix: {used['sportsbook']} sportsbook lines, {used['manual']} manual corrections applied")
 
 if __name__ == "__main__":
-    # `python line_fix.py pregame` -> pull only if a kickoff is near; prints pulled=true/false
+    # `python line_fix.py pregame` -> pull only if a kickoff is near; pulled=true rebuilds the page
     if len(sys.argv) > 1 and sys.argv[1] == "pregame":
         n = pull() if due() else 0
         if n:
             apply()
+        # Also rebuild the page when NFL picks are due to lock (75 minutes before kickoff)
+        import nfl_pregame
+        picks = len(nfl_pregame.waiting(P.load_games(types=P.ALL_GAMES)))
         out = os.environ.get("GITHUB_OUTPUT")
         if out:
-            open(out, "a").write(f"pulled={'true' if n else 'false'}\n")
-        print("pulled" if n else "no kickoff in the next 25 minutes, nothing to do")
+            open(out, "a").write(f"pulled={'true' if n or picks else 'false'}\n")
+        print(f"{n} lines pulled, {picks} pick(s) ready to lock")

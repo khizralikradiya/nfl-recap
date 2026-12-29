@@ -33,15 +33,27 @@ def load_epa(path="team_epa.csv"):
     return {(int(r["week"]), r["team"]): float(r["epa"])
             for r in csv.DictReader(open(path)) if r["side"] == "off"}
 
-def load_games(path="games.csv", epa_path="team_epa.csv"):
+REG_ONLY = ("REG",)
+ALL_GAMES = ("REG", "WC", "DIV", "CON", "SB")
+ROUNDS = {"WC": "Wild Card", "DIV": "Divisional Round", "CON": "Conference Championships", "SB": "Super Bowl"}
+
+def week_name(games, week):
+    """'Week 12', or the round's name in the playoffs."""
+    for g in games:
+        if g["week"] == week:
+            return ROUNDS.get(g["type"], f"Week {week}")
+    return f"Week {week}"
+
+def load_games(path="games.csv", epa_path="team_epa.csv", types=REG_ONLY):
+    """types: REG_ONLY, or ALL_GAMES to include the playoffs (weeks 19-22)."""
     rows = []
     src = line_sources()
     epa = load_epa(epa_path)
     for r in csv.DictReader(open(path)):
-        if r["game_type"] != "REG":
+        if r["game_type"] not in types:
             continue
         num = lambda x: None if x in ("", "NA") else float(x)
-        rows.append({"week": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
+        rows.append({"type": r["game_type"], "week": int(r["week"]), "home": r["home_team"], "away": r["away_team"],
                      "hs": num(r["home_score"]), "as": num(r["away_score"]),
                      "spread": num(r["spread_line"]), "total": num(r["total_line"]), "neutral": r["location"] == "Neutral",
                      "gameday": r["gameday"], "gametime": r["gametime"],
@@ -115,6 +127,7 @@ def ratings(games, before_week):
     r = {t: (1 - W_EPA) * rp.get(t, 0) + W_EPA * EPA_SCALE * re_.get(t, 0) for t in teams}
     return r, (1 - W_EPA) * hp + W_EPA * EPA_SCALE * he
 
+QB_STATUS = "qb_status.csv"   # latest QB statuses, saved by nfl_pregame.py
 INJ_PATH = ["injuries.csv"]   # the injury file in use (calibration and the labs point it at past seasons)
 
 def load_injuries(path="injuries.csv"):
@@ -128,6 +141,10 @@ def load_injuries(path="injuries.csv"):
             out[(int(r["week"]), r["gsis_id"])] = r.get("report_status") or ""
         except (KeyError, ValueError):
             continue
+    if path == "injuries.csv" and os.path.exists(QB_STATUS):    # live only: QB news from just before kickoff
+        for r in csv.DictReader(open(QB_STATUS)):
+            if r["status"].lower() in ("out", "doubtful", "injured reserve"):
+                out[(int(r["week"]), r["gsis_id"])] = "Out"
     return out
 
 def usual_qb(games, team, before_week):
@@ -199,20 +216,23 @@ def load_locks(week):
     return {(r["away"], r["home"]): (float(r["model_margin"]), r["locked_at"])
             for r in csv.DictReader(open(path))}
 
-LOCK_WINDOW = datetime.timedelta(hours=26)
+LOCK_WINDOW = datetime.timedelta(minutes=75)   # inactives come out 90 minutes before kickoff
+
+def pending_week(games):
+    """The earliest week with unplayed games, or None."""
+    return min((g["week"] for g in games if g["hs"] is None), default=None)
 
 def lock_picks(games):
-    """Save the model's picks for games kicking off within the next day.
+    """Save the model's picks for games kicking off within the next 75 minutes.
     Only the earliest week with unplayed games is locked, because the ratings for a
     week depend on every result before it. Saved picks are never recalculated."""
-    pending = [g for g in games if g["hs"] is None]
-    if not pending:
+    week = pending_week(games)
+    if week is None:
         return None
-    week = min(g["week"] for g in pending)
     locks = load_locks(week)
     now = datetime.datetime.now(ET)
-    # Lock each game about a day before kickoff (the nightly run on game day),
-    # so the week's injury reports are in. Always before kickoff.
+    # The pregame job (nfl_pregame.py) rebuilds the page inside this window, right
+    # after a last QB check. Always before kickoff.
     new = [p for p in predict(games, week)
            if p["hs"] is None and (p["away"], p["home"]) not in locks
            and kickoff(p) is not None and now < kickoff(p) <= now + LOCK_WINDOW]
@@ -294,7 +314,7 @@ def accuracy_table(games, start_week=3):
     return ["Picking Winners", "Record", "%"], rows
 
 if __name__ == "__main__":
-    g = load_games()
+    g = load_games(types=ALL_GAMES)
     print("locked week", lock_picks(g))
     print(accuracy_table(g))
     c, rows = picks_table(g, 13)

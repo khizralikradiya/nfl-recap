@@ -1,5 +1,6 @@
 import duckdb, markdown, re, os, sys, datetime, html, json
 import predict as P
+import nfl_pregame as NP
 import playoffs as PO
 import props as PR
 import odds as OD
@@ -19,10 +20,12 @@ SEASON = [("Power Rankings","power"),("Team Efficiency (EPA)","season_epa"),("St
 PLAYER_TABS = [("Passing","passers"),("Rushing","rushers"),("Receiving","receivers"),
                ("Target Share","usage_week"),("Fantasy","fantasy"),("Breakouts","breakouts")]
 TEAM_COLS = {"Team", "Winner", "Underdog Winner", "Matchup", "Covered", "Model Pick"}
-GAMES = P.load_games()
+GAMES = P.load_games(types=P.ALL_GAMES)
+REG_GAMES = [g for g in GAMES if g["type"] == "REG"]     # player props are regular season only
+NP.check(GAMES)                     # last QB news, if a pick is about to lock
 LOCKED_WEEK = P.lock_picks(GAMES)   # save next week's picks before kickoff
 PSTATS = PR.load_stats()
-PROP_WEEK = PR.lock_props(PSTATS, GAMES)   # save next week's player projections before kickoff
+PROP_WEEK = PR.lock_props(PSTATS, REG_GAMES)   # save next week's player projections before kickoff
 if PROP_WEEK and not os.environ.get("NBA_ONLY"):   # the NBA pre-game job never spends Odds API credits
     try:
         OD.fetch_lines(GAMES, PROP_WEEK)     # sportsbook prop lines (needs ODDS_API_KEY)
@@ -127,7 +130,7 @@ for wk in range(latest, 0, -1):
     sections += f'<section id="w{wk}" class="pane">{body}</section>'
     total, played = con.sql(f"SELECT COUNT(*), COUNT(home_score) FROM games WHERE week = {wk}").fetchall()[0]
     live = f' <span class="live">{played}/{total}</span>' if played < total else ""
-    chips += f'<button data-w="w{wk}" onclick="pickWeek(\'w{wk}\')">Week {wk}{live}</button>'
+    chips += f'<button data-w="w{wk}" onclick="pickWeek(\'w{wk}\')">{P.week_name(GAMES, wk)}{live}</button>'
 con = connect()
 def tabs_from(items):
     out = []
@@ -153,11 +156,11 @@ body = render("Model vs Vegas", *P.accuracy_table(GAMES),
               note="Locked picks are saved before kickoff and never changed. Backtested picks re-run past weeks using only earlier games.")
 body += CAL.card_html()
 if next_wk and next_wk > latest:
-    body += V.games_html(GAMES, next_wk, logo).replace('<h2 class="sec">Games', f'<h2 class="sec">Week {next_wk} picks', 1)
+    body += V.games_html(GAMES, next_wk, logo).replace('<h2 class="sec">Games', f'<h2 class="sec">{P.week_name(GAMES, next_wk)} picks', 1)
     body += V.disagreements_html(GAMES, next_wk, logo)
 odds = PO.simulate(GAMES)
 body += V.tabs_card("Playoff odds", [(c, *PO.conference_table(GAMES, c, odds)) for c in ("AFC", "NFC")],
-                    "odds", cell, note="10,000 simulations of the rest of the season using my rating model.")
+                    "odds", cell, note="10,000 simulations of the rest of the season using the same blended ratings as my picks.")
 afc, nfc = PO.projected_matchup(odds)
 body += V.tabs_card("Super Bowl odds", [(c, *PO.super_bowl_table(odds, c)) for c in ("AFC", "NFC")], "sb", cell,
                     note=f"Projected Super Bowl: {afc} vs. {nfc}. Same 10,000 simulations, with the playoff bracket "
@@ -171,7 +174,7 @@ prop_tabs = []
 line_weeks = [w for w in range(1, 23) if os.path.exists(OD.lines_path(w))]
 if line_weeks:
     prop_tabs.append(("Picks vs sportsbooks", *PR.prop_record(PSTATS, line_weeks)))
-prop_tabs.append(("Projection accuracy", *PR.backtest(PSTATS, GAMES)))
+prop_tabs.append(("Projection accuracy", *PR.backtest(PSTATS, REG_GAMES)))
 body += V.tabs_card("Player props", prop_tabs, "propsrec", cell,
                     note="How my player projections do against DraftKings and FanDuel lines, and against a plain season average.")
 if next_wk and next_wk > latest:

@@ -25,8 +25,7 @@ def walk(rows, elo):
     for r in rows:
         h, a = ALIAS.get(r["home_team"], r["home_team"]), ALIAS.get(r["away_team"], r["away_team"])
         diff = elo[h] - elo[a] + (0 if r["location"] == "Neutral" else HFA)
-        if r["game_type"] == "REG":
-            out[(int(r["week"]), r["home_team"])] = diff / PER_PT
+        out[(int(r["week"]), r["home_team"])] = diff / PER_PT
         if r["home_score"] in ("", "NA", None):
             continue
         m = float(r["home_score"]) - float(r["away_score"])
@@ -76,6 +75,12 @@ def margins(season, path="games.csv"):
     _write(f"history/nfl_elo_end-{season}.csv", elo)
     _cache[season] = out
     return out
+
+
+def current(season=2026):
+    """{team: Elo after the latest game}; {} if this season has no ratings."""
+    path = f"history/nfl_elo_end-{season}.csv"
+    return _read(path) if margins(season) and os.path.exists(path) else {}
 
 
 def build_start(first=2015, season=2026):

@@ -17,7 +17,7 @@ def ok(cond, msg, warn=False):
 def num(x):
     return None if x in ("", "NA", None) else float(x)
 
-games = [r for r in csv.DictReader(open("games.csv")) if r["game_type"] == "REG"]
+games = [r for r in csv.DictReader(open("games.csv")) if r["game_type"] in P.ALL_GAMES]
 played = [g for g in games if num(g["home_score"]) is not None]
 html = open("index.html").read() if os.path.exists("index.html") else ""
 
@@ -78,7 +78,7 @@ for g in played:
     s, m = num(g["spread_line"]), num(g["home_score"]) - num(g["away_score"])
     if s and m:
         fav[0 if (s > 0) == (m > 0) else 1] += 1
-model_rows = dict((r[0], r[1]) for r in P.accuracy_table(P.load_games())[1])
+model_rows = dict((r[0], r[1]) for r in P.accuracy_table(P.load_games(types=P.ALL_GAMES))[1])
 ok(model_rows.get("Vegas favorites") == f"{fav[0]}-{fav[1]}",
    f"Vegas favorites: model table says {model_rows.get('Vegas favorites')}, raw data says {fav[0]}-{fav[1]}")
 if html:
@@ -88,7 +88,7 @@ if html:
 
 # 5. standings on the page match the raw scores
 rec = {}
-for g in played:
+for g in [g for g in played if g["game_type"] == "REG"]:   # standings are regular season only
     hs, as_ = num(g["home_score"]), num(g["away_score"])
     for t, us, them in ((g["home_team"], hs, as_), (g["away_team"], as_, hs)):
         w, l, tie = rec.get(t, (0, 0, 0))
@@ -139,7 +139,7 @@ if cal_page:
 
 # 9. Super Bowl odds add up: one champion per conference, one Super Bowl winner per simulation
 import playoffs as PO
-sim = PO.simulate(P.load_games(), sims=2000)
+sim = PO.simulate(P.load_games(types=P.ALL_GAMES), sims=2000)
 for c in ("AFC", "NFC"):
     tot = sum(v["conf_win"] for v in sim.values() if v["conf"] == c)
     ok(abs(tot - 100) < 0.01, f"Super Bowl odds: {c} conference-win % adds to {tot:.2f}, not 100")
