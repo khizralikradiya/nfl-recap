@@ -9,7 +9,7 @@ player_id,player,team,status,detail,espn_status
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",Out
 4395651,Coby White,CHA,Out,"White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",Out
 4397189,Jalen Smith,CHI,Out,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",Out
-4683747,Jaylon Tyson,CLE,Out,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.,Out
+4683747,Jaylon Tyson,CLE,Out,Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers.,Out
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.,Out
 4683688,Dereck Lively II,DAL,Out,Lively (foot) was assigned to the G League's Texas Legends on Wednesday.,Out
 5041939,Cooper Flagg,DAL,Day-To-Day,"Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",Day-To-Day
@@ -22,7 +22,6 @@ player_id,player,team,status,detail,espn_status
 4698719,Trevon Brazile,DEN,Out,Brazile (thumb) has been ruled out for Monday's game against Minnesota.,Out
 4592427,Spencer Jones,DEN,Out,Jones (thumb) has been ruled out for Monday's game against the Timberwolves.,Out
 5037878,Ugonna Onyenso,DET,Day-To-Day,Onyenso agreed to a two-way contract with the Pistons on Thursday.,Day-To-Day
-4397882,Tolu Smith,DET,Questionable,Smith (knee) is questionable for Wednesday's game against the Pelicans.,Day-To-Day
 3908845,John Collins,DET,Out,"Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (ankle) will need more time before returning, Hunter Patterson of The Athletic reports.",Out
 2990962,Taurean Prince,DET,Out,Prince (knee) has been ruled out for Sunday's game against the Trail Blazers.,Out
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",Out
@@ -65,14 +64,14 @@ player_id,player,team,status,detail,espn_status
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",Out
 4278104,Michael Porter Jr.,NO,Out,Porter (illness) has been ruled out for Wednesday's game against the Pistons.,Out
 4397136,Saddiq Bey,NO,Out,Bey (illness) has been ruled out for Wednesday's game against Detroit.,Out
+5289900,Mohamed Diawara,NY,Out,Diawara (calf) has been ruled out for Wednesday's game against the Jazz.,Out
 4431823,Miles McBride,NY,Out,McBride (groin) is out for Wednesday's game against the Jazz.,Out
 4838721,Tyler Nickel,NY,Day-To-Day,"Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",Day-To-Day
-5289900,Mohamed Diawara,NY,Out,Diawara (calf) has been ruled out for Sunday's game against the Nets.,Out
+4433255,Chet Holmgren,OKC,Out,Holmgren (knee) is out for Thursday's game against the Heat.,Out
 4900671,Ajay Mitchell,OKC,Out,"The Thunder announced that Mitchell suffered a torn ACL and MCL in his left knee and will miss the remainder of the season, Shams Charania of ESPN reports.",Out
 4593803,Jalen Williams,OKC,Out,"Williams (ankle) has been ruled out for Monday's game against the Pacers, according to the NBA's official injury report.",Out
 5061603,Thomas Sorber,OKC,Out,"Sorber underwent an arthroscopic knee procedure Tuesday to address inflammation at the patellofemoral joint in his right knee, and he's expected to return to on-court activities in 6-8 weeks, Steve Mc",Out
 4683692,Cason Wallace,OKC,Out,"Wallace underwent surgery Friday to repair a torn labrum in his left shoulder and will be re-evaluated before the end of the regular season, Clemente Almanza of USA Today reports.",Out
-4433255,Chet Holmgren,OKC,Out,"Holmgren underwent a biological treatment Friday to address a small patellar tendon tear and will miss at least 8-10 weeks, Nick Crain of Slam reports.",Out
 4566434,Franz Wagner,ORL,Out,Wagner (ankle) is out for Thursday's game against the Pacers.,Out
 5214637,Noah Penda,ORL,Out,Orlando recalled Penda (hamstring) from the G League's Osceola Magic on Tuesday.,Out
 4065654,Jonathan Isaac,ORL,Out,Isaac (knee) is out for Tuesday's game against Charlotte.,Out
@@ -82,8 +81,8 @@ player_id,player,team,status,detail,espn_status
 3059318,Joel Embiid,PHI,Out,"Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports.",Out
 1966,LeBron James,PHI,Out,"James (back) is out for Wednesday's game against the Suns, Noah Levick of NBC Sports Philadelphia reports.",Out
 4871141,Ariel Hukporti,PHI,Out,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",Out
+5041953,Koa Peat,PHX,Out,Peat (ankle) remains on the inactive list for Wednesday's game against the 76ers.,Out
 3155526,Dillon Brooks,PHX,Out,Brooks (knee) is out for Wednesday's game against the 76ers.,Out
-5041953,Koa Peat,PHX,Out,"Peat (ankle) remains week-to-week in his recover from a left ankle boney edema, Hayden Cilley of ClutchPoints.com reports.",Out
 4701232,Mark Williams,PHX,Out,"Williams underwent surgery Thursday to repair a torn labrum in his left shoulder and will miss an extended period of time, Shams Charania of ESPN reports.",Out
 4706557,Chris Youngblood,POR,Day-To-Day,"Youngblood (heel) contributed zero points (0-2 FG, 0-2 3Pt) and two rebounds over eight minutes during Thursday's 118-109 victory over the Jazz.",Day-To-Day
 4578893,Vit Krejci,POR,Out,"Krejci underwent surgery on his fractured left ankle Wednesday and will be re-evaluated in eight weeks, Brett Siegel of ClutchPoints.com reports.",Out
@@ -92,10 +91,10 @@ player_id,player,team,status,detail,espn_status
 4395650,Leaky Black,SAC,Out,Black (ankle) won't play in Tuesday's game against the 76ers.,Out
 4594327,Keegan Murray,SAC,Out,"Murray will miss at least one more week as he continues to recover from a left ankle injury, Sean Cunningham of Fox 40 Sacramento reports.",Out
 3907387,Ben Simmons,SAC,Out,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",Out
+5101845,Jayden Quaintance,SA,Out,Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets.,Out
+4395723,Keldon Johnson,SA,Out,Johnson (hamstring) won't play Thursday against the Hornets.,Out
 5105337,Maliq Brown,SA,Day-To-Day,"Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",Day-To-Day
-5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",Out
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",Out
-4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports.",Out
 4395724,Immanuel Quickley,TOR,Out,"Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports.",Out
 4433134,Scottie Barnes,TOR,Out,"Barnes (right knee strain) has resumed on-court activities as part of his return-to-play progression and will be re-evaluated in one week, per Marc J. Spears of ESPN.com.",Out
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports.",Out
