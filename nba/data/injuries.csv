@@ -8,8 +8,6 @@ player_id,player,team,status,detail,espn_status
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",Out
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",Out
 4395651,Coby White,CHA,Out,"White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",Out
-4066650,Zach Collins,CHI,Probable,Collins (illness) is probable for Wednesday's game against the Celtics.,Day-To-Day
-4278067,Nic Claxton,CHI,Probable,Claxton (left midfoot sprain) is probable for Wednesday's game against the Celtics.,Day-To-Day
 4397189,Jalen Smith,CHI,Out,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",Out
 4683747,Jaylon Tyson,CLE,Out,Tyson is expected to miss at least the next 7-10 days while continuing treatment and rehabilitation of his right ankle.,Out
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.,Out
@@ -47,7 +45,7 @@ player_id,player,team,status,detail,espn_status
 4396907,Darius Garland,LAC,Out,Garland (ankle) is questionable for Thursday's game in Cleveland.,Out
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",Out
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",Out
-5113969,Cameron Carr,LAL,Day-To-Day,Carr (hip) is out for Tuesday's game against the Rockets.,Day-To-Day
+5113969,Cameron Carr,LAL,Day-To-Day,"Carr (right hip contusion) is listed as probable for Thursday's game against the Pelicans, per Trevor Lane of LakersNation.com.",Day-To-Day
 4594326,Kris Murray,MEM,Day-To-Day,Murray (back) has been ruled out for Tuesday's game against the Spurs.,Day-To-Day
 4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Tuesday's game against the Spurs.,Out
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.,Out
@@ -99,7 +97,7 @@ player_id,player,team,status,detail,espn_status
 5101845,Jayden Quaintance,SA,Out,"Quaintance (knee) has been ruled out for Tuesday's game against the Cavaliers, Matt Guzman of SI.com reports.",Out
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",Out
 4395723,Keldon Johnson,SA,Out,"Johnson will miss at least a few weeks due to a right hamstring strain, Shams Charania of ESPN reports.",Out
-4395724,Immanuel Quickley,TOR,Questionable,"Quickley (finger sprain) is questionable for Wednesday's game against the Wizards, per Blake Murphy of Sportsnet.ca.",Out
+4395724,Immanuel Quickley,TOR,Out,"Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports.",Out
 4433134,Scottie Barnes,TOR,Out,"Barnes (right knee strain) has resumed on-court activities as part of his return-to-play progression and will be re-evaluated in one week, per Marc J. Spears of ESPN.com.",Out
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports.",Out
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.",Out
