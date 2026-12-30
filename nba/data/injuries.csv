@@ -25,7 +25,6 @@ player_id,player,team,status,detail,espn_status
 4592427,Spencer Jones,DEN,Out,Jones (thumb) has been ruled out for Monday's game against the Timberwolves.,Out
 5037878,Ugonna Onyenso,DET,Day-To-Day,Onyenso agreed to a two-way contract with the Pistons on Thursday.,Day-To-Day
 4397882,Tolu Smith,DET,Questionable,Smith (knee) is questionable for Wednesday's game against the Pelicans.,Day-To-Day
-4433621,Jalen Duren,DET,Questionable,Duren (hamstring) is questionable for Wednesday's game against the Pelicans.,Out
 3908845,John Collins,DET,Out,"Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (ankle) will need more time before returning, Hunter Patterson of The Athletic reports.",Out
 2990962,Taurean Prince,DET,Out,Prince (knee) has been ruled out for Sunday's game against the Trail Blazers.,Out
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",Out
@@ -60,11 +59,11 @@ player_id,player,team,status,detail,espn_status
 3134907,Kyle Kuzma,MIL,Out,Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.,Out
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.,Out
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and ",Out
-4432247,Jaylen Clark,MIN,Day-To-Day,Clark (hamstring) has been ruled out for Monday's game at Denver.,Day-To-Day
+4432247,Jaylen Clark,MIN,Out,Clark (hamstring) is out for Thursday's game against Denver.,Out
+4592492,Bones Hyland,MIN,Out,Hyland (ankle) has been ruled out for Thursday's game against the Nuggets.,Out
 4433247,Jonathan Kuminga,MIN,Out,"Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN.",Out
 5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Monday's game at Denver.,Out
 4432847,Terrence Shannon Jr.,MIN,Out,"Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",Out
-4592492,Bones Hyland,MIN,Out,Hyland (right ankle sprain) is out for Monday's game against the Nuggets.,Out
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",Out
 4278104,Michael Porter Jr.,NO,Out,Porter (illness) has been ruled out for Wednesday's game against the Pistons.,Out
 4397136,Saddiq Bey,NO,Out,Bey (illness) has been ruled out for Wednesday's game against Detroit.,Out
