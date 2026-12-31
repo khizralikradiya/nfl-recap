@@ -4,14 +4,15 @@ player_id,player,team,status,detail,espn_status
 4701230,Jalen Johnson,ATL,Out,"Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",Out
 4873201,Asa Newell,ATL,Out,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports.",Out
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",Out
-4433188,Devin Carter,BOS,Out,"Carter (right wrist sprain) is out for Wednesday's game against Chicago, Taylor Snow of the Celtics' official site reports.",Out
+4433188,Devin Carter,BOS,Day-To-Day,"Carter (right wrist sprain) is out for Wednesday's game against Chicago, Taylor Snow of the Celtics' official site reports.",Day-To-Day
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",Out
+4066218,Grant Williams,CHA,Out,Williams (personal) has been ruled out for Thursday's game against the Spurs.,Out
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",Out
 4395651,Coby White,CHA,Out,"White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",Out
 4397189,Jalen Smith,CHI,Out,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",Out
 4683747,Jaylon Tyson,CLE,Out,Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers.,Out
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.,Out
-4683688,Dereck Lively II,DAL,Out,Lively (foot) was assigned to the G League's Texas Legends on Wednesday.,Out
+4683688,Dereck Lively II,DAL,Out,Dallas recalled Lively (foot) from the G League's Texas Legends on Wednesday.,Out
 5041939,Cooper Flagg,DAL,Day-To-Day,"Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesday's 115-99 win over Miami.",Day-To-Day
 5106040,Tobi Lawal,DAL,Out,Lawal (ankle) has been ruled out for Tuesday's game against the Heat.,Out
 4278078,P.J. Washington,DAL,Out,Washington (finger) will remain on the inactive list for Tuesday's game against the Heat.,Out
@@ -25,24 +26,26 @@ player_id,player,team,status,detail,espn_status
 3908845,John Collins,DET,Out,"Pistons head coach J.B. Bickerstaff indicated Tuesday that Collins (ankle) will need more time before returning, Hunter Patterson of The Athletic reports.",Out
 2990962,Taurean Prince,DET,Out,Prince (knee) has been ruled out for Sunday's game against the Trail Blazers.,Out
 4432166,Cade Cunningham,DET,Out,"Cunningham (knee) has progressed to on-court basketball activity, and his status will be updated in two weeks.",Out
-3975,Stephen Curry,GS,Out,"Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a ""possibility"" that he could return for Saturday's game versus the Nets, Marc J. Spears of ESPN.com reports.",Out
-3134903,Gary Payton II,GS,Out,Payton (knee) is out for Wednesday's game against the Rockets.,Out
+3134903,Gary Payton II,GS,Day-To-Day,Payton (knee) is out for Wednesday's game against the Rockets.,Day-To-Day
+6583,Anthony Davis,GS,Day-To-Day,"Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",Day-To-Day
+3975,Stephen Curry,GS,Day-To-Day,"Head coach Steve Kerr said that Curry (knee) is day-to-day and it's a ""possibility"" that he could return for Saturday's game versus the Nets, Marc J. Spears of ESPN.com reports.",Day-To-Day
+4709138,Brandin Podziemski,GS,Day-To-Day,"Podziemski finished Wednesday's 106-105 win over Houston with 26 points (10-21 FG, 6-11 3Pt), four rebounds, two assists and one steal across 34 minutes.",Day-To-Day
 4066436,De'Anthony Melton,GS,Out,Melton (knee) has been ruled out for Wednesday's game against the Rockets.,Out
-6583,Anthony Davis,GS,Out,"Davis (trade pending) will not play in Wednesday's game against the Rockets, Anthony Slater of ESPN.com reports.",Out
 6430,Jimmy Butler III,GS,Out,Butler (knee) has been gradually increasing the intensity of his on-court workouts and could be cleared for certain periods of team practice within the next few weeks.,Out
-4433192,Tari Eason,HOU,Out,"Eason (thigh) has been ruled out for Wednesday's game against the Warriors, Varun Shankar of the Houston Chronicle reports.",Out
-2991230,Fred VanVleet,HOU,Out,VanVleet (right knee injury management) is out for Wednesday's game against the Warriors.,Out
-3202,Kevin Durant,HOU,Out,Durant (rest) is out for Wednesday's game against the Warriors.,Out
+2991230,Fred VanVleet,HOU,Day-To-Day,VanVleet (right knee injury management) is out for Wednesday's game against the Warriors.,Day-To-Day
+4433192,Tari Eason,HOU,Day-To-Day,"Eason (thigh) has been ruled out for Wednesday's game against the Warriors, Varun Shankar of the Houston Chronicle reports.",Day-To-Day
+3202,Kevin Durant,HOU,Day-To-Day,Durant (rest) is out for Wednesday's game against the Warriors.,Day-To-Day
 5105553,Julian Phillips,HOU,Day-To-Day,"Phillips was recalled from the G League's Rio Grande Valley Vipers on Wednesday, Varun Shankar of the Houston Chronicle reports.",Day-To-Day
+2530530,T.J. McConnell,IND,Questionable,McConnell (hamstring injury management) is listed as questionable for Thursday's game against the Magic.,Day-To-Day
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",Out
 4592829,Quenton Jackson,IND,Out,"Jackson (foot) is expected to miss 10-to-12 weeks, per Dustin Dopirak of The Indianapolis Star.",Out
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",Out
-5075626,Baba Miller,LAC,Day-To-Day,Miller (right foot injury management) is questionable for Thursday's game against the Cavaliers.,Day-To-Day
-5254165,Keaton Wagler,LAC,Day-To-Day,"Wagler (left shoulder soreness) is listed as questionable for Thursday's game against Cleveland, per Ohm Youngmisuk of ESPN.com.",Day-To-Day
-4396907,Darius Garland,LAC,Out,Garland (ankle) is questionable for Thursday's game in Cleveland.,Out
+5075626,Baba Miller,LAC,Questionable,Miller (right foot injury management) is questionable for Thursday's game against the Cavaliers.,Day-To-Day
+5254165,Keaton Wagler,LAC,Questionable,"Wagler (left shoulder soreness) is listed as questionable for Thursday's game against Cleveland, per Ohm Youngmisuk of ESPN.com.",Day-To-Day
+4396907,Darius Garland,LAC,Questionable,Garland (ankle) is questionable for Thursday's game in Cleveland.,Out
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",Out
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",Out
-5113969,Cameron Carr,LAL,Day-To-Day,"Carr (right hip contusion) is listed as probable for Thursday's game against the Pelicans, per Trevor Lane of LakersNation.com.",Day-To-Day
+5113969,Cameron Carr,LAL,Probable,"Carr (right hip contusion) is listed as probable for Thursday's game against the Pelicans, per Trevor Lane of LakersNation.com.",Day-To-Day
 4594326,Kris Murray,MEM,Day-To-Day,Murray (back) has been ruled out for Tuesday's game against the Spurs.,Day-To-Day
 4593016,Quinten Post,MEM,Out,Post (ankle) has been ruled out for Tuesday's game against the Spurs.,Out
 5231919,Karim Lopez,MEM,Out,Lopez (hamstring) has been ruled out for Monday's game at New Orleans.,Out
@@ -60,8 +63,8 @@ player_id,player,team,status,detail,espn_status
 5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Monday's game at Denver.,Out
 4432847,Terrence Shannon Jr.,MIN,Out,"Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",Out
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",Out
-4278104,Michael Porter Jr.,NO,Out,Porter (illness) has been ruled out for Wednesday's game against the Pistons.,Out
-4397136,Saddiq Bey,NO,Out,Bey (illness) has been ruled out for Wednesday's game against Detroit.,Out
+4278104,Michael Porter Jr.,NO,Day-To-Day,Porter (illness) has been ruled out for Wednesday's game against the Pistons.,Day-To-Day
+4397136,Saddiq Bey,NO,Day-To-Day,Bey (illness) has been ruled out for Wednesday's game against Detroit.,Day-To-Day
 4431823,Miles McBride,NY,Out,"McBride (groin) will not travel with the Knicks for the entirety of an upcoming six-game road trip, Stefan Bondy of The New York Post reports.",Out
 5289900,Mohamed Diawara,NY,Out,Diawara (calf) has been ruled out for Wednesday's game against the Jazz.,Out
 4838721,Tyler Nickel,NY,Day-To-Day,"Nickel recorded 11 points (3-11 FG, 1-9 3Pt, 4-5 FT), two rebounds and two steals in 21 minutes during Tuesday's 148-98 preseason loss to the Raptors.",Day-To-Day
@@ -76,8 +79,9 @@ player_id,player,team,status,detail,espn_status
 4432573,Paolo Banchero,ORL,Out,Banchero (ankle) has been ruled out for Tuesday's game at Charlotte.,Out
 4348700,Goga Bitadze,ORL,Out,"Bitadze was diagnosed with a ruptured left pectoral tendon and will miss the remainder of the 2026-27 campaign, Jason Beede of the Orlando Sentinel reports.",Out
 5107251,Izaiyah Nelson,ORL,Out,"Nelson recently underwent a second surgery on his left ankle and is without a timetable for a return, Jason Beede of the Orlando Sentinel reports.",Out
-3059318,Joel Embiid,PHI,Out,"Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports.",Out
-1966,LeBron James,PHI,Out,"James (back) is out for Wednesday's game against the Suns, Noah Levick of NBC Sports Philadelphia reports.",Out
+5124612,VJ Edgecombe,PHI,Day-To-Day,Edgecombe (head) did not return to Wednesday's 123-117 loss to Phoenix.,Day-To-Day
+1966,LeBron James,PHI,Day-To-Day,"James (back) is out for Wednesday's game against the Suns, Noah Levick of NBC Sports Philadelphia reports.",Day-To-Day
+3059318,Joel Embiid,PHI,Day-To-Day,"Embiid (ankle) is out for Wednesday's game against Phoenix, Kris Rhim of ESPN.com reports.",Day-To-Day
 4871141,Ariel Hukporti,PHI,Out,"Hukporti has sustained a season-ending ruptured right Achilles tendon, per Shams Charania of ESPN.",Out
 5041953,Koa Peat,PHX,Out,Peat (ankle) remains on the inactive list for Wednesday's game against the 76ers.,Out
 3155526,Dillon Brooks,PHX,Out,Brooks (knee) is out for Wednesday's game against the 76ers.,Out
@@ -87,23 +91,23 @@ player_id,player,team,status,detail,espn_status
 4914336,Shaedon Sharpe,POR,Out,"Sharpe suffered a torn meniscus in his knee and is expected to miss six months, per Shams Charania of ESPN.",Out
 4395650,Leaky Black,SAC,Out,Black (foot) will remain on the inactive list for Thursday's game versus the Nets.,Out
 3137259,Gabe Vincent,SAC,Out,Vincent (knee) is on the inactive list for Thursday's game against the Nets.,Out
-4065732,De'Andre Hunter,SAC,Day-To-Day,Hunter is questionable for Thursday's game against the Nets due to right hip soreness.,Day-To-Day
-4594327,Keegan Murray,SAC,Out,Murray (ankle) is listed as questionable for Thursday's game against the Nets.,Out
+4065732,De'Andre Hunter,SAC,Questionable,Hunter is questionable for Thursday's game against the Nets due to right hip soreness.,Day-To-Day
+4594327,Keegan Murray,SAC,Questionable,Murray (ankle) is listed as questionable for Thursday's game against the Nets.,Out
 3907387,Ben Simmons,SAC,Out,"Simmons underwent successful surgery Tuesday to repair a torn right Achilles tendon, James Ham of ESPN 1320 Sacramento reports.",Out
 5101845,Jayden Quaintance,SA,Out,Quaintance (knee) remains on the inactive list for Thursday's game against the Hornets.,Out
 4395723,Keldon Johnson,SA,Out,Johnson (hamstring) won't play Thursday against the Hornets.,Out
 5105337,Maliq Brown,SA,Day-To-Day,"Brown (back) scored eight points (3-3 FG, 2-2 3Pt) and added a rebound across 10 minutes off the bench in Saturday's 102-98 preseason loss to the Suns.",Day-To-Day
 4066259,De'Aaron Fox,SA,Out,"Fox is expected to miss several weeks due to a right hamstring strain, Shams Charania of ESPN reports.",Out
-4395724,Immanuel Quickley,TOR,Out,"Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports.",Out
+4395724,Immanuel Quickley,TOR,Day-To-Day,"Quickley (finger) is out for Wednesday's game against the Wizards, Josh Lewenberg of TSN.ca reports.",Day-To-Day
 4433134,Scottie Barnes,TOR,Out,"Barnes (right knee strain) has resumed on-court activities as part of his return-to-play progression and will be re-evaluated in one week, per Marc J. Spears of ESPN.com.",Out
 4431684,Trayce Jackson-Davis,TOR,Out,"Jackson-Davis (ankle) has been ruled out for Monday's game against New Orleans, Vivek Jacob of the Raptors' official site reports.",Out
 6450,Kawhi Leonard,TOR,Out,"Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter Marc Stein reports.",Out
-4397077,Jaxson Hayes,UTAH,Out,Hayes (knee) has been ruled out for Wednesday's game against the Knicks.,Out
+4397077,Jaxson Hayes,UTAH,Day-To-Day,Hayes (knee) has been ruled out for Wednesday's game against the Knicks.,Day-To-Day
 3102530,Jusuf Nurkic,UTAH,Out,Nurkic (foot) has been ruled out for Wednesday's game against the Knicks.,Out
 4432811,Josh Green,UTAH,Out,Green (ankle) was cleared to return to practice Saturday.,Out
 5041955,Darryn Peterson,UTAH,Out,Peterson (adductor) will be re-evaluated in one week.,Out
+5144126,Will Riley,WSH,Day-To-Day,Riley (migraine) has been ruled out for Wednesday's game at Toronto.,Day-To-Day
 6589,Draymond Green,WSH,Out,"Green was traded to the Wizards on Tuesday as part of a deal that sends Anthony Davis to the Warriors, per Shams Charania of ESPN.",Out
-5144126,Will Riley,WSH,Out,Riley (migraine) has been ruled out for Wednesday's game at Toronto.,Out
 5174563,Kyshawn George,WSH,Out,George (groin) has been ruled out for Wednesday's game against Toronto.,Out
 5105841,Felix Okpara,WSH,Day-To-Day,Okpara (illness) is available for Friday's game against Toronto.,Day-To-Day
 3102531,Kristaps Porzingis,WSH,Out,"Porzingis (illness) was traded to the Wizards as part of Washington's deal with the Warriors centered around Anthony Davis, per Josh Robbins of The Athletic.",Out
