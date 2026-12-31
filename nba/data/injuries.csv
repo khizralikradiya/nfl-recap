@@ -1,5 +1,5 @@
 player_id,player,team,status,detail,espn_status
-3146557,Jock Landale,ATL,Out,Landale (knee) has been ruled out for Thursday's game against the Bucks.,Out
+3146557,Jock Landale,ATL,Out,Landale (knee) has been ruled out for Thursday's game against the Bucks.,Day-To-Day
 4712863,Mouhamed Gueye,ATL,Out,"Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports.",Out
 4397183,Aaron Wiggins,ATL,Out,"Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad Rowland of the Locked On Podcast Network.",Out
 4701230,Jalen Johnson,ATL,Out,"Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",Out
@@ -41,7 +41,7 @@ player_id,player,team,status,detail,espn_status
 4592829,Quenton Jackson,IND,Out,"Jackson, who's been sidelined since Dec. 4 with a Jones fracture in his left foot, has developed a blood clot in the same calf, Dustin Dopirak of The Indianapolis Star reports.",Out
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",Out
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",Out
-5075626,Baba Miller,LAC,Out,"Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",Out
+5075626,Baba Miller,LAC,Out,"Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",Day-To-Day
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",Out
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",Out
 4433136,Walker Kessler,LAL,Questionable,"Kessler (illness) has been downgraded to questionable for Thursday's game at New Orleans, Trevor Lane of LakersNation.com reports.",Day-To-Day
@@ -54,7 +54,7 @@ player_id,player,team,status,detail,espn_status
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.,Out
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",Out
 2528210,Tim Hardaway Jr.,MIA,Questionable,Hardaway (illness) has been downgraded to questionable for Thursday's game at Oklahoma City.,Day-To-Day
-4591725,Ryan Rollins,MIL,Out,Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks.,Out
+4591725,Ryan Rollins,MIL,Out,Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks.,Day-To-Day
 3134907,Kyle Kuzma,MIL,Out,Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.,Out
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.,Out
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and ",Out
