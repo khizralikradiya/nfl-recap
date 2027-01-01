@@ -27,7 +27,7 @@ player_id,player,team,status,detail,espn_status
 4683688,Dereck Lively II,DAL,Out,Dallas recalled Lively (foot) from the G League's Texas Legends on Wednesday.,Out
 4278078,P.J. Washington,DAL,Out,Washington (finger) will remain on the inactive list for Tuesday's game against the Heat.,Out
 5105806,Jett Howard,DAL,Out,Howard (knee) has been ruled out for Wednesday's game against the Kings.,Out
-3936099,Derrick Jones Jr.,DEN,Out,"Jones (right adductor strain) is out for Thursday's game against Minnesota, per Brendan Vogt of TheDNVR.com.",Out
+3936099,Derrick Jones Jr.,DEN,Out,Jones (adductor) is listed as out for Saturday's game versus the Knicks.,Out
 4066648,Rui Hachimura,DEN,Out,Hachimura (illness) is listed as out for Saturday's game versus New York.,Out
 4698719,Trevon Brazile,DEN,Out,Brazile (thumb) has been ruled out for Monday's game against Minnesota.,Out
 4592427,Spencer Jones,DEN,Out,Jones (thumb) has been ruled out for Monday's game against the Timberwolves.,Out
@@ -50,7 +50,7 @@ player_id,player,team,status,detail,espn_status
 4396907,Darius Garland,LAC,Out,"Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports.",Out
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",Out
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",Out
-4433136,Walker Kessler,LAL,Out,"Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports.",Out
+4433136,Walker Kessler,LAL,Day-To-Day,Kessler (illness) is listed as questionable for Saturday's game in Chicago.,Day-To-Day
 4702972,Chris Manon,LAL,Day-To-Day,"Manon recorded 12 points (2-3 FG, 8-10 FT), five rebounds, one assist, one steal and one block in 12 minutes during Monday's 127-103 preseason win over Sacramento.",Day-To-Day
 5231919,Karim Lopez,MEM,Out,"Lopez underwent successful surgery to repair a high-grade musculotendinous right hamstring injury and will miss the rest of the regular season, Michael Scotto of HoopsHype.com reports.",Out
 4594326,Kris Murray,MEM,Day-To-Day,Murray (back) has been ruled out for Tuesday's game against the Spurs.,Day-To-Day
@@ -59,6 +59,7 @@ player_id,player,team,status,detail,espn_status
 4065733,Ty Jerome,MEM,Out,"Jerome will miss at least three weeks due to a moderate right hamstring strain, NBA reporter Marc Stein reports.",Out
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.,Out
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",Out
+4601025,Pelle Larsson,MIA,Day-To-Day,Larsson (ankle) is listed as probable for Saturday's game against the Pelicans.,Day-To-Day
 2528210,Tim Hardaway Jr.,MIA,Day-To-Day,Hardaway (illness) is listed as out for Thursday's game versus the Thunder.,Day-To-Day
 4591725,Ryan Rollins,MIL,Out,Rollins (lumbar spine spasm) is out for Friday's game against Philadelphia.,Out
 3134907,Kyle Kuzma,MIL,Out,Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.,Out
@@ -70,10 +71,10 @@ player_id,player,team,status,detail,espn_status
 4433247,Jonathan Kuminga,MIN,Out,"Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN.",Out
 5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Monday's game at Denver.,Out
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",Out
+4277813,Herbert Jones,NO,Day-To-Day,Jones (ankle) is listed as questionable for Saturday's game against the Heat.,Day-To-Day
 4397136,Saddiq Bey,NO,Day-To-Day,Bey (illness) is listed as probable for Saturday's game versus Miami.,Day-To-Day
 4395628,Zion Williamson,NO,Day-To-Day,Williamson (back) is listed as probable for Saturday's game against the Heat.,Day-To-Day
 4278104,Michael Porter Jr.,NO,Day-To-Day,Porter (illness) is listed as questionable for Saturday's game against Miami.,Day-To-Day
-4277813,Herbert Jones,NO,Day-To-Day,Jones (ankle) has been ruled out for Thursday's game against the Lakers.,Day-To-Day
 3934719,OG Anunoby,NY,Day-To-Day,Anunoby (left toe sprain) is out for Thursday's game against the Suns.,Day-To-Day
 3914044,Landry Shamet,NY,Day-To-Day,Shamet (calf) has been ruled out for Thursday's game at Phoenix.,Day-To-Day
 2528426,Jordan Clarkson,NY,Day-To-Day,"Clarkson (foot) won't return to Thursday's game against Phoenix. He finished with three points (1-4 FG, 1-2 FT), one rebound and one assist over 12 minutes.",Day-To-Day
