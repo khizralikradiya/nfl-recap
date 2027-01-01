@@ -1,5 +1,5 @@
 player_id,player,team,status,detail,espn_status
-3146557,Jock Landale,ATL,Day-To-Day,Landale (knee) has been ruled out for Thursday's game against the Bucks.,Day-To-Day
+3146557,Jock Landale,ATL,Out,Landale (knee) is listed as out ahead of Saturday's game against Dallas.,Out
 4712863,Mouhamed Gueye,ATL,Out,"Gueye (foot) will be re-evaluated in approximately two weeks, Brad Rowland of the Locked On Podcast Network reports.",Out
 4397183,Aaron Wiggins,ATL,Out,"Wiggins (left Achilles tendinitis) is progressing in his rehabilitation and will be re-evaluated in approximately seven to 10 days, per Brad Rowland of the Locked On Podcast Network.",Out
 4701230,Jalen Johnson,ATL,Out,"Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",Out
@@ -15,8 +15,9 @@ player_id,player,team,status,detail,espn_status
 4871145,Josh Giddey,CHI,Day-To-Day,Giddey (right low back spasms) is questionable for Saturday's game against the Lakers.,Day-To-Day
 5105555,Tobe Awaka,CHI,Day-To-Day,Awaka did not see the floor in Saturday's 115-106 loss to the Pistons.,Day-To-Day
 4397189,Jalen Smith,CHI,Out,"Smith (calf) will be re-evaluated in one week, K.C. Johnson of Chicago Sports Network reports.",Out
+4683747,Jaylon Tyson,CLE,Out,Tyson (right ankle injury management) is questionable for Saturday's game against the Hornets.,Out
+4066328,Jarrett Allen,CLE,Day-To-Day,Allen (right knee injury management) is questionable for Saturday's game against the Hornets.,Day-To-Day
 5106261,Ernest Udeh Jr.,CLE,Day-To-Day,,Day-To-Day
-4683747,Jaylon Tyson,CLE,Out,Tyson (ankle) will remain on the inactive list for Thursday's game against the Clippers.,Out
 5106268,Nae'Qwan Tomlin,CLE,Out,Tomlin (back) has been ruled out for Tuesday's game against the Spurs.,Out
 5106040,Tobi Lawal,DAL,Out,Lawal (ankle) has been ruled out for Friday's game against the Rockets.,Out
 5041939,Cooper Flagg,DAL,Doubtful,Flagg (arm) is listed as doubtful for Friday's game against the Rockets.,Day-To-Day
@@ -63,11 +64,11 @@ player_id,player,team,status,detail,espn_status
 3134907,Kyle Kuzma,MIL,Out,Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.,Out
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.,Out
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and ",Out
+4432847,Terrence Shannon Jr.,MIN,Out,Shannon (wrist) is listed as questionable for Saturday's game versus the Pacers.,Out
+4592492,Bones Hyland,MIN,Out,Hyland (ankle) is out for Saturday's game against the Pacers.,Out
 4432247,Jaylen Clark,MIN,Out,Clark (hamstring) is out for Thursday's game against Denver.,Out
-4592492,Bones Hyland,MIN,Out,Hyland (ankle) has been ruled out for Thursday's game against the Nuggets.,Out
 4433247,Jonathan Kuminga,MIN,Out,"Kuminga (right shoulder AC joint sprain) is expected to miss three to four weeks, per Shams Charania of ESPN.",Out
 5279133,Joan Beringer,MIN,Out,Beringer (knee) has been ruled out for Monday's game at Denver.,Out
-4432847,Terrence Shannon Jr.,MIN,Out,"Shannon (wrist) remains out for Monday's game against Minnesota, per Vinny Benedetto of The Denver Gazette.",Out
 4594268,Anthony Edwards,MIN,Out,"Edwards (knee) is aiming for a mid-to-late January return, Shams Charania of ESPN reports.",Out
 4395628,Zion Williamson,NO,Day-To-Day,Williamson (lower back pain) is out for Thursday's game against the Lakers.,Day-To-Day
 4278104,Michael Porter Jr.,NO,Day-To-Day,Porter (illness) has been ruled out for Thursday's game against the Lakers.,Day-To-Day
