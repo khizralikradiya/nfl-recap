@@ -4,3 +4,8 @@ BAL@CIN,player_rush_yds
 BAL@CIN,player_reception_yds
 BAL@CIN,player_receptions
 BAL@CIN,player_pass_tds
+WAS@JAX,player_pass_yds
+WAS@JAX,player_rush_yds
+WAS@JAX,player_reception_yds
+WAS@JAX,player_receptions
+WAS@JAX,player_pass_tds
