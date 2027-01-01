@@ -9,3 +9,8 @@ WAS@JAX,player_rush_yds
 WAS@JAX,player_reception_yds
 WAS@JAX,player_receptions
 WAS@JAX,player_pass_tds
+KC@LAC,player_pass_yds
+KC@LAC,player_rush_yds
+KC@LAC,player_reception_yds
+KC@LAC,player_receptions
+KC@LAC,player_pass_tds
