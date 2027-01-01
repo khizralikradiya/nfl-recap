@@ -5,9 +5,9 @@ player_id,player,team,status,detail,espn_status
 4701230,Jalen Johnson,ATL,Out,"Johnson (ankle) has progressed to on-court activities and he'll be re-evaluated in 7-10 days, Brad Rowland of the Locked On Podcast Network reports.",Out
 4873201,Asa Newell,ATL,Out,"Newell underwent surgery Tuesday for a plantar plate tear in his left great toe, and he will be re-evaluated in approximately four months, Brad Rowland of the Locked On Podcast Network reports.",Out
 5105571,Henri Veesaar,ATL,Out,"Veesaar was diagnosed with a torn right ACL and is expected to miss the 2026-27 season, the Hawks announced Monday.",Out
-4351852,Mitchell Robinson,BOS,Questionable,"Robinson (rest) is listed as questionable for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",Day-To-Day
-4433188,Devin Carter,BOS,Doubtful,"Carter (wrist) is listed as doubtful for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",Day-To-Day
-4065648,Jayson Tatum,BOS,Questionable,"Tatum (rest) is questionable for Friday's game versus Utah, Bobby Krivitsky of Forbes.com reports.",Day-To-Day
+4433188,Devin Carter,BOS,Out,"Carter (right wrist sprain) is out for Friday's game against the Jazz, Jack Simone of BostonSportsJournal.com reports.",Out
+4351852,Mitchell Robinson,BOS,Out,"Robinson (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",Out
+4065648,Jayson Tatum,BOS,Out,"Tatum (rest) is out for Friday's game against the Jazz, Bobby Krivitsky of Forbes.com reports.",Out
 5279130,Nolan Traore,BKN,Out,"Traore will be re-evaluated in approximately 8-10 weeks due to a right hamstring strain, Michael Scotto of HoopsHype.com reports.",Out
 4066218,Grant Williams,CHA,Day-To-Day,Williams (personal) has been ruled out for Thursday's game against the Spurs.,Day-To-Day
 5061575,Kon Knueppel,CHA,Out,"Knueppel (hamstring) is now practicing with the Hornets after progressing from individual activities, per Nick Carboni of WCNC Charlotte.",Out
@@ -44,8 +44,8 @@ player_id,player,team,status,detail,espn_status
 4592829,Quenton Jackson,IND,Out,"Jackson, who's been sidelined since Dec. 4 with a Jones fracture in his left foot, has developed a blood clot in the same calf, Dustin Dopirak of The Indianapolis Star reports.",Out
 4396993,Tyrese Haliburton,IND,Out,"Haliburton (hamstring) will be re-evaluated in approximately three weeks, Tony East of Forbes.com reports.",Out
 4433076,Ben Sheppard,IND,Out,"Head coach Rick Carlise confirmed Sheppard will miss ""months"" after undergoing surgery to repair a torn meniscus in his left knee, Tony East of Forbes.com reports.",Out
-5075626,Baba Miller,LAC,Out,"Miller (right foot injury management) is out for Thursday's game against the Cavaliers, Danny Cunningham of Sports Radio 92.3 The Fan Cleveland reports.",Out
-4396907,Darius Garland,LAC,Out,"Garland notched 23 points (8-15 FG, 3-6 3Pt, 4-4 FT), one rebound and four assists across 28 minutes during Thursday's 135-123 loss to Cleveland.",Out
+5075626,Baba Miller,LAC,Out,Miller (foot) is out for Friday's game against Toronto.,Out
+4396907,Darius Garland,LAC,Out,"Garland has been ruled out for Friday's game against the Raptors due to a left ankle sprain, Ohm Youngmisuk of ESPN reports.",Out
 6580,Bradley Beal,LAC,Out,"Beal (knee) will not be ready for the start of the regular season, NBA writer Justin Russo reports.",Out
 4396818,Jordan Miller,LAC,Out,"Miller underwent surgery Wednesday to repair a torn left rotator cuff and will be re-evaluated in six months, per Law Murray of The Athletic.",Out
 4433136,Walker Kessler,LAL,Out,"Kessler (illness) is listed as out for Thursday's game versus New Orleans, Khobi Price of The California Post reports.",Out
@@ -58,8 +58,8 @@ player_id,player,team,status,detail,espn_status
 5105550,GG Jackson,MEM,Out,Jackson underwent a procedure Wednesday to repair a broken fifth metatarsal in his left foot. He is expected to recover fully and will be re-evaluated in approximately three months.,Out
 5105462,Richie Saunders,MEM,Out,"Saunders signed a two-way contract with the Grizzlies on Saturday, Shams Charania of ESPN reports.",Out
 2528210,Tim Hardaway Jr.,MIA,Day-To-Day,Hardaway (illness) is listed as out for Thursday's game versus the Thunder.,Day-To-Day
-4591725,Ryan Rollins,MIL,Day-To-Day,Rollins (lumbar spine spasm) is out for Thursday's game against the Hawks.,Day-To-Day
-3134907,Kyle Kuzma,MIL,Out,Kuzma (right external oblique muscle strain) is out for Thursday's game against the Hawks.,Out
+4591725,Ryan Rollins,MIL,Questionable,Rollins (lumbar spine spasm) is questionable for Friday's game against the 76ers.,Day-To-Day
+3134907,Kyle Kuzma,MIL,Out,Kuzma (right external oblique muscle strain) is out for Friday's game against the 76ers.,Out
 4432848,Jaime Jaquez Jr.,MIL,Out,Jaquez (ankle) has been ruled out for Tuesday's game against the Thunder.,Out
 3133628,Myles Turner,MIL,Out,"The Bucks announced Monday that Turner sustained a sprained right MCL sprain according to Marc J. Spears of ESPN.com during Saturday's 119-111 win over Oklahoma City. An MRI confirmed the injury, and ",Out
 4432247,Jaylen Clark,MIN,Out,Clark (hamstring) is out for Thursday's game against Denver.,Out
